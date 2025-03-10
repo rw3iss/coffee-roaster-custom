@@ -1,0 +1,1 @@
+arduino-cli monitor -p COM4 -b arduino:avr:mega

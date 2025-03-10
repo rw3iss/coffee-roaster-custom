@@ -1,0 +1,23 @@
+#include "RoasterApp.h"
+
+RoasterApp app;
+
+void setup() {
+    Serial.begin(9600);
+
+    app = RoasterApp();
+    // app = App();
+    app.setup();
+    app.start();
+
+    //  []() -> void {
+    //      app.debug("Starting app...");
+    //      app.start();
+    //      app.debug("App started.");
+    //  });
+
+}
+
+void loop() {
+    app.loop();
+}

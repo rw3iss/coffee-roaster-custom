@@ -1,0 +1,1 @@
+arduino-cli upload -p /dev/cu.usbmodem21401 -b arduino:avr:mega -i build/app.ino.hex .

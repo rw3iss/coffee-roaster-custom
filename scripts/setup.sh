@@ -1,0 +1,1 @@
+arduino-cli lib install ArduinoSTL TFT_HX8357 "MAX6675 library"  "SD" ArduinoJson

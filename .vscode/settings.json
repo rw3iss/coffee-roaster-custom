@@ -1,0 +1,131 @@
+{
+    "C_Cpp.default.includePath": [
+        // "${workspaceFolder}/lib/**",
+        // "${workspaceFolder}/src/**",
+        // "${workspaceFolder}/src/lib/**",
+        // "${workspaceFolder}/src/lib/app/**",
+        // "./lib",
+        // "./src",
+        // "./src/app",
+        // "./src/lib",
+        // "./src/lib/app",
+        // "./lib/MAX6675",
+        // "/Users/rw3iss/Documents/Arduino/libraries/ArduinoSTL-master/src"
+    ],
+    "intelliSenseMode": "clang-x64",
+    "defines": [
+        "_DEBUG",
+        "UNICODE",
+        "_UNICODE"
+    ],
+    "browse": {
+        "path": [
+            "${workspaceFolder}"
+        ],
+        "limitSymbolsToIncludedHeaders": true,
+        "databaseFilename": ""
+    },
+    "cStandard": "c11",
+    "cppStandard": "c++17",
+    "files.associations": {
+        "vector": "cpp",
+        "serstream": "cpp",
+        "string": "cpp",
+        "map": "cpp",
+        "ostream": "cpp",
+        "__bit_reference": "cpp",
+        "__bits": "cpp",
+        "__config": "cpp",
+        "__debug": "cpp",
+        "__errc": "cpp",
+        "__hash_table": "cpp",
+        "__locale": "cpp",
+        "__mutex_base": "cpp",
+        "__node_handle": "cpp",
+        "__nullptr": "cpp",
+        "__split_buffer": "cpp",
+        "__string": "cpp",
+        "__threading_support": "cpp",
+        "__tree": "cpp",
+        "__tuple": "cpp",
+        "array": "cpp",
+        "atomic": "cpp",
+        "bitset": "cpp",
+        "cctype": "cpp",
+        "chrono": "cpp",
+        "clocale": "cpp",
+        "cmath": "cpp",
+        "compare": "cpp",
+        "complex": "cpp",
+        "concepts": "cpp",
+        "cstdarg": "cpp",
+        "cstddef": "cpp",
+        "cstdint": "cpp",
+        "cstdio": "cpp",
+        "cstdlib": "cpp",
+        "cstring": "cpp",
+        "ctime": "cpp",
+        "cwchar": "cpp",
+        "cwctype": "cpp",
+        "deque": "cpp",
+        "exception": "cpp",
+        "initializer_list": "cpp",
+        "iomanip": "cpp",
+        "ios": "cpp",
+        "iosfwd": "cpp",
+        "iostream": "cpp",
+        "istream": "cpp",
+        "limits": "cpp",
+        "list": "cpp",
+        "locale": "cpp",
+        "memory": "cpp",
+        "mutex": "cpp",
+        "new": "cpp",
+        "numeric": "cpp",
+        "optional": "cpp",
+        "queue": "cpp",
+        "ratio": "cpp",
+        "set": "cpp",
+        "sstream": "cpp",
+        "stack": "cpp",
+        "stdexcept": "cpp",
+        "streambuf": "cpp",
+        "string_view": "cpp",
+        "system_error": "cpp",
+        "tuple": "cpp",
+        "type_traits": "cpp",
+        "typeinfo": "cpp",
+        "unordered_map": "cpp",
+        "valarray": "cpp",
+        "variant": "cpp",
+        "algorithm": "cpp"
+    },
+    "files.exclude": {
+        "**/.git": false,
+        "**/.svn": false,
+        "**/.hg": false,
+        "**/CVS": false,
+        "**/.DS_Store": false,
+        "**/Thumbs.db": false,
+        "build": false,
+        "**/sketch.json": false,
+        "lib": false,
+        "**/.cache": false,
+        "**/backup": false,
+        "**/.vscode": false,
+        "**/.gitignore": false
+    },
+    "explorerExclude.backup": {}
+    // C_Cpp.default.includePath                          : string[]
+    // C_Cpp.default.defines                              : string[]
+    // C_Cpp.default.compileCommands                      : string
+    // C_Cpp.default.macFrameworkPath                     : string[]
+    // C_Cpp.default.forcedInclude                        : string[]
+    // C_Cpp.default.intelliSenseMode                     : string
+    // C_Cpp.default.compilerPath                         : string
+    // C_Cpp.default.cStandard                            : c89 | c99 | c11 | c17
+    // C_Cpp.default.cppStandard                          : c++98 | c++03 | c++11 | c++14 | c++17 | c++20
+    // C_Cpp.default.browse.path                          : string[]
+    // C_Cpp.default.browse.databaseFilename              : string
+    // C_Cpp.default.browse.limitSymbolsToIncludedHeaders : boolean
+}

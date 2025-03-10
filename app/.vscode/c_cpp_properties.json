@@ -1,0 +1,74 @@
+{
+    "configurations": [
+        {
+            "name": "Windows",
+            "includePath": [
+                "${workspaceFolder}/lib",
+                "${workspaceFolder}/../lib/ArduinoSTL",
+                "${workspaceFolder}/../app",
+                "${workspaceFolder}/../app/src",
+                "${workspaceFolder}/../app/lib",
+                "${workspaceFolder}/../app/lib/app",
+                "${workspaceFolder}/../app/lib/controls",
+                "${workspaceFolder}/../app/lib/utils",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/libraries",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/mega",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/avr/include",
+                "/Users/rw3iss/Documents/Arduino/libraries/TFT_HX8357",
+                "/Users/rw3iss/Documents/Arduino/libraries/StandardCplusplus-master",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/libraries/SoftwareSerial/src"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE",
+                "F_CPU=16000000L",
+                "ARDUINO=10805",
+                "ARDUINO_AVR_UNO",
+                "ARDUINO_ARCH_AVR"
+            ],
+            "compilerPath": "/usr/bin/clang",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "macos-clang-arm64"
+        },
+        {
+            "name": "Mac",
+            "includePath": [
+                "${workspaceFolder}/lib",
+                "${workspaceFolder}/../lib/ArduinoSTL",
+                "${workspaceFolder}/../app",
+                "${workspaceFolder}/../app/src",
+                "${workspaceFolder}/../app/lib",
+                "${workspaceFolder}/../app/lib/app",
+                "${workspaceFolder}/../app/lib/controls",
+                "${workspaceFolder}/../app/lib/utils",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/libraries",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/cores/arduino",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/variants/mega",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/avr/include",
+                "/Users/rw3iss/Documents/Arduino/libraries/TFT_HX8357",
+                "/Users/rw3iss/Documents/Arduino/libraries/StandardCplusplus-master",
+                "/Users/rw3iss/Library/Arduino15/packages/arduino/hardware/avr/1.8.6/libraries/SoftwareSerial/src"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE",
+                "F_CPU=16000000L",
+                "ARDUINO=10805",
+                "ARDUINO_AVR_UNO",
+                "ARDUINO_ARCH_AVR"
+            ],
+            "macFrameworkPath": [
+                "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+            ],
+            "compilerPath": "/usr/bin/clang",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "macos-clang-arm64"
+        }
+    ],
+    "version": 4
+}
