@@ -151,7 +151,7 @@ def main(ses):
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         board.Add(t)
-    text("ROASTER CONTROLLER LITE  rev L1  -  12 V ONLY, NO MAINS", bl.W / 2, bl.H / 2, 1.5, pcbnew.B_SilkS)
+    text("ROASTER CONTROLLER LITE  rev L2  -  12 V ONLY, NO MAINS", bl.W / 2, bl.H / 2, 1.5, pcbnew.B_SilkS)
     text("JLCJLCJLCJLC", bl.W / 2, bl.H / 2 + 3.0, 1.0, pcbnew.B_SilkS)   # JLCPCB order-number position
     sync_fields(board)
     ds = board.GetDesignSettings()

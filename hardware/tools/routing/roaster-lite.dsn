@@ -21,22 +21,22 @@
       )
     )
     (boundary
-      (path pcb 0  193143 -100003  193426 -100043  193700 -100124  193960 -100242
-            194200 -100397  194416 -100584  194603 -100800  194758 -101040
-            194876 -101300  194957 -101574  194997 -101857  195000 -102000
-            195000 -173000  194997 -173143  194957 -173426  194876 -173700
-            194758 -173960  194603 -174200  194416 -174416  194200 -174603
-            193960 -174758  193700 -174876  193426 -174957  193143 -174997
-            193000 -175000  102000 -175000  101857 -174997  101574 -174957
-            101300 -174876  101040 -174758  100800 -174603  100584 -174416
-            100397 -174200  100242 -173960  100124 -173700  100043 -173426
-            100003 -173143  100000 -173000  100000 -102000  100003 -101857
+      (path pcb 0  198143 -100003  198426 -100043  198700 -100124  198960 -100242
+            199200 -100397  199416 -100584  199603 -100800  199758 -101040
+            199876 -101300  199957 -101574  199997 -101857  200000 -102000
+            200000 -188000  199997 -188143  199957 -188426  199876 -188700
+            199758 -188960  199603 -189200  199416 -189416  199200 -189603
+            198960 -189758  198700 -189876  198426 -189957  198143 -189997
+            198000 -190000  102000 -190000  101857 -189997  101574 -189957
+            101300 -189876  101040 -189758  100800 -189603  100584 -189416
+            100397 -189200  100242 -188960  100124 -188700  100043 -188426
+            100003 -188143  100000 -188000  100000 -102000  100003 -101857
             100043 -101574  100124 -101300  100242 -101040  100397 -100800
             100584 -100584  100800 -100397  101040 -100242  101300 -100124
-            101574 -100043  101857 -100003  102000 -100000  193000 -100000
-            193143 -100003)
+            101574 -100043  101857 -100003  102000 -100000  198000 -100000
+            198143 -100003)
     )
-    (plane GND (polygon B.Cu 0  100300 -100300  194700 -100300  194700 -174700  100300 -174700
+    (plane GND (polygon B.Cu 0  100300 -100300  199700 -100300  199700 -189700  100300 -189700
             100300 -100300))
     (via "Via[0-1]_600:300_um" "Via[0-1]_800:400_um")
     (rule
@@ -46,140 +46,158 @@
     )
   )
   (placement
+    (component "Package_DFN_QFN:QFN-20-1EP_5x5mm_P0.65mm_EP3.35x3.35mm"
+      (place U6 186500 -132500 front 0 (PN "MCP9600-E/MX"))
+    )
     (component "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
-      (place U5 127000 -140000 front 0 (PN TCA9555PWR))
+      (place U5 127000 -142000 front 0 (PN TCA9555PWR))
     )
     (component "Package_SO:TSSOP-10_3x3mm_P0.5mm"
-      (place U4 180000 -113000 front 0 (PN ADS1118IDGSR))
+      (place U4 185000 -113000 front 0 (PN ADS1118IDGSR))
     )
     (component "RF_Module:ESP32-S3-WROOM-1"
-      (place U3 160000 -112750 front 0 (PN "ESP32-S3-WROOM-1-N8R8"))
+      (place U3 160000 -112750 front 0 (PN "ESP32-S3-WROOM-1-N16R8"))
     )
     (component "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-      (place U2 139500 -156000 front 0 (PN "AMS1117-3.3"))
+      (place U2 139500 -171000 front 0 (PN "AMS1117-3.3"))
     )
     (component "Package_TO_SOT_SMD:TSOT-23-6"
-      (place U1 122000 -157000 front 0 (PN AP63205WU))
+      (place U1 122000 -172000 front 0 (PN AP63205WU))
     )
     (component TestPoint:TestPoint_Pad_D1.5mm
-      (place TP4 136001.254 -133500.001 front 0 (PN GND))
-      (place TP3 145501.254 -141500.001 front 0 (PN +3V3))
-      (place TP2 151501.254 -139000.001 front 0 (PN +5V))
-      (place TP1 145501.254 -138000.001 front 0 (PN +12V))
+      (place TP4 143501.254 -145000.001 front 0 (PN GND))
+      (place TP3 154501.254 -150000.001 front 0 (PN +3V3))
+      (place TP2 155001.254 -141000.001 front 0 (PN +5V))
+      (place TP1 146501.254 -141500.001 front 0 (PN +12V))
     )
     (component "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
       (place SW2 142500 -120000 front 0 (PN BOOT))
       (place SW1 142500 -112000 front 0 (PN RESET))
     )
     (component Resistor_SMD:R_0603_1608Metric
-      (place R9 167036.111 -134516.666 front 180 (PN 1M))
-      (place R8 176733.333 -134591.666 front 180 (PN 100R))
-      (place R7 161733.333 -132074.999 front 180 (PN 100R))
-      (place R65 121896.25 -131552.5 front 180 (PN 330R))
-      (place R64 118166.25 -149107.5 front 180 (PN 330R))
-      (place R62 122166.25 -133987.5 front 180 (PN 330R))
-      (place R59 117896.25 -146692.5 front 180 (PN 330R))
-      (place R54 117803.75 -130987.5 front 180 (PN 10k))
-      (place R50 143791.25 -134837.5 front 180 (PN 10k))
+      (place R94 178380.555 -136105.555 front 180 (PN 1M))
+      (place R92 182366.666 -138891.666 front 180 (PN 100R))
+      (place R91 190366.666 -138608.333 front 180 (PN 100R))
+      (place R9 186699.999 -107013.888 front 180 (PN 1M))
+      (place R8 187899.999 -120758.333 front 180 (PN 100R))
+      (place R71 121896.25 -153052.5 front 180 (PN 330R))
+      (place R69 117896.25 -151432.5 front 180 (PN 330R))
+      (place R68 122166.25 -150487.5 front 180 (PN 330R))
+      (place R67 121896.25 -147812.5 front 180 (PN 330R))
+      (place R65 117896.25 -148692.5 front 180 (PN 330R))
+      (place R60 117803.75 -132987.5 front 180 (PN 10k))
+      (place R56 144291.25 -134837.5 front 180 (PN 10k))
       (place R5 125250 -110145 front 180 (PN 5.1k))
-      (place R47 157771.666 -128160 front 180 (PN 33R))
-      (place R44 172221.875 -141886.25 front 180 (PN 100k))
       (place R4 129750 -112645 front 180 (PN 5.1k))
-      (place R33 136612.499 -147700 front 180 (PN 2.2k))
-      (place R21 139921.093 -134443.906 front 180 (PN 100R))
-      (place R19 147755.625 -134566.25 front 180 (PN 4.7k))
-      (place R18 173755 -139441.666 front 180 (PN 1k))
-      (place R14 174091.666 -136972.222 front 180 (PN 1M))
-      (place R12 182025 -137166.666 front 180 (PN 100R))
-      (place R10 172036.111 -134538.888 front 180 (PN 1M))
+      (place R33 140612.499 -179200 front 180 (PN 2.2k))
+      (place R28 158478.124 -166209.375 front 180 (PN 100k))
+      (place R18 178088.333 -138941.666 front 180 (PN 1k))
+      (place R10 186758.333 -123594.444 front 180 (PN 1M))
     )
     (component Resistor_SMD:R_0603_1608Metric::1
-      (place R67 137868.333 -130324.999 front 0 (PN 10k))
-      (place R66 127848.333 -125959.999 front 0 (PN 10k))
-      (place R6 158800 -134805 front 0 (PN 10k))
-      (place R58 157506.25 -143087.5 front 0 (PN 10k))
-      (place R57 118033.75 -144272.5 front 0 (PN 10k))
-      (place R55 118033.75 -141582.499 front 0 (PN 10k))
-      (place R53 118033.75 -139162.5 front 0 (PN 10k))
-      (place R52 117803.75 -136567.5 front 0 (PN 10k))
-      (place R51 118033.75 -133742.5 front 0 (PN 10k))
-      (place R49 133425 -136715 front 0 (PN 10k))
-      (place R43 166956.25 -136897.5 front 0 (PN 100R))
-      (place R28 153006.25 -147900 front 0 (PN 100k))
-      (place R27 144350 -145275 front 0 (PN 100R))
+      (place R93 186547.222 -141061.11 front 0 (PN 1M))
+      (place R73 137868.333 -131324.999 front 0 (PN 10k))
+      (place R72 127848.333 -126959.999 front 0 (PN 10k))
+      (place R64 160006.25 -148087.5 front 0 (PN 10k))
+      (place R63 118033.75 -146272.5 front 0 (PN 10k))
+      (place R61 118033.75 -143582.499 front 0 (PN 10k))
+      (place R59 118033.75 -141162.5 front 0 (PN 10k))
+      (place R58 117803.75 -138567.5 front 0 (PN 10k))
+      (place R57 118033.75 -135742.5 front 0 (PN 10k))
+      (place R52 169803.426 -143084.375 front 0 (PN 100k))
+      (place R36 153653.124 -165305.208 front 0 (PN 2.2k))
+      (place R3 158750 -128083.333 front 0 (PN 10k))
       (place R2 133610.416 -112593.333 front 0 (PN 10k))
-      (place R13 178011.111 -137358.333 front 0 (PN 1M))
+      (place R19 155236.5 -132062.999 front 0 (PN 4.7k))
+      (place R14 188297.221 -126183.333 front 0 (PN 1M))
+      (place R13 189022.222 -101875 front 0 (PN 1M))
+      (place R12 186766.666 -104575 front 0 (PN 100R))
+      (place R1 132350 -165500 front 0 (PN 1k))
     )
     (component Resistor_SMD:R_0603_1608Metric::2
-      (place R63 125396.25 -133432.5 front 90 (PN 330R))
-      (place R60 121166.25 -142367.5 front 90 (PN 330R))
-      (place R46 165825.301 -145200 front 90 (PN 100k))
-      (place R38 151263.28 -143841.718 front 90 (PN 100k))
-      (place R36 166153.124 -160805.208 front 90 (PN 2.2k))
-      (place R35 156379.686 -147857.812 front 90 (PN 100k))
-      (place R3 154250 -128583.333 front 90 (PN 10k))
-      (place R26 160676.25 -149174.375 front 90 (PN 100k))
-      (place R24 157021.25 -152169.375 front 90 (PN 100k))
-      (place R16 180958.333 -140479.166 front 90 (PN 10k))
-      (place R15 186375 -139500 front 90 (PN 100R))
-      (place R1 139850 -162000 front 90 (PN 1k))
+      (place R70 125666.25 -148607.5 front -90 (PN 330R))
+      (place R7 188399.999 -117241.666 front -90 (PN 100R))
+      (place R62 121303.75 -139907.5 front -90 (PN 10k))
+      (place R54 160948.333 -131479.999 front -90 (PN 33R))
+      (place R53 158438.333 -131326.666 front -90 (PN 33R))
+      (place R51 167530.617 -138531.25 front -90 (PN 100R))
+      (place R50 169524.374 -157075 front -90 (PN 100k))
+      (place R49 166111.249 -144525 front -90 (PN 100R))
+      (place R48 172631.874 -146512.5 front -90 (PN 100k))
+      (place R47 170326.25 -139150 front -90 (PN 100R))
+      (place R45 175218.75 -135320 front -90 (PN 100R))
+      (place R44 170871.875 -161111.249 front -90 (PN 100k))
+      (place R43 163331.25 -146772.5 front -90 (PN 100R))
+      (place R42 174925 -160990.625 front -90 (PN 100k))
+      (place R41 168700 -146268.75 front -90 (PN 100R))
+      (place R40 173178.125 -165463.75 front -90 (PN 100k))
+      (place R39 165868.75 -148827.5 front -90 (PN 100R))
+      (place R38 151013.28 -153591.718 front -90 (PN 100k))
+      (place R37 152092.187 -139642.812 front -90 (PN 100R))
+      (place R34 160503.124 -144680.208 front -90 (PN 100R))
+      (place R32 148446.873 -156934.374 front -90 (PN 100k))
+      (place R31 149381.249 -141447.916 front -90 (PN 100R))
+      (place R29 164795 -140508.75 front -90 (PN 100R))
+      (place R27 145606.25 -155206.25 front -90 (PN 100R))
+      (place R25 157867.5 -144711.25 front -90 (PN 100R))
+      (place R23 155097.5 -145951.25 front -90 (PN 100R))
+      (place R22 151360.819 -147557.929 front -90 (PN 100k))
+      (place R17 185958.333 -148147.916 front -90 (PN 10k))
     )
     (component Resistor_SMD:R_0603_1608Metric::3
-      (place R61 121396.25 -146312.5 front -90 (PN 330R))
-      (place R56 121303.75 -137907.5 front -90 (PN 10k))
-      (place R48 156781.666 -131313.333 front -90 (PN 33R))
-      (place R45 163211.867 -138275 front -90 (PN 100R))
-      (place R42 174925 -149928.125 front -90 (PN 100k))
-      (place R41 168700 -140893.75 front -90 (PN 100R))
-      (place R40 173178.125 -154213.75 front -90 (PN 100k))
-      (place R39 165868.75 -141327.5 front -90 (PN 100R))
-      (place R37 153592.187 -135142.812 front -90 (PN 100R))
-      (place R34 160503.124 -138180.208 front -90 (PN 100R))
-      (place R32 147946.873 -147684.374 front -90 (PN 100k))
-      (place R31 148381.249 -137947.916 front -90 (PN 100R))
-      (place R30 163192.5 -146423.125 front -90 (PN 100k))
-      (place R29 163045 -142133.75 front -90 (PN 100R))
-      (place R25 157867.5 -138211.25 front -90 (PN 100R))
-      (place R23 155097.5 -139451.25 front -90 (PN 100R))
-      (place R22 141679.569 -141364.178 front -90 (PN 100k))
-      (place R20 150890.625 -135276.25 front -90 (PN 4.7k))
-      (place R17 178458.333 -140647.916 front -90 (PN 10k))
-      (place R11 185508.333 -135500 front -90 (PN 100R))
+      (place R66 121166.25 -144367.5 front 90 (PN 330R))
+      (place R6 164800 -128805 front 90 (PN 10k))
+      (place R55 133425 -137715 front 90 (PN 10k))
+      (place R46 179953.125 -144472.5 front 90 (PN 100k))
+      (place R35 156379.686 -158607.812 front 90 (PN 100k))
+      (place R30 165817.5 -154985.625 front 90 (PN 100k))
+      (place R26 160676.25 -159924.375 front 90 (PN 100k))
+      (place R24 157021.25 -162919.375 front 90 (PN 100k))
+      (place R21 151671.093 -135193.906 front 90 (PN 100R))
+      (place R20 155374.5 -128931 front 90 (PN 4.7k))
+      (place R16 185958.333 -144229.166 front 90 (PN 10k))
+      (place R15 191375 -142000 front 90 (PN 100R))
+      (place R11 189766.666 -112925 front 90 (PN 100R))
     )
     (component "Package_TO_SOT_SMD:SOT-23"
-      (place Q9 179550 -165325 front 180 (PN AO3400A))
-      (place Q4 161900 -155575 front 180 (PN AO3400A))
+      (place Q9 179550 -180325 front 180 (PN AO3400A))
     )
     (component "Package_TO_SOT_SMD:SOT-23::1"
-      (place Q8 147984.374 -152653.124 front -90 (PN AO3400A))
-      (place Q7 151306.249 -157647.916 front -90 (PN AO3400A))
-      (place Q6 146562.499 -157533.333 front -90 (PN AO3400A))
-      (place Q5 164390 -150825 front -90 (PN AO3400A))
-      (place Q3 162535 -160250 front -90 (PN AO3400A))
-      (place Q2 157995 -164000 front -90 (PN AO3400A))
-      (place Q10 184200 -165075 front -90 (PN AO3400A))
-      (place Q1 143313.046 -149221.952 front -90 (PN AO3400A))
+      (place Q8 147984.374 -167653.124 front -90 (PN AO3400A))
+      (place Q7 151306.249 -172647.916 front -90 (PN AO3400A))
+      (place Q6 146562.499 -172533.333 front -90 (PN AO3400A))
+      (place Q5 165890 -169575 front -90 (PN AO3400A))
+      (place Q4 161400 -170325 front -90 (PN AO3400A))
+      (place Q3 162535 -175250 front -90 (PN AO3400A))
+      (place Q2 157995 -179000 front -90 (PN AO3400A))
+      (place Q15 171126.235 -152750.001 front -90 (PN AO3400A))
+      (place Q10 184200 -175825 front -90 (PN AO3400A))
+      (place Q1 150100.546 -161684.453 front -90 (PN AO3400A))
     )
     (component "Package_TO_SOT_SMD:SOT-23::2"
-      (place Q12 169376.235 -150250.001 front 0 (PN AO3400A))
-      (place Q11 173600 -145825 front 0 (PN AO3400A))
+      (place Q14 173875 -169750 front 0 (PN AO3400A))
+      (place Q13 175875 -154000 front 0 (PN AO3400A))
+      (place Q12 185625 -153750 front 0 (PN AO3400A))
+      (place Q11 179350 -175575 front 0 (PN AO3400A))
     )
     (component Inductor_SMD:L_Sunlord_SWPA4030S
-      (place L1 130000 -157000 front 0 (PN 4.7uH))
+      (place L1 130000 -172000 front 0 (PN 4.7uH))
     )
     (component Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
-      (place J9 143450 -172000 front 90 (PN "RELAY 4CH"))
+      (place J9 143450 -187000 front 90 (PN "RELAY 4CH"))
+      (place J7 168650 -131000 front 90 (PN "I2C EXP"))
     )
     (component "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-      (place J8 190875 -134750 front 90 (PN "CT IN"))
-      (place J17 190875 -143250 front 90 (PN "CHAFF SW"))
-    )
-    (component Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical
-      (place J7 166110 -131000 front 90 (PN EXPANSION))
+      (place J8 195875 -142750 front 90 (PN "CT IN"))
+      (place J21 195875 -176750 front 90 (PN "STIR DC"))
+      (place J20 195875 -168250 front 90 (PN "DRUM DC"))
+      (place J19 195875 -159750 front 90 (PN "CONV FAN"))
+      (place J17 195875 -151250 front 90 (PN "CHAFF SW"))
     )
     (component "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal"
-      (place J6 190000 -124750 front 90 (PN TC_ET))
-      (place J5 190000 -114250 front 90 (PN TC_BT))
+      (place J6 195000 -124250 front 90 (PN TC_ET))
+      (place J5 195000 -114250 front 90 (PN TC_BT))
+      (place J18 195000 -134250 front 90 (PN TC_B2))
     )
     (component Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical
       (place J4 143190 -131000 front 90 (PN UART0))
@@ -188,123 +206,161 @@
       (place J3 129500 -103100 front 180 (PN "USB-C"))
     )
     (component Connector_BarrelJack:BarrelJack_Horizontal
-      (place J2 113600 -168000 front 0 (PN "12V JACK"))
+      (place J2 113600 -183000 front 0 (PN "12V JACK"))
     )
     (component "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical"
-      (place J16 103930 -126570 front 0 (PN "FRONT PANEL"))
+      (place J16 103930 -128570 front 0 (PN "FRONT PANEL"))
     )
     (component Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical
-      (place J15 113600 -121490 front 0 (PN DISPLAY))
+      (place J15 113600 -123490 front 0 (PN DISPLAY))
     )
     (component "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical::1"
-      (place J14 187350 -171075 front 0 (PN LIGHT))
-      (place J13 178950 -171075 front 0 (PN COOL))
-      (place J12 170550 -171075 front 0 (PN EXH))
+      (place J14 187350 -186075 front 0 (PN LIGHT))
+      (place J13 178950 -186075 front 0 (PN COOL))
+      (place J12 170550 -186075 front 0 (PN EXH))
     )
     (component "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal"
-      (place J11 132000 -169700 front 0 (PN SSR))
+      (place J11 132000 -184700 front 0 (PN SSR))
     )
     (component Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
-      (place J10 160060 -172000 front 90 (PN "MASTER RLY"))
+      (place J10 160060 -187000 front 90 (PN "MASTER RLY"))
     )
     (component "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-      (place J1 118955 -170505 front 0 (PN "12V IN"))
+      (place J1 118955 -185505 front 0 (PN "12V IN"))
     )
     (component MountingHole:MountingHole_3.2mm_M3
-      (place H4 191498.736 -162500 front 0 (PN M3))
-      (place H3 103598.736 -159600 front 0 (PN M3))
-      (place H2 191398.736 -103600 front 0 (PN M3))
+      (place H4 196498.736 -186500 front 0 (PN M3))
+      (place H3 103598.736 -174600 front 0 (PN M3))
+      (place H2 196398.736 -103600 front 0 (PN M3))
       (place H1 103498.736 -103500 front 0 (PN M3))
     )
     (component "Diode_SMD:D_SOD-123"
-      (place D9 166640 -156000 front -90 (PN 1N4148W))
-      (place D8 157650 -158500 front -90 (PN 1N4148W))
+      (place D9 157640 -173500 front -90 (PN 1N4148W))
+      (place D8 166650 -175000 front -90 (PN 1N4148W))
     )
     (component "Diode_SMD:D_SOD-123::1"
-      (place D7 163110 -164500 front 180 (PN 1N4148W))
-      (place D6 158570 -168000 front 180 (PN 1N4148W))
-    )
-    (component "Diode_SMD:D_SOD-123::2"
-      (place D5 151921.523 -152079.726 front 90 (PN 1N4148W))
-      (place D12 154153.124 -164142.708 front 90 (PN 1N4148W))
+      (place D7 163110 -179500 front 180 (PN 1N4148W))
+      (place D6 158570 -183000 front 180 (PN 1N4148W))
+      (place D5 153315.273 -168310.976 front 180 (PN 1N4148W))
     )
     (component LED_SMD:LED_0603_1608Metric
-      (place D4 133350 -149675 front -90 (PN RED))
+      (place D4 132675 -163000 front 0 (PN RED))
+      (place D11 131824.999 -179200 front 0 (PN RED))
     )
     (component Diode_SMD:D_SMA
-      (place D3 138000 -140000 front 90 (PN SS34))
+      (place D3 147500 -147500 front 90 (PN SS34))
+    )
+    (component "Diode_SMD:D_SOD-123::2"
+      (place D20 184801.235 -171500.001 front 0 (PN 1N4148W))
+      (place D10 126500 -177700 front 0 (PN 1N4148W))
     )
     (component Diode_SMD:D_SMA::1
-      (place D2 126852.083 -148983.333 front 180 (PN SS34))
-    )
-    (component "Diode_SMD:D_SOD-123::3"
-      (place D17 184301.235 -145000.001 front 0 (PN 1N4148W))
-      (place D10 126500 -162700 front 0 (PN 1N4148W))
+      (place D2 124852.083 -162483.333 front -90 (PN SS34))
+      (place D18 180875 -152250 front -90 (PN SS34))
+      (place D17 190375 -152250 front -90 (PN SS34))
+      (place D16 189850 -174075 front -90 (PN SS34))
+      (place D1 113777.5 -173752.5 front -90 (PN SS34))
     )
     (component Diode_SMD:D_SMA::2
-      (place D16 192350 -154575 front -90 (PN SS34))
+      (place D19 172875 -174250 front 0 (PN SS34))
+      (place D14 173050 -180575 front 0 (PN SS34))
     )
     (component Diode_SMD:D_SMA::3
-      (place D15 171950 -161075 front 0 (PN SS34))
-      (place D14 173050 -165575 front 0 (PN SS34))
-      (place D1 112277.5 -160252.5 front 0 (PN SS34))
+      (place D15 185950 -180575 front 180 (PN SS34))
     )
     (component LED_SMD:LED_0603_1608Metric::1
-      (place D13 154653.124 -159092.708 front 90 (PN RED))
+      (place D13 154653.124 -174092.708 front 90 (PN RED))
     )
-    (component LED_SMD:LED_0603_1608Metric::2
-      (place D11 131824.999 -164200 front 0 (PN RED))
+    (component "Diode_SMD:D_SOD-123::3"
+      (place D12 154153.124 -179142.708 front 90 (PN 1N4148W))
     )
     (component Capacitor_SMD:C_0805_2012Metric
-      (place C9 136850 -150500 front 0 (PN 22uF))
-      (place C8 131850 -161300 front 0 (PN 10uF))
-      (place C7 136350 -161800 front 0 (PN 22uF))
-      (place C5 124681.25 -153025 front 0 (PN 22uF))
-      (place C20 113600 -117490 front 0 (PN 10uF))
+      (place C9 136850 -165500 front 0 (PN 22uF))
+      (place C8 131850 -176300 front 0 (PN 10uF))
+      (place C7 136350 -176800 front 0 (PN 22uF))
+      (place C5 124681.25 -168025 front 0 (PN 22uF))
+      (place C20 113600 -119490 front 0 (PN 10uF))
     )
     (component Capacitor_SMD:C_0805_2012Metric::1
-      (place C6 120364.583 -151858.333 front 180 (PN 22uF))
+      (place C6 120364.583 -166858.333 front 180 (PN 22uF))
     )
     (component Capacitor_SMD:C_0603_1608Metric
-      (place C4 125925 -156683.333 front -90 (PN 100nF))
-      (place C16 162350 -128750 front -90 (PN 10nF))
+      (place C4 125925 -171683.333 front -90 (PN 100nF))
+      (place C25 181550 -135500 front -90 (PN 100nF))
+      (place C16 185850 -117250 front -90 (PN 10nF))
     )
     (component Capacitor_SMD:C_1206_3216Metric
-      (place C3 117862.5 -156450 front 90 (PN "10uF 50V"))
+      (place C3 117862.5 -171450 front 90 (PN "10uF 50V"))
     )
     (component Capacitor_SMD:C_0603_1608Metric::1
-      (place C23 137610 -127824.999 front 180 (PN 10nF))
-      (place C22 127590 -128459.999 front 180 (PN 10nF))
-      (place C19 162972.5 -134845.833 front 180 (PN 10nF))
-      (place C13 133416.666 -110093.333 front 180 (PN 1uF))
+      (place C24 186500 -137450 front 0 (PN 100nF))
+      (place C21 129862.5 -135925 front 0 (PN 100nF))
+      (place C19 164139.166 -132095.833 front 0 (PN 10nF))
+      (place C15 187150 -109500 front 0 (PN 100nF))
+      (place C14 129449.999 -110145 front 0 (PN 4.7uF))
+      (place C10 132350 -168000 front 0 (PN 100nF))
     )
     (component Capacitor_SMD:C_0603_1608Metric::2
-      (place C21 129862.5 -133925 front 0 (PN 100nF))
-      (place C17 182150 -134750 front 0 (PN 10nF))
-      (place C14 129449.999 -110145 front 0 (PN 4.7uF))
-      (place C10 132350 -153000 front 0 (PN 100nF))
+      (place C23 137610 -128824.999 front 180 (PN 10nF))
+      (place C22 127590 -129459.999 front 180 (PN 10nF))
+      (place C13 133416.666 -110093.333 front 180 (PN 1uF))
     )
     (component Capacitor_SMD:C_1206_3216Metric::1
-      (place C2 120862.5 -160950 front 0 (PN "10uF 50V"))
+      (place C2 120862.5 -175950 front 0 (PN "10uF 50V"))
     )
     (component Capacitor_SMD:C_0805_2012Metric::2
-      (place C18 183625 -140962.5 front -90 (PN 10uF))
+      (place C18 188625 -144712.5 front -90 (PN 10uF))
     )
     (component Capacitor_SMD:C_0603_1608Metric::3
-      (place C15 185650 -106000 front 90 (PN 100nF))
+      (place C17 190150 -105750 front 90 (PN 10nF))
       (place C12 134250 -120760 front 90 (PN 100nF))
     )
     (component Capacitor_SMD:C_0805_2012Metric::3
       (place C11 133750 -116260 front 90 (PN 22uF))
     )
     (component Capacitor_THT:CP_Radial_D8.0mm_P3.50mm
-      (place C1 145751.24 -164800.001 front 0 (PN "220uF 25V"))
+      (place C1 145751.24 -179800.001 front 0 (PN "220uF 25V"))
     )
     (component Buzzer_Beeper:Buzzer_12x9.5RM7.6
-      (place BZ1 179201.235 -153500.001 front 0 (PN "12V active"))
+      (place BZ1 179201.235 -163000.001 front 0 (PN "12V active"))
     )
   )
   (library
+    (image "Package_DFN_QFN:QFN-20-1EP_5x5mm_P0.65mm_EP3.35x3.35mm"
+      (outline (polygon signal 0  1695 2745  2745 2745  2745 1695  3095 1695  3095 -1695
+            2745 -1695  2745 -2745  1695 -2745  1695 -3095  -1695 -3095
+            -1695 -2745  -2745 -2745  -2745 -1695  -3095 -1695  -3095 1695
+            -2745 1695  -2745 2745  -1695 2745  -1695 3095  1695 3095))
+      (outline (path signal 120  -2610 1710  -2610 2370))
+      (outline (path signal 120  -2610 -2610  -2610 -1710))
+      (outline (path signal 120  -2313.24 2610  -1710 2610))
+      (outline (path signal 120  -1710 -2610  -2610 -2610))
+      (outline (path signal 120  1710 2610  2610 2610))
+      (outline (path signal 120  2610 2610  2610 1710))
+      (outline (path signal 120  2610 -1710  2610 -2610))
+      (outline (path signal 120  2610 -2610  1710 -2610))
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 1 -2450 1300)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 2 -2450 650)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 3 -2450 0)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 4 -2450 -650)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 5 -2450 -1300)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 6 -1300 -2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 7 -650 -2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 8 0 -2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 9 650 -2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 10 1300 -2450)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 11 2450 -1300)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 12 2450 -650)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 13 2450 0)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 14 2450 650)
+      (pin RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0 15 2450 1300)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 16 1300 2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 17 650 2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 18 0 2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 19 -650 2450)
+      (pin RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0 20 -1300 2450)
+      (pin Rect[T]Pad_3350.000000x3350.000000_um 21 0 0)
+    )
     (image "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
       (outline (polygon signal 0  2445 4025  3845 4025  3845 -4025  2445 -4025  2445 -4145
             -2445 -4145  -2445 -4025  -3845 -4025  -3845 4025  -2445 4025
@@ -537,7 +593,7 @@
       (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 2 825 0)
     )
     (image Resistor_SMD:R_0603_1608Metric::2
-      (outline (polygon signal 0  -1475 -725  -1475 725  1475 725  1475 -725))
+      (outline (polygon signal 0  1475 725  1475 -725  -1475 -725  -1475 725))
       (outline (path signal 120  -237.258 522.5  237.258 522.5))
       (outline (path signal 120  -237.258 -522.5  237.258 -522.5))
       (outline (path signal 100  -800 412.5  -800 -412.5  800 -412.5  800 412.5  -800 412.5))
@@ -545,7 +601,7 @@
       (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 2 825 0)
     )
     (image Resistor_SMD:R_0603_1608Metric::3
-      (outline (polygon signal 0  1475 725  1475 -725  -1475 -725  -1475 725))
+      (outline (polygon signal 0  -1475 -725  -1475 725  1475 725  1475 -725))
       (outline (path signal 120  -237.258 522.5  237.258 522.5))
       (outline (path signal 120  -237.258 -522.5  237.258 -522.5))
       (outline (path signal 100  -800 412.5  -800 -412.5  800 -412.5  800 412.5  -800 412.5))
@@ -646,28 +702,6 @@
       (outline (path signal 100  -2450 2350  -2450 -3400  4950 -3400  4950 2350  -2450 2350))
       (pin RoundRect[A]Pad_1700.000000x2000.000000_250.951000_um_0.000000_0 1 0 0)
       (pin Oval[A]Pad_1700.000000x2000.000000_um 2 2500 0)
-    )
-    (image Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical
-      (outline (polygon signal 0  -1765 -19545  -1765 1765  1765 1765  1765 -19545))
-      (outline (path signal 120  -1380 1380  0 1380))
-      (outline (path signal 120  -1380 0  -1380 1380))
-      (outline (path signal 120  -1380 -1270  -1380 -19160))
-      (outline (path signal 120  -1380 -1270  1380 -1270))
-      (outline (path signal 120  -1380 -19160  1380 -19160))
-      (outline (path signal 120  1380 -1270  1380 -19160))
-      (outline (path signal 100  -1270 635  -635 1270))
-      (outline (path signal 100  -1270 -19050  -1270 635))
-      (outline (path signal 100  -635 1270  1270 1270))
-      (outline (path signal 100  1270 1270  1270 -19050))
-      (outline (path signal 100  1270 -19050  -1270 -19050))
-      (pin Rect[A]Pad_1700.000000x1700.000000_um 1 0 0)
-      (pin Round[A]Pad_1700.000000_um 2 0 -2540)
-      (pin Round[A]Pad_1700.000000_um 3 0 -5080)
-      (pin Round[A]Pad_1700.000000_um 4 0 -7620)
-      (pin Round[A]Pad_1700.000000_um 5 0 -10160)
-      (pin Round[A]Pad_1700.000000_um 6 0 -12700)
-      (pin Round[A]Pad_1700.000000_um 7 0 -15240)
-      (pin Round[A]Pad_1700.000000_um 8 0 -17780)
     )
     (image "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal"
       (outline (polygon signal 0  -2245 -4995  -2245 3595  5745 3595  5745 -4995))
@@ -1075,27 +1109,8 @@
       (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 1 -1650 0)
       (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 2 1650 0)
     )
-    (image "Diode_SMD:D_SOD-123::2"
-      (outline (polygon signal 0  -2345 -1145  -2345 1145  2345 1145  2345 -1145))
-      (outline (path signal 120  -2360 1000  -2360 -1000))
-      (outline (path signal 120  -2360 1000  1650 1000))
-      (outline (path signal 120  -2360 -1000  1650 -1000))
-      (outline (path signal 100  -1400 900  1400 900))
-      (outline (path signal 100  -1400 -900  -1400 900))
-      (outline (path signal 100  -750 0  -350 0))
-      (outline (path signal 100  -350 0  -350 550))
-      (outline (path signal 100  -350 0  -350 -550))
-      (outline (path signal 100  -350 0  250 400))
-      (outline (path signal 100  250 400  250 -400))
-      (outline (path signal 100  250 0  750 0))
-      (outline (path signal 100  250 -400  -350 0))
-      (outline (path signal 100  1400 900  1400 -900))
-      (outline (path signal 100  1400 -900  -1400 -900))
-      (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 1 -1650 0)
-      (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 2 1650 0)
-    )
     (image LED_SMD:LED_0603_1608Metric
-      (outline (polygon signal 0  1475 725  1475 -725  -1475 -725  -1475 725))
+      (outline (polygon signal 0  1475 -725  -1475 -725  -1475 725  1475 725))
       (outline (path signal 120  -1485 735  -1485 -735))
       (outline (path signal 120  -1485 -735  800 -735))
       (outline (path signal 120  800 735  -1485 735))
@@ -1125,25 +1140,7 @@
       (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 1 -2000 0)
       (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 2 2000 0)
     )
-    (image Diode_SMD:D_SMA::1
-      (outline (polygon signal 0  -3495 1745  3495 1745  3495 -1745  -3495 -1745))
-      (outline (path signal 120  -3510 1650  -3510 -1650))
-      (outline (path signal 120  -3510 1650  2000 1650))
-      (outline (path signal 120  -3510 -1650  2000 -1650))
-      (outline (path signal 100  -2300 -1500  -2300 1500))
-      (outline (path signal 100  -649.44 799.08  -649.44 -801.12))
-      (outline (path signal 100  -649.44 -1.02  -1551.14 -1.02))
-      (outline (path signal 100  -649.44 -1.02  501.18 799.08))
-      (outline (path signal 100  -649.44 -1.02  501.18 -750.32))
-      (outline (path signal 100  501.18 -1.02  1499.4 -1.02))
-      (outline (path signal 100  501.18 -750.32  501.18 799.08))
-      (outline (path signal 100  2300 1500  -2300 1500))
-      (outline (path signal 100  2300 1500  2300 -1500))
-      (outline (path signal 100  2300 -1500  -2300 -1500))
-      (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 1 -2000 0)
-      (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 2 2000 0)
-    )
-    (image "Diode_SMD:D_SOD-123::3"
+    (image "Diode_SMD:D_SOD-123::2"
       (outline (polygon signal 0  2345 -1145  -2345 -1145  -2345 1145  2345 1145))
       (outline (path signal 120  -2360 1000  -2360 -1000))
       (outline (path signal 120  -2360 1000  1650 1000))
@@ -1162,7 +1159,7 @@
       (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 1 -1650 0)
       (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 2 1650 0)
     )
-    (image Diode_SMD:D_SMA::2
+    (image Diode_SMD:D_SMA::1
       (outline (polygon signal 0  3495 1745  3495 -1745  -3495 -1745  -3495 1745))
       (outline (path signal 120  -3510 1650  -3510 -1650))
       (outline (path signal 120  -3510 1650  2000 1650))
@@ -1180,8 +1177,26 @@
       (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 1 -2000 0)
       (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 2 2000 0)
     )
-    (image Diode_SMD:D_SMA::3
+    (image Diode_SMD:D_SMA::2
       (outline (polygon signal 0  3495 -1745  -3495 -1745  -3495 1745  3495 1745))
+      (outline (path signal 120  -3510 1650  -3510 -1650))
+      (outline (path signal 120  -3510 1650  2000 1650))
+      (outline (path signal 120  -3510 -1650  2000 -1650))
+      (outline (path signal 100  -2300 -1500  -2300 1500))
+      (outline (path signal 100  -649.44 799.08  -649.44 -801.12))
+      (outline (path signal 100  -649.44 -1.02  -1551.14 -1.02))
+      (outline (path signal 100  -649.44 -1.02  501.18 799.08))
+      (outline (path signal 100  -649.44 -1.02  501.18 -750.32))
+      (outline (path signal 100  501.18 -1.02  1499.4 -1.02))
+      (outline (path signal 100  501.18 -750.32  501.18 799.08))
+      (outline (path signal 100  2300 1500  -2300 1500))
+      (outline (path signal 100  2300 1500  2300 -1500))
+      (outline (path signal 100  2300 -1500  -2300 -1500))
+      (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 1 -2000 0)
+      (pin RoundRect[T]Pad_2500.000000x1800.000000_250.951000_um_0.000000_0 2 2000 0)
+    )
+    (image Diode_SMD:D_SMA::3
+      (outline (polygon signal 0  -3495 1745  3495 1745  3495 -1745  -3495 -1745))
       (outline (path signal 120  -3510 1650  -3510 -1650))
       (outline (path signal 120  -3510 1650  2000 1650))
       (outline (path signal 120  -3510 -1650  2000 -1650))
@@ -1211,18 +1226,24 @@
       (pin RoundRect[T]Pad_875.000000x950.000000_219.582000_um_0.000000_0 1 -787.5 0)
       (pin RoundRect[T]Pad_875.000000x950.000000_219.582000_um_0.000000_0 2 787.5 0)
     )
-    (image LED_SMD:LED_0603_1608Metric::2
-      (outline (polygon signal 0  1475 -725  -1475 -725  -1475 725  1475 725))
-      (outline (path signal 120  -1485 735  -1485 -735))
-      (outline (path signal 120  -1485 -735  800 -735))
-      (outline (path signal 120  800 735  -1485 735))
-      (outline (path signal 100  -800 100  -800 -400))
-      (outline (path signal 100  -800 -400  800 -400))
-      (outline (path signal 100  -500 400  -800 100))
-      (outline (path signal 100  800 400  -500 400))
-      (outline (path signal 100  800 -400  800 400))
-      (pin RoundRect[T]Pad_875.000000x950.000000_219.582000_um_0.000000_0 1 -787.5 0)
-      (pin RoundRect[T]Pad_875.000000x950.000000_219.582000_um_0.000000_0 2 787.5 0)
+    (image "Diode_SMD:D_SOD-123::3"
+      (outline (polygon signal 0  -2345 -1145  -2345 1145  2345 1145  2345 -1145))
+      (outline (path signal 120  -2360 1000  -2360 -1000))
+      (outline (path signal 120  -2360 1000  1650 1000))
+      (outline (path signal 120  -2360 -1000  1650 -1000))
+      (outline (path signal 100  -1400 900  1400 900))
+      (outline (path signal 100  -1400 -900  -1400 900))
+      (outline (path signal 100  -750 0  -350 0))
+      (outline (path signal 100  -350 0  -350 550))
+      (outline (path signal 100  -350 0  -350 -550))
+      (outline (path signal 100  -350 0  250 400))
+      (outline (path signal 100  250 400  250 -400))
+      (outline (path signal 100  250 0  750 0))
+      (outline (path signal 100  250 -400  -350 0))
+      (outline (path signal 100  1400 900  1400 -900))
+      (outline (path signal 100  1400 -900  -1400 -900))
+      (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 1 -1650 0)
+      (pin RoundRect[T]Pad_900.000000x1200.000000_225.856000_um_0.000000_0 2 1650 0)
     )
     (image Capacitor_SMD:C_0805_2012Metric
       (outline (polygon signal 0  1695 -975  -1695 -975  -1695 975  1695 975))
@@ -1257,7 +1278,7 @@
       (pin RoundRect[T]Pad_1150.000000x1800.000000_250.951000_um_0.000000_0 2 1475 0)
     )
     (image Capacitor_SMD:C_0603_1608Metric::1
-      (outline (polygon signal 0  -1475 725  1475 725  1475 -725  -1475 -725))
+      (outline (polygon signal 0  1475 -725  -1475 -725  -1475 725  1475 725))
       (outline (path signal 120  -140.58 510  140.58 510))
       (outline (path signal 120  -140.58 -510  140.58 -510))
       (outline (path signal 100  -800 400  800 400  800 -400  -800 -400  -800 400))
@@ -1265,7 +1286,7 @@
       (pin RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0 2 775 0)
     )
     (image Capacitor_SMD:C_0603_1608Metric::2
-      (outline (polygon signal 0  1475 -725  -1475 -725  -1475 725  1475 725))
+      (outline (polygon signal 0  -1475 725  1475 725  1475 -725  -1475 -725))
       (outline (path signal 120  -140.58 510  140.58 510))
       (outline (path signal 120  -140.58 -510  140.58 -510))
       (outline (path signal 100  -800 400  800 400  800 -400  -800 -400  -800 400))
@@ -1699,6 +1720,15 @@
             -1300.95 1050))
       (attach off)
     )
+    (padstack RoundRect[T]Pad_300.000000x800.000000_75.285000_um_0.000000_0
+      (shape (polygon F.Cu 0  -150.285 325  -144.554 353.81  -128.235 378.235  -103.81 394.554
+            -74.999 400.284  75 400.285  103.81 394.554  128.235 378.235
+            144.554 353.81  150.284 324.999  150.285 -325  144.554 -353.81
+            128.235 -378.235  103.81 -394.554  74.999 -400.284  -75 -400.285
+            -103.81 -394.554  -128.235 -378.235  -144.554 -353.81  -150.284 -324.999
+            -150.285 325))
+      (attach off)
+    )
     (padstack RoundRect[T]Pad_300.000000x1450.000000_75.285000_um_0.000000_0
       (shape (polygon F.Cu 0  -150.285 650  -144.554 678.81  -128.235 703.235  -103.81 719.554
             -74.999 725.284  75 725.285  103.81 719.554  128.235 703.235
@@ -1759,6 +1789,15 @@
             256.47 -681.47  207.621 -714.109  149.999 -725.57  -150 -725.571
             -207.621 -714.109  -256.47 -681.47  -289.109 -632.621  -300.57 -574.999
             -300.571 575))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_800.000000x300.000000_75.285000_um_0.000000_0
+      (shape (polygon F.Cu 0  -400.285 75  -394.554 103.81  -378.235 128.235  -353.81 144.554
+            -324.999 150.284  325 150.285  353.81 144.554  378.235 128.235
+            394.554 103.81  400.284 74.999  400.285 -75  394.554 -103.81
+            378.235 -128.235  353.81 -144.554  324.999 -150.284  -325 -150.285
+            -353.81 -144.554  -378.235 -128.235  -394.554 -103.81  -400.284 -74.999
+            -400.285 75))
       (attach off)
     )
     (padstack RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0
@@ -1910,6 +1949,10 @@
       (shape (rect B.Cu -1000 -1000 1000 1000))
       (attach off)
     )
+    (padstack Rect[T]Pad_3350.000000x3350.000000_um
+      (shape (rect F.Cu -1675 -1675 1675 1675))
+      (attach off)
+    )
     (padstack Rect[A]Pad_3500.000000x3500.000000_um
       (shape (rect F.Cu -1750 -1750 1750 1750))
       (shape (rect B.Cu -1750 -1750 1750 1750))
@@ -1945,28 +1988,42 @@
   )
   (network
     (net +12V
-      (pins U1-2 U1-3 TP1-1 R36-1 R33-1 J9-1 J14-1 J13-1 J12-1 J11-1 J10-1 D9-1 D8-1
-        D7-1 D6-1 D5-1 D17-1 D16-1 D15-1 D14-1 D12-1 D10-1 D1-1 C3-1 C2-1 C1-1 BZ1-1)
+      (pins U1-2 U1-3 TP1-1 R36-1 R33-1 J9-1 J21-1 J20-1 J19-1 J14-1 J13-1 J12-1 J11-1
+        J10-1 D9-1 D8-1 D7-1 D6-1 D5-1 D20-1 D19-1 D18-1 D17-1 D16-1 D15-1 D14-1 D12-1
+        D10-1 D1-1 C3-1 C2-1 C1-1 BZ1-1)
     )
     (net +3V3
-      (pins U5-24 U4-8 U3-2 U2-2 U2-2@1 TP3-1 R9-1 R67-1 R66-1 R6-1 R58-1 R57-1 R56-1
-        R55-1 R54-1 R53-1 R52-1 R51-1 R50-1 R49-1 R3-1 R20-1 R2-1 R19-1 R16-1 R13-1
-        R1-1 J7-2 J4-4 J16-1 J16-20 C9-1 C21-1 C15-1 C12-1 C11-1 C10-1)
+      (pins U6-8 U5-24 U4-8 U3-2 U2-2 U2-2@1 TP3-1 R93-1 R9-1 R73-1 R72-1 R64-1 R63-1
+        R62-1 R61-1 R60-1 R6-1 R59-1 R58-1 R57-1 R56-1 R55-1 R3-1 R20-1 R2-1 R19-1
+        R16-1 R13-1 R1-1 J7-2 J4-4 J16-1 J16-20 C9-1 C24-1 C21-1 C15-1 C12-1 C11-1
+        C10-1)
     )
     (net +5V
       (pins U2-3 TP2-1 J7-1 J15-1 D3-1 D2-1 C8-1 C7-1 C20-1)
     )
     (net "/DC Outputs/BUZ_G"
-      (pins R46-1 R45-2 Q12-1)
+      (pins R52-1 R51-2 Q15-1)
     )
     (net "/DC Outputs/BUZ_N"
-      (pins Q12-3 D17-2 BZ1-2)
+      (pins Q15-3 D20-2 BZ1-2)
+    )
+    (net "/DC Outputs/CONV_G"
+      (pins R46-1 R45-2 Q12-1)
+    )
+    (net "/DC Outputs/CONV_N"
+      (pins Q12-3 J19-2 D17-2)
     )
     (net "/DC Outputs/COOL_G"
       (pins R42-1 R41-2 Q10-1)
     )
     (net "/DC Outputs/COOL_N"
       (pins Q10-3 J13-2 D15-2)
+    )
+    (net "/DC Outputs/DRUMDC_G"
+      (pins R48-1 R47-2 Q13-1)
+    )
+    (net "/DC Outputs/DRUMDC_N"
+      (pins Q13-3 J20-2 D18-2)
     )
     (net "/DC Outputs/EXH_G"
       (pins R40-1 R39-2 Q9-1)
@@ -1979,6 +2036,12 @@
     )
     (net "/DC Outputs/LIGHT_N"
       (pins Q11-3 J14-2 D16-2)
+    )
+    (net "/DC Outputs/STIR_G"
+      (pins R50-1 R49-2 Q14-1)
+    )
+    (net "/DC Outputs/STIR_N"
+      (pins Q14-3 J21-2 D19-2)
     )
     (net /MCU/BOOT
       (pins U3-27 SW2-1 SW2-1@1 R3-2)
@@ -2073,6 +2136,18 @@
     (net /Power/LED_PWR
       (pins R1-2 D4-2)
     )
+    (net /Sensors/B2_N
+      (pins U6-4 R94-1 R92-2 C25-2)
+    )
+    (net /Sensors/B2_NI
+      (pins R92-1 J18-2)
+    )
+    (net /Sensors/B2_P
+      (pins U6-2 R93-2 R91-2 C25-1)
+    )
+    (net /Sensors/B2_PI
+      (pins R91-1 J18-1)
+    )
     (net /Sensors/BT_N
       (pins U4-5 R8-2 R10-1 C16-2)
     )
@@ -2104,88 +2179,94 @@
       (pins R11-1 J6-1)
     )
     (net "/User Interface/BTN_COOL"
-      (pins U5-8 R55-2 J16-7)
+      (pins U5-8 R61-2 J16-7)
     )
     (net "/User Interface/BTN_DRUM"
-      (pins U5-6 R53-2 J16-5)
+      (pins U5-6 R59-2 J16-5)
     )
     (net "/User Interface/BTN_EJECT"
-      (pins U5-9 R56-2 J16-8)
+      (pins U5-9 R62-2 J16-8)
     )
     (net "/User Interface/BTN_FAN"
-      (pins U5-7 R54-2 J16-6)
+      (pins U5-7 R60-2 J16-6)
     )
     (net "/User Interface/BTN_HEAT"
-      (pins U5-5 R52-2 J16-4)
+      (pins U5-5 R58-2 J16-4)
     )
     (net "/User Interface/BTN_START"
-      (pins U5-4 R51-2 J16-3)
+      (pins U5-4 R57-2 J16-3)
     )
     (net "/User Interface/CHAFF_SW"
-      (pins U5-11 R58-2 J17-1)
+      (pins U5-11 R64-2 J17-1)
     )
     (net "/User Interface/ENC_SW"
-      (pins U5-10 R57-2 J16-11)
+      (pins U5-10 R63-2 J16-11)
     )
     (net "/User Interface/LED_ALARM_D"
-      (pins U5-19 R65-1)
+      (pins U5-19 R71-1)
     )
     (net "/User Interface/LED_ALARM_K"
-      (pins R65-2 J16-19)
+      (pins R71-2 J16-19)
     )
     (net "/User Interface/LED_COOL_D"
-      (pins U5-17 R63-1)
+      (pins U5-17 R69-1)
     )
     (net "/User Interface/LED_COOL_K"
-      (pins R63-2 J16-17)
+      (pins R69-2 J16-17)
     )
     (net "/User Interface/LED_DRUM_D"
-      (pins U5-15 R61-1)
+      (pins U5-15 R67-1)
     )
     (net "/User Interface/LED_DRUM_K"
-      (pins R61-2 J16-15)
+      (pins R67-2 J16-15)
     )
     (net "/User Interface/LED_EJECT_D"
-      (pins U5-18 R64-1)
+      (pins U5-18 R70-1)
     )
     (net "/User Interface/LED_EJECT_K"
-      (pins R64-2 J16-18)
+      (pins R70-2 J16-18)
     )
     (net "/User Interface/LED_FAN_D"
-      (pins U5-16 R62-1)
+      (pins U5-16 R68-1)
     )
     (net "/User Interface/LED_FAN_K"
-      (pins R62-2 J16-16)
+      (pins R68-2 J16-16)
     )
     (net "/User Interface/LED_HEAT_D"
-      (pins U5-14 R60-1)
+      (pins U5-14 R66-1)
     )
     (net "/User Interface/LED_HEAT_K"
-      (pins R60-2 J16-14)
+      (pins R66-2 J16-14)
     )
     (net "/User Interface/LED_START_D"
-      (pins U5-13 R59-1)
+      (pins U5-13 R65-1)
     )
     (net "/User Interface/LED_START_K"
-      (pins R59-2 J16-13)
+      (pins R65-2 J16-13)
     )
     (net "/User Interface/TFT_MOSI"
-      (pins R48-2 J15-6)
+      (pins R54-2 J15-6)
     )
     (net "/User Interface/TFT_SCK"
-      (pins R47-2 J15-7)
+      (pins R53-2 J15-7)
     )
     (net AUXAC_CMD
       (pins U5-20 R27-1)
     )
     (net BUZZER
-      (pins U3-26 R45-1)
+      (pins U3-26 R51-1)
+    )
+    (net CONV_PWM
+      (pins U3-35 R45-1)
     )
     (net COOLM_CMD
       (pins U3-6 R23-1)
     )
     (net CTP_INT
-      (pins U3-12 R49-2 J15-13)
+      (pins U3-12 R55-2 J15-13)
+    )
+    (net DRUMDC_PWM
+      (pins U3-25 R47-1)
     )
     (net DRUM_CMD
       (pins U3-5 R37-1 R21-1)
@@ -2194,16 +2275,10 @@
       (pins U3-7 R25-1)
     )
     (net ENC_A
-      (pins U3-11 R66-2 J16-9 C22-1)
+      (pins U3-11 R72-2 J16-9 C22-1)
     )
     (net ENC_B
-      (pins U3-31 R67-2 J16-10 C23-1)
-    )
-    (net EXP_IO42
-      (pins U3-35 J7-4)
-    )
-    (net EXP_IO48
-      (pins U3-25 J7-5)
+      (pins U3-31 R73-2 J16-10 C23-1)
     )
     (net FAN_COOL_PWM
       (pins U3-9 R41-1)
@@ -2212,14 +2287,15 @@
       (pins U3-8 R39-1)
     )
     (net GND
-      (pins U5-2 U5-3 U5-12 U5-21 U4-3 U3-1 U3-40 U3-41 U3-41@1 U3-41@2 U3-41@3 U3-41@4
-        U3-41@5 U3-41@6 U3-41@7 U3-41@8 U3-41@9 U3-41@10 U3-41@11 U3-41@12 U2-1 U1-4
-        TP4-1 SW2-2 SW2-2@1 SW1-2 SW1-2@1 R5-2 R46-2 R44-2 R42-2 R40-2 R4-2 R38-2
-        R35-2 R32-2 R30-2 R28-2 R26-2 R24-2 R22-2 R17-2 R14-2 R10-2 Q9-2 Q8-2 Q5-2
-        Q4-2 Q3-2 Q2-2 Q12-2 Q11-2 Q10-2 Q1-2 J9-2 J7-3 J7-8 J4-1 J3-A1 J3-A12 J3-B1
-        J3-B12 J3-SH J3-SH@1 J3-SH@2 J3-SH@3 J2-2 J17-2 J16-2 J16-12 J15-2 J10-2 J1-2
-        D4-1 C9-2 C8-2 C7-2 C6-2 C5-2 C3-2 C23-2 C22-2 C21-2 C20-2 C2-2 C19-2 C18-2
-        C15-2 C14-2 C13-2 C12-2 C11-2 C10-2 C1-2)
+      (pins U6-1 U6-3 U6-5 U6-10 U6-13 U6-16 U6-17 U6-18 U6-21 U5-2 U5-3 U5-12 U5-21
+        U4-3 U3-1 U3-40 U3-41 U3-41@1 U3-41@2 U3-41@3 U3-41@4 U3-41@5 U3-41@6 U3-41@7
+        U3-41@8 U3-41@9 U3-41@10 U3-41@11 U3-41@12 U2-1 U1-4 TP4-1 SW2-2 SW2-2@1 SW1-2
+        SW1-2@1 R94-2 R52-2 R50-2 R5-2 R48-2 R46-2 R44-2 R42-2 R40-2 R4-2 R38-2 R35-2
+        R32-2 R30-2 R28-2 R26-2 R24-2 R22-2 R17-2 R14-2 R10-2 Q9-2 Q8-2 Q5-2 Q4-2
+        Q3-2 Q2-2 Q15-2 Q14-2 Q13-2 Q12-2 Q11-2 Q10-2 Q1-2 J9-2 J7-3 J7-6 J4-1 J3-A1
+        J3-A12 J3-B1 J3-B12 J3-SH J3-SH@1 J3-SH@2 J3-SH@3 J2-2 J17-2 J16-2 J16-12
+        J15-2 J10-2 J1-2 D4-1 C9-2 C8-2 C7-2 C6-2 C5-2 C3-2 C24-2 C23-2 C22-2 C21-2
+        C20-2 C2-2 C19-2 C18-2 C15-2 C14-2 C13-2 C12-2 C11-2 C10-2 C1-2)
     )
     (net HEAT1_CMD
       (pins U3-4 R31-1)
@@ -2231,13 +2307,13 @@
       (pins U3-15 R18-2 C19-1)
     )
     (net I2C_SCL
-      (pins U5-22 U3-38 R20-2 J7-7 J15-10)
+      (pins U6-19 U5-22 U3-38 R20-2 J7-5 J15-10)
     )
     (net I2C_SDA
-      (pins U5-23 U3-39 R19-2 J7-6 J15-12)
+      (pins U6-20 U5-23 U3-39 R19-2 J7-4 J15-12)
     )
     (net IOX_INT
-      (pins U5-1 U3-24 R50-2)
+      (pins U5-1 U3-24 R56-2)
     )
     (net LIGHT_PWM
       (pins U3-10 R43-1)
@@ -2249,10 +2325,13 @@
       (pins U4-9 U3-21)
     )
     (net SPI_MOSI
-      (pins U4-10 U3-19 R48-1)
+      (pins U4-10 U3-19 R54-1)
     )
     (net SPI_SCK
-      (pins U4-1 U3-20 R47-1)
+      (pins U4-1 U3-20 R53-1)
+    )
+    (net STIR_PWM
+      (pins U3-16 R49-1)
     )
     (net TC_CS
       (pins U4-2 U3-34 R6-2)
@@ -2293,33 +2372,54 @@
     (net "unconnected-(U3-IO37-Pad30)"
       (pins U3-30)
     )
-    (net "unconnected-(U3-IO46-Pad16)"
-      (pins U3-16)
+    (net "unconnected-(U6-Alert_1-Pad11)"
+      (pins U6-11)
     )
-    (class kicad_default "/DC Outputs/BUZ_G" "/DC Outputs/COOL_G" "/DC Outputs/EXH_G"
-      "/DC Outputs/LIGHT_G" /MCU/BOOT /MCU/ESP_EN /MCU/U0RXD /MCU/U0TXD /MCU/USB_CC1
-      /MCU/USB_CC2 /MCU/USB_DN /MCU/USB_DP /Outputs/AUXAC_G /Outputs/AUXAC_OUT
-      /Outputs/COOLM_G /Outputs/COOLM_OUT /Outputs/DRUM_G /Outputs/DRUM_OUT
-      /Outputs/EJECT_G /Outputs/EJECT_OUT /Outputs/HEAT1_G /Outputs/HEAT1_LED
-      /Outputs/HEAT1_OUT /Outputs/HEAT2_G /Outputs/HEAT2_LED /Outputs/HEAT2_OUT
-      /Outputs/ILK_G /Outputs/MASTER_G /Outputs/MASTER_OUT /Power/BUCK_BST
-      /Power/LED_PWR /Sensors/BT_N /Sensors/BT_NI /Sensors/BT_P /Sensors/BT_PI
-      /Sensors/CT_BIAS /Sensors/CT_SIG /Sensors/ET_N /Sensors/ET_NI /Sensors/ET_P
-      /Sensors/ET_PI "/User Interface/BTN_COOL" "/User Interface/BTN_DRUM"
-      "/User Interface/BTN_EJECT" "/User Interface/BTN_FAN" "/User Interface/BTN_HEAT"
-      "/User Interface/BTN_START" "/User Interface/CHAFF_SW" "/User Interface/ENC_SW"
-      "/User Interface/LED_ALARM_D" "/User Interface/LED_ALARM_K" "/User Interface/LED_COOL_D"
-      "/User Interface/LED_COOL_K" "/User Interface/LED_DRUM_D" "/User Interface/LED_DRUM_K"
-      "/User Interface/LED_EJECT_D" "/User Interface/LED_EJECT_K" "/User Interface/LED_FAN_D"
-      "/User Interface/LED_FAN_K" "/User Interface/LED_HEAT_D" "/User Interface/LED_HEAT_K"
-      "/User Interface/LED_START_D" "/User Interface/LED_START_K" "/User Interface/TFT_MOSI"
-      "/User Interface/TFT_SCK" AUXAC_CMD BUZZER COOLM_CMD CTP_INT DRUM_CMD
-      EJECT_CMD ENC_A ENC_B EXP_IO42 EXP_IO48 FAN_COOL_PWM FAN_EXH_PWM HEAT1_CMD
-      HEAT2_CMD HEAT_ISENSE I2C_SCL I2C_SDA IOX_INT LIGHT_PWM MASTER_CMD SPI_MISO
-      SPI_MOSI SPI_SCK TC_CS TFT_BL TFT_CS TFT_DC TFT_RST "unconnected-(J15-Pin_14-Pad14)"
-      "unconnected-(J15-Pin_9-Pad9)" "unconnected-(J3-SBU1-PadA8)" "unconnected-(J3-SBU2-PadB8)"
-      "unconnected-(U3-IO35-Pad28)" "unconnected-(U3-IO36-Pad29)" "unconnected-(U3-IO37-Pad30)"
-      "unconnected-(U3-IO46-Pad16)"
+    (net "unconnected-(U6-Alert_2-Pad12)"
+      (pins U6-12)
+    )
+    (net "unconnected-(U6-Alert_3-Pad14)"
+      (pins U6-14)
+    )
+    (net "unconnected-(U6-Alert_4-Pad15)"
+      (pins U6-15)
+    )
+    (net "unconnected-(U6-OC_Alert-Pad9)"
+      (pins U6-9)
+    )
+    (net "unconnected-(U6-SC_Alert-Pad7)"
+      (pins U6-7)
+    )
+    (net "unconnected-(U6-V_{SENSE}-Pad6)"
+      (pins U6-6)
+    )
+    (class kicad_default "/DC Outputs/BUZ_G" "/DC Outputs/CONV_G" "/DC Outputs/COOL_G"
+      "/DC Outputs/DRUMDC_G" "/DC Outputs/EXH_G" "/DC Outputs/LIGHT_G" "/DC Outputs/STIR_G"
+      /MCU/BOOT /MCU/ESP_EN /MCU/U0RXD /MCU/U0TXD /MCU/USB_CC1 /MCU/USB_CC2
+      /MCU/USB_DN /MCU/USB_DP /Outputs/AUXAC_G /Outputs/AUXAC_OUT /Outputs/COOLM_G
+      /Outputs/COOLM_OUT /Outputs/DRUM_G /Outputs/DRUM_OUT /Outputs/EJECT_G
+      /Outputs/EJECT_OUT /Outputs/HEAT1_G /Outputs/HEAT1_LED /Outputs/HEAT1_OUT
+      /Outputs/HEAT2_G /Outputs/HEAT2_LED /Outputs/HEAT2_OUT /Outputs/ILK_G
+      /Outputs/MASTER_G /Outputs/MASTER_OUT /Power/BUCK_BST /Power/LED_PWR
+      /Sensors/B2_N /Sensors/B2_NI /Sensors/B2_P /Sensors/B2_PI /Sensors/BT_N
+      /Sensors/BT_NI /Sensors/BT_P /Sensors/BT_PI /Sensors/CT_BIAS /Sensors/CT_SIG
+      /Sensors/ET_N /Sensors/ET_NI /Sensors/ET_P /Sensors/ET_PI "/User Interface/BTN_COOL"
+      "/User Interface/BTN_DRUM" "/User Interface/BTN_EJECT" "/User Interface/BTN_FAN"
+      "/User Interface/BTN_HEAT" "/User Interface/BTN_START" "/User Interface/CHAFF_SW"
+      "/User Interface/ENC_SW" "/User Interface/LED_ALARM_D" "/User Interface/LED_ALARM_K"
+      "/User Interface/LED_COOL_D" "/User Interface/LED_COOL_K" "/User Interface/LED_DRUM_D"
+      "/User Interface/LED_DRUM_K" "/User Interface/LED_EJECT_D" "/User Interface/LED_EJECT_K"
+      "/User Interface/LED_FAN_D" "/User Interface/LED_FAN_K" "/User Interface/LED_HEAT_D"
+      "/User Interface/LED_HEAT_K" "/User Interface/LED_START_D" "/User Interface/LED_START_K"
+      "/User Interface/TFT_MOSI" "/User Interface/TFT_SCK" AUXAC_CMD BUZZER
+      CONV_PWM COOLM_CMD CTP_INT DRUMDC_PWM DRUM_CMD EJECT_CMD ENC_A ENC_B
+      FAN_COOL_PWM FAN_EXH_PWM HEAT1_CMD HEAT2_CMD HEAT_ISENSE I2C_SCL I2C_SDA
+      IOX_INT LIGHT_PWM MASTER_CMD SPI_MISO SPI_MOSI SPI_SCK STIR_PWM TC_CS
+      TFT_BL TFT_CS TFT_DC TFT_RST "unconnected-(J15-Pin_14-Pad14)" "unconnected-(J15-Pin_9-Pad9)"
+      "unconnected-(J3-SBU1-PadA8)" "unconnected-(J3-SBU2-PadB8)" "unconnected-(U3-IO35-Pad28)"
+      "unconnected-(U3-IO36-Pad29)" "unconnected-(U3-IO37-Pad30)" "unconnected-(U6-Alert_1-Pad11)"
+      "unconnected-(U6-Alert_2-Pad12)" "unconnected-(U6-Alert_3-Pad14)" "unconnected-(U6-Alert_4-Pad15)"
+      "unconnected-(U6-OC_Alert-Pad9)" "unconnected-(U6-SC_Alert-Pad7)" "unconnected-(U6-V_{SENSE}-Pad6)"
       (circuit
         (use_via "Via[0-1]_600:300_um")
       )
@@ -2328,9 +2428,10 @@
         (clearance 200)
       )
     )
-    (class Power +12V +3V3 +5V "/DC Outputs/BUZ_N" "/DC Outputs/COOL_N" "/DC Outputs/EXH_N"
-      "/DC Outputs/LIGHT_N" /Outputs/HEAT_ILK /Power/+12V_IN /Power/+5V_BUCK
-      /Power/BUCK_SW GND VBUS
+    (class Power +12V +3V3 +5V "/DC Outputs/BUZ_N" "/DC Outputs/CONV_N" "/DC Outputs/COOL_N"
+      "/DC Outputs/DRUMDC_N" "/DC Outputs/EXH_N" "/DC Outputs/LIGHT_N" "/DC Outputs/STIR_N"
+      /Outputs/HEAT_ILK /Power/+12V_IN /Power/+5V_BUCK /Power/BUCK_SW GND
+      VBUS
       (circuit
         (use_via "Via[0-1]_800:400_um")
       )

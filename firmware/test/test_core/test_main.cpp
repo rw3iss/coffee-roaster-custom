@@ -199,6 +199,104 @@ void test_two_bean_probes_are_averaged() {
     TEST_ASSERT_FLOAT_WITHIN(0.01, 100, s.in.bt);
 }
 
+namespace {
+Snapshot beanTick(BeanMode mode, bool ok1, bool ok2, Millis now = 1000, Controller* ctl = nullptr) {
+    Controller local;
+    Controller& c = ctl ? *ctl : local;
+    Settings st;
+    st.beanProbes = 2;
+    st.beanMode = mode;
+    st.offset[kBean2] = 2;  // calibration applies per probe
+    c.setSettings(st);
+    Readings in;
+    in.probe[kBean1] = 100;
+    in.probe[kBean2] = 108;
+    in.probeOk[kBean1] = ok1;
+    in.probeOk[kBean2] = ok2;
+    in.probe[kEnv] = 150;
+    in.probeOk[kEnv] = true;
+    c.tick(in, now);
+    Snapshot s;
+    c.snapshot(s);
+    return s;
+}
+}  // namespace
+
+void test_bean_mode_average_bean1_bean2() {
+    Snapshot s = beanTick(BeanMode::Average, true, true);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 105, s.in.bt);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 100, s.in.probe[kBean1]);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 110, s.in.probe[kBean2]);
+    s = beanTick(BeanMode::Bean1, true, true);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 100, s.in.bt);
+    s = beanTick(BeanMode::Bean2, true, true);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 110, s.in.bt);
+    TEST_ASSERT_TRUE(s.notice.empty());
+    // Single probe configured: beanMode is ignored.
+    Controller c;
+    Settings st;
+    st.beanMode = BeanMode::Bean2;
+    c.setSettings(st);
+    Readings in;
+    in.probe[kBean1] = 90;
+    in.probe[kBean2] = 120;
+    in.probeOk[kBean1] = in.probeOk[kBean2] = true;
+    c.tick(in, 1000);
+    c.snapshot(s);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 90, s.in.bt);
+}
+
+void test_bean_mode_falls_back_to_the_other_probe() {
+    Snapshot s = beanTick(BeanMode::Bean1, false, true);
+    TEST_ASSERT_TRUE(s.in.btOk);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 110, s.in.bt);
+    TEST_ASSERT_TRUE(s.notice.find("bean 2") != std::string::npos);
+    s = beanTick(BeanMode::Bean2, true, false);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 100, s.in.bt);
+    TEST_ASSERT_TRUE(s.notice.find("bean 1") != std::string::npos);
+    s = beanTick(BeanMode::Average, true, false);
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 100, s.in.bt);
+    s = beanTick(BeanMode::Average, false, false);
+    TEST_ASSERT_FALSE(s.in.btOk);
+}
+
+void test_bean_mode_json_and_log_columns() {
+    Settings st;
+    JsonDocument doc;
+    json::write(st, doc.to<JsonObject>());
+    TEST_ASSERT_EQUAL_STRING("average", doc["beanMode"].as<const char*>());
+    deserializeJson(doc, R"({"beanProbes":2,"beanMode":"bean2"})");
+    std::string err;
+    TEST_ASSERT_TRUE_MESSAGE(json::read(doc.as<JsonObjectConst>(), st, err), err.c_str());
+    TEST_ASSERT_EQUAL(int(BeanMode::Bean2), int(st.beanMode));
+    deserializeJson(doc, R"({"beanMode":"both"})");
+    TEST_ASSERT_FALSE(json::read(doc.as<JsonObjectConst>(), st, err));
+    TEST_ASSERT_EQUAL(int(BeanMode::Bean2), int(st.beanMode));
+
+    // Status: both bean probes + env; log: b1, b2 per sample.
+    Controller c;
+    c.setProfile(quickProfile());
+    Snapshot s = beanTick(BeanMode::Bean1, true, true, 1000, &c);
+    JsonDocument out;
+    json::write(s, out.to<JsonObject>());
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 100, out["bean1"].as<float>());
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 110, out["bean2"].as<float>());
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 150, out["env"].as<float>());
+    TEST_ASSERT_EQUAL_STRING("bean1", out["beanMode"].as<const char*>());
+    std::string why;
+    Command pre;
+    pre.type = CommandType::Preheat;
+    TEST_ASSERT_TRUE(c.handle(pre, why));
+    beanTick(BeanMode::Bean1, true, true, 2100, &c);
+    TEST_ASSERT_EQUAL(1, int(c.log().samples.size()));
+    TEST_ASSERT_EQUAL(1000, c.log().samples[0].b1);
+    TEST_ASSERT_EQUAL(1100, c.log().samples[0].b2);
+    JsonDocument log;
+    json::write(c.log(), log.to<JsonObject>());
+    TEST_ASSERT_EQUAL_STRING("t,bt,et,sp,heat,fan,b1,b2", log["columns"].as<const char*>());
+    TEST_ASSERT_FLOAT_WITHIN(0.01, 110, log["samples"][0][7].as<float>());
+}
+
 void test_command_parsing() {
     JsonDocument doc;
     deserializeJson(doc, R"({"value":42})");
@@ -233,6 +331,9 @@ int main(int, char**) {
     RUN_TEST(test_lost_bean_probe_stops_the_heater);
     RUN_TEST(test_current_with_heater_off_is_a_stuck_heater);
     RUN_TEST(test_two_bean_probes_are_averaged);
+    RUN_TEST(test_bean_mode_average_bean1_bean2);
+    RUN_TEST(test_bean_mode_falls_back_to_the_other_probe);
+    RUN_TEST(test_bean_mode_json_and_log_columns);
     RUN_TEST(test_command_parsing);
     RUN_TEST(test_ktype_matches_nist_table);
     RUN_TEST(test_builtin_profiles_are_valid);

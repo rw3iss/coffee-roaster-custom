@@ -107,8 +107,9 @@ lv_obj_t* chart(lv_obj_t* parent, int w, int h) {
 
 // ------------------------------------------------------------------------------------------------ Roast tab
 struct RoastTab {
-    lv_obj_t *phase, *profile, *timer, *bt, *et, *sp, *ror, *heat, *notice, *chart;
-    lv_chart_series_t *sBt, *sEt, *sSp;
+    lv_obj_t *phase, *profile, *timer, *bt, *beans, *et, *sp, *ror, *heat, *notice, *chart;
+    lv_chart_series_t *sBt, *sEt, *sSp, *sB1, *sB2;
+    bool twoBeans = false;
     lv_obj_t *cDrum, *cFan, *cConv, *cCool, *cEject, *cLight, *cAux;
     lv_obj_t *primary, *mark, *minus, *plus, *stop;
     Phase shownPhase = Phase::Fault;
@@ -163,6 +164,10 @@ struct RoastTab {
         lv_obj_set_size(left, 132, LV_PCT(100));
         lv_obj_set_flex_flow(left, LV_FLEX_FLOW_COLUMN);
         bt = label(left, "--", &lv_font_montserrat_40, theme::bt());
+        beans = label(left, "", &lv_font_montserrat_12, theme::muted());
+        lv_obj_set_width(beans, 132);
+        lv_label_set_long_mode(beans, LV_LABEL_LONG_CLIP);
+        lv_obj_add_flag(beans, LV_OBJ_FLAG_HIDDEN);
         et = label(left, "ET --", &lv_font_montserrat_20, theme::et());
         sp = label(left, "SP --", &lv_font_montserrat_16, theme::sp());
         ror = label(left, "RoR --", &lv_font_montserrat_14);
@@ -173,6 +178,10 @@ struct RoastTab {
         lv_obj_set_size(chartBox, 328, LV_PCT(100));
         chart = ui::chart(chartBox, 328, 150);
         sSp = lv_chart_add_series(chart, theme::sp(), LV_CHART_AXIS_PRIMARY_Y);
+        sB1 = lv_chart_add_series(chart, theme::bean1(), LV_CHART_AXIS_PRIMARY_Y);
+        sB2 = lv_chart_add_series(chart, theme::bean2(), LV_CHART_AXIS_PRIMARY_Y);
+        lv_chart_hide_series(chart, sB1, true);
+        lv_chart_hide_series(chart, sB2, true);
         sEt = lv_chart_add_series(chart, theme::et(), LV_CHART_AXIS_PRIMARY_Y);
         sBt = lv_chart_add_series(chart, theme::bt(), LV_CHART_AXIS_PRIMARY_Y);
         notice = label(chartBox, "", &lv_font_montserrat_14);
@@ -204,6 +213,23 @@ struct RoastTab {
         lv_label_set_text(profile, s.profileName.c_str());
         lv_label_set_text(timer, clock(s.roastSec > 0 ? s.roastSec : s.phaseSec).c_str());
         lv_label_set_text(bt, temp(s.in.bt, f, s.in.btOk).c_str());
+        const bool two = s.beanProbes == 2;
+        if (two) {
+            // "*" marks the probe BT follows (Settings beanMode); none = average.
+            const char* m1 = s.beanMode == BeanMode::Bean1 ? "*" : "";
+            const char* m2 = s.beanMode == BeanMode::Bean2 ? "*" : "";
+            lv_label_set_text(beans, (std::string("B1") + m1 + " " + temp(s.in.probe[kBean1], f, s.in.probeOk[kBean1]) +
+                                      "  B2" + m2 + " " + temp(s.in.probe[kBean2], f, s.in.probeOk[kBean2]))
+                                         .c_str());
+            lv_obj_set_style_text_color(beans, s.beanSplit ? theme::danger() : theme::muted(), 0);
+        }
+        if (two != twoBeans) {
+            twoBeans = two;
+            if (two) lv_obj_remove_flag(beans, LV_OBJ_FLAG_HIDDEN);
+            else lv_obj_add_flag(beans, LV_OBJ_FLAG_HIDDEN);
+            lv_chart_hide_series(chart, sB1, !two);
+            lv_chart_hide_series(chart, sB2, !two);
+        }
         lv_label_set_text(et, ("ET " + temp(s.in.et, f, s.in.etOk)).c_str());
         if (s.setpoint > 0) {
             std::string t = "SP " + temp(s.setpoint, f);
@@ -275,6 +301,8 @@ struct RoastTab {
                 const bool have = n && t <= logEnd;
                 lv_chart_set_value_by_id(chart, sBt, i, have && log.samples[j].bt ? log.samples[j].bt / 10 : LV_CHART_POINT_NONE);
                 lv_chart_set_value_by_id(chart, sEt, i, have && log.samples[j].et ? log.samples[j].et / 10 : LV_CHART_POINT_NONE);
+                lv_chart_set_value_by_id(chart, sB1, i, have && twoBeans && log.samples[j].b1 ? log.samples[j].b1 / 10 : LV_CHART_POINT_NONE);
+                lv_chart_set_value_by_id(chart, sB2, i, have && twoBeans && log.samples[j].b2 ? log.samples[j].b2 / 10 : LV_CHART_POINT_NONE);
                 const float sp = t < chargeAt ? p.preheat.temp : p.setpointAt(t - chargeAt);
                 lv_chart_set_value_by_id(chart, sSp, i, n ? int32_t(sp) : LV_CHART_POINT_NONE);
             }
@@ -454,8 +482,14 @@ struct ManualTab {
 
 // ------------------------------------------------------------------------------------------------ Settings tab
 struct SettingsTab {
-    lv_obj_t *info, *units;
+    lv_obj_t *info, *units, *beanMode;
 
+    static void onBeanMode(lv_event_t* e) {
+        Settings s = app().settings();
+        s.beanMode = BeanMode(lv_dropdown_get_selected(static_cast<lv_obj_t*>(lv_event_get_target(e))));
+        std::string why;
+        app().updateSettings(s, why);
+    }
     static void onUnits(lv_event_t*) {
         Settings s = app().settings();
         s.fahrenheit = !s.fahrenheit;
@@ -469,6 +503,11 @@ struct SettingsTab {
         info = label(page, "", &lv_font_montserrat_14);
         lv_obj_t* r = row(page, 40);
         units = button(r, "Units: C", onUnits, nullptr, 140);
+        label(r, "  BT from");
+        beanMode = lv_dropdown_create(r);
+        lv_dropdown_set_options_static(beanMode, "Average\nBean 1\nBean 2");  // order of roaster::BeanMode
+        lv_obj_set_width(beanMode, 130);
+        lv_obj_add_event_cb(beanMode, onBeanMode, LV_EVENT_VALUE_CHANGED, nullptr);
         label(page, "Change other settings from the app (USB / Bluetooth).", &lv_font_montserrat_12, theme::muted());
     }
 
@@ -505,6 +544,10 @@ struct SettingsTab {
                               unsigned(app().storage().totalBytes() / 1024),
                               app().lastLogName().empty() ? "-" : app().lastLogName().c_str());
         setButtonText(units, st.fahrenheit ? "Units: F" : "Units: C");
+        if (!lv_dropdown_is_open(beanMode) && lv_dropdown_get_selected(beanMode) != uint32_t(st.beanMode))
+            lv_dropdown_set_selected(beanMode, uint32_t(st.beanMode));
+        if (st.beanProbes == 2) lv_obj_remove_state(beanMode, LV_STATE_DISABLED);
+        else lv_obj_add_state(beanMode, LV_STATE_DISABLED);
     }
 };
 

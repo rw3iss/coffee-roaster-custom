@@ -18,7 +18,7 @@ void write(const Settings& s, JsonObject o);
 bool read(JsonObjectConst o, Settings& s, std::string& err);  // partial updates allowed
 
 void write(const Snapshot& s, JsonObject o);   // the "status" message body
-void write(const RoastLog& l, JsonObject o);   // samples as [t, bt, et, sp, heat, fan] rows
+void write(const RoastLog& l, JsonObject o);   // samples as [t, bt, et, sp, heat, fan, b1, b2] rows
 
 enum class Parse { Ok, NotControl, Invalid };
 // A control command ("preheat", "heat", "mark", ...) with its arguments.

@@ -27,6 +27,8 @@ struct Snapshot {
     bool alarm = false;     // beeping for the user's attention
     std::string notice;     // last message for the user ("Preheat done: add the beans", ...)
     bool beanSplit = false; // the two bean probes disagree by more than Settings::beanMismatch
+    int beanProbes = 1;     // Settings::beanProbes (bean 2 is shown only when 2)
+    BeanMode beanMode = BeanMode::Average;
     Snapshot() {
         for (float& m : marks) m = -1;
     }
@@ -86,6 +88,7 @@ private:
     bool aux_ = false;
     float light_ = -1;        // window light %: < 0 = automatic (on while roasting)
     bool beanSplit_ = false;  // two bean probes disagree
+    bool beanFallback_ = false;  // BT comes from the other bean probe than beanMode asks for
 
     // Buzzer: beepsLeft_ short beeps, or a slow alarm until silenced
     int beepsLeft_ = 0;

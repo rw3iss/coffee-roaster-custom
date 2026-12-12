@@ -7,6 +7,8 @@ $chip: #2e2724;
 $accent: #d9a441;
 $bt: #ff5a4e;
 $et: #ff9f43;
+$bean1: #a8574f;
+$bean2: #b07a9a;
 $sp: #5ab0ff;
 $heat: #ff7a3d;
 $danger: #c0392b;
@@ -41,20 +43,27 @@ nav { margin-bottom: 16px; }
   &.phase-fault { background: $danger; } }
 .clock { font-size: 28px; font-variant-numeric: tabular-nums; }
 
-.readings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0;
+.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 12px 0;
   .reading { background: $panel; border-radius: 8px; padding: 10px; display: flex; flex-direction: column;
     strong { font-size: 26px; font-variant-numeric: tabular-nums; } }
-  .bt strong { color: $bt; } .et strong { color: $et; } .sp strong { color: $sp; } .heat strong { color: $heat; } }
+  .bt strong { color: $bt; } .et strong { color: $et; } .sp strong { color: $sp; } .heat strong { color: $heat; }
+  .b1 strong { color: $bean1; } .b2 strong { color: $bean2; } .split strong { text-decoration: underline wavy $danger; } }
 
 .chart { width: 100%; height: 260px; background: $panel; border-radius: 8px;
   .grid { stroke: $chip; stroke-width: 1; }
   polyline { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-  .bt { stroke: $bt; } .et { stroke: $et; } .sp { stroke: $sp; stroke-dasharray: 6 4; } .fan { stroke: $accent; } }
+  .bt { stroke: $bt; } .et { stroke: $et; } .b1, .b2 { stroke-width: 1.5; opacity: 0.8; }
+  .b1 { stroke: $bean1; } .b2 { stroke: $bean2; } .sp { stroke: $sp; stroke-dasharray: 6 4; } .fan { stroke: $accent; } }
 
 .chips { display: flex; gap: 6px; margin: 10px 0; flex-wrap: wrap;
   .chip { background: $chip; color: $muted; padding: 4px 10px; border-radius: 6px; font-size: 13px;
     &.on { background: $accent; color: $bg; } } }
 .actions button { min-width: 90px; }
+
+.settings { margin-top: 16px; background: $panel; border-radius: 8px; padding: 10px 12px;
+  summary { cursor: pointer; color: $muted; }
+  label { margin-top: 8px; }
+  select { background: $chip; color: $text; border: 0; border-radius: 6px; padding: 6px 10px; font: inherit; } }
 
 .profiles { display: grid; grid-template-columns: 240px 1fr; gap: 16px;
   .list { list-style: none; margin: 0; padding: 0; background: $panel; border-radius: 8px;

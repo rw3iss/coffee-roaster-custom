@@ -89,8 +89,10 @@ All return `{"ok": true}` or an error that says why the command does not fit now
   "phase": "roasting",          // idle preheat ready roasting dropping cooling done manual fault
   "fault": "over_temp_bt",      // only in phase "fault"
   "profile": "medium",
-  "bt": 187.3, "et": 231.0,     // missing = no reading
-  "probes": [187.1, null, 231.0], // raw channels: bean 1, bean 2, environment
+  "bt": 187.3, "et": 231.0,     // missing = no reading. BT per beanProbes / beanMode (Settings)
+  "probes": [187.1, 187.5, 231.0], // per channel (offsets added): bean 1, bean 2, environment; null = no reading
+  "bean1": 187.1, "bean2": 187.5, "env": 231.0, // the same by name; missing = no reading (bean2: also when beanProbes is 1)
+  "beanProbes": 2, "beanMode": "average",       // copies of the settings, so a display knows what BT is
   "ror": 9.4,                   // BT C/min (30 s fit)
   "sp": 189.0, "spOffset": 2,   // setpoint on the control probe, user shift
   "amps": 11.2,                 // heater current (with a CT)
@@ -128,18 +130,31 @@ curves are `[[t, value], ...]` in time order (straight lines between points, fla
 ## Settings
 
 `deviceName`, `fahrenheit` (display only), `pid` {`kp`, `ki`, `kd`}, `heatWindowSec`, `heaterCount` (1 / 2),
-`beanProbes` (1 / 2), `beanMismatch`, `maxHeatPct`, `maxBt`, `maxEt`, `currentSensor`, `ctAmpsPerVolt`,
+`beanProbes` (1 / 2), `beanMode` (below), `beanMismatch`, `maxHeatPct`, `maxBt`, `maxEt`, `currentSensor`, `ctAmpsPerVolt`,
 `heaterMinAmps`, `heaterOffMaxAmps`, `noEffectSec`, `noEffectRise`, `noEffectBelow`, `offset` [bean 1, bean 2, env].
 Meanings and limits: `firmware/lib/roaster_core/src/roaster/Settings.h`.
+
+`beanMode`: how BT comes from the bean probes. Default `"average"`. Only used when `beanProbes` is 2; with one
+bean probe, BT = bean 1.
+
+| `beanMode` | Both read | Only bean 1 reads | Only bean 2 reads | Neither |
+|---|---|---|---|---|
+| `"average"` | (bean 1 + bean 2) / 2 | bean 1 + notice | bean 2 + notice | fault `sensor_bt` |
+| `"bean1"` | bean 1 | bean 1 + notice | bean 2 + notice | fault `sensor_bt` |
+| `"bean2"` | bean 2 | bean 1 + notice | bean 2 + notice | fault `sensor_bt` |
+
+`beanSplit` is set in every mode when both read and differ by more than `beanMismatch`.
 
 ## Roast log
 
 ```json
 {"profile": "medium", "profileName": "Medium (City+)", "chargeAt": 612, "marks": {"charge": 0, "first_crack": 540},
- "columns": "t,bt,et,sp,heat,fan", "samples": [[0, 24.5, 26.0, 190.0, 100, 15], ...]}
+ "columns": "t,bt,et,sp,heat,fan,b1,b2", "samples": [[0, 24.5, 26.0, 190.0, 100, 15, 24.4, 24.6], ...]}
 ```
 
-`t` = s since the log started (preheat); roast time = `t - chargeAt`. One sample per second.
+`t` = s since the log started (preheat); roast time = `t - chargeAt`. One sample per second. `b1` / `b2` = bean
+probe 1 / 2 (C, offsets added); 0 = no reading or not fitted (as for `bt` / `et`). Logs from older firmware have
+only the first six columns: read `columns`.
 
 ## Artisan (TC4) over USB
 

@@ -14,6 +14,8 @@ export type Fault =
 
 export type MarkName = 'charge' | 'dry_end' | 'first_crack' | 'first_crack_end' | 'second_crack' | 'drop';
 export type ProbeName = 'bt' | 'et';
+/** How BT comes from two bean probes (Settings.beanProbes = 2). A probe that fails: BT from the other one. */
+export type BeanMode = 'average' | 'bean1' | 'bean2';
 
 /** [seconds since charge, value] */
 export type CurvePoint = [number, number];
@@ -40,8 +42,14 @@ export interface Status {
   profile: string;
   bt?: number;
   et?: number;
-  /** Raw channels: bean 1, bean 2, environment (null = no reading). */
+  /** Per channel (offsets added): bean 1, bean 2, environment (null = no reading). */
   probes: (number | null)[];
+  /** Bean probe 1 / 2 and environment by name; missing = no reading (bean2: also when beanProbes is 1). */
+  bean1?: number;
+  bean2?: number;
+  env?: number;
+  beanProbes?: 1 | 2;
+  beanMode?: BeanMode;
   ror: number;
   sp?: number;
   spOffset?: number;
@@ -81,6 +89,7 @@ export interface Settings {
   heatWindowSec: number;
   heaterCount: 1 | 2;
   beanProbes: 1 | 2;
+  beanMode: BeanMode;
   beanMismatch: number;
   maxHeatPct: number;
   maxBt: number;
@@ -119,14 +128,21 @@ export interface Hello {
   storageTotal: number;
 }
 
+export type LogRow =
+  | [number, number, number, number, number, number]
+  | [number, number, number, number, number, number, number, number];
+
 export interface RoastLog {
   profile: string;
   profileName: string;
   chargeAt: number;
   marks: Partial<Record<MarkName, number>>;
   columns: string;
-  /** [t, bt, et, sp, heat, fan] per second; t = s since the log started. */
-  samples: [number, number, number, number, number, number][];
+  /**
+   * [t, bt, et, sp, heat, fan, b1, b2] per second; t = s since the log started, b1 / b2 = bean probe 1 / 2
+   * (0 = no reading). Logs from older firmware have only the first six columns.
+   */
+  samples: LogRow[];
 }
 
 /** Roast control commands and their arguments. */

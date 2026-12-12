@@ -24,14 +24,22 @@ void Controller::setSettings(const Settings& s) {
     pid_.setGains(s.pid);
 }
 
-// BT from the bean probe(s), ET from the environment probe, calibration offsets added.
+// BT from the bean probe(s) per Settings::beanMode, ET from the environment probe, calibration offsets added.
 void Controller::deriveTemps() {
     for (int i = 0; i < kProbeCount; ++i)
         if (in_.probeOk[i]) in_.probe[i] += settings_.offset[i];
-    const bool b1 = in_.probeOk[kBean1], b2 = settings_.beanProbes == 2 && in_.probeOk[kBean2];
+    const bool two = settings_.beanProbes == 2;
+    const bool b1 = in_.probeOk[kBean1], b2 = two && in_.probeOk[kBean2];
+    const BeanMode mode = two ? settings_.beanMode : BeanMode::Bean1;
     in_.btOk = b1 || b2;
-    in_.bt = b1 && b2 ? (in_.probe[kBean1] + in_.probe[kBean2]) / 2 : b1 ? in_.probe[kBean1] : b2 ? in_.probe[kBean2] : 0;
+    if (b1 && b2 && mode == BeanMode::Average) in_.bt = (in_.probe[kBean1] + in_.probe[kBean2]) / 2;
+    else if (mode == BeanMode::Bean2) in_.bt = b2 ? in_.probe[kBean2] : b1 ? in_.probe[kBean1] : 0;
+    else in_.bt = b1 ? in_.probe[kBean1] : b2 ? in_.probe[kBean2] : 0;
     beanSplit_ = b1 && b2 && std::fabs(in_.probe[kBean1] - in_.probe[kBean2]) > settings_.beanMismatch;
+    // Two probes fitted, one reads: say so once (both lost is the SensorBt fault).
+    const bool fallback = two && (b1 != b2);
+    if (fallback && !beanFallback_) notice_ = b1 ? "Bean probe 2 lost: BT from bean 1" : "Bean probe 1 lost: BT from bean 2";
+    beanFallback_ = fallback;
     in_.etOk = in_.probeOk[kEnv];
     in_.et = in_.etOk ? in_.probe[kEnv] : 0;
 }
@@ -331,6 +339,8 @@ void Controller::logSample(Millis now) {
     s.t = int16_t((now - logStart_) / 1000);
     s.bt = in_.btOk ? tenths(in_.bt) : 0;
     s.et = in_.etOk ? tenths(in_.et) : 0;
+    s.b1 = in_.probeOk[kBean1] ? tenths(in_.probe[kBean1]) : 0;
+    s.b2 = settings_.beanProbes == 2 && in_.probeOk[kBean2] ? tenths(in_.probe[kBean2]) : 0;
     s.sp = tenths(setpoint_);
     s.heat = uint8_t(heatPct_);
     s.fan = out_.exhaustFan;
@@ -354,6 +364,8 @@ void Controller::snapshot(Snapshot& s) const {
     s.alarm = alarm_;
     s.notice = notice_;
     s.beanSplit = beanSplit_;
+    s.beanProbes = settings_.beanProbes;
+    s.beanMode = settings_.beanMode;
 }
 
 }  // namespace roaster

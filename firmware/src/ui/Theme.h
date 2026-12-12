@@ -12,6 +12,8 @@ inline lv_color_t muted() { return lv_color_hex(0x9c918a); }
 inline lv_color_t chipOff() { return lv_color_hex(0x2e2724); }
 inline lv_color_t accent() { return lv_color_hex(0xd9a441); }  // crema
 inline lv_color_t bt() { return lv_color_hex(0xff5a4e); }
+inline lv_color_t bean1() { return lv_color_hex(0xa8574f); }  // dim: the single bean probes under BT
+inline lv_color_t bean2() { return lv_color_hex(0xb07a9a); }
 inline lv_color_t et() { return lv_color_hex(0xff9f43); }
 inline lv_color_t sp() { return lv_color_hex(0x5ab0ff); }
 inline lv_color_t heat() { return lv_color_hex(0xff7a3d); }

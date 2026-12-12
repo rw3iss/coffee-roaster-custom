@@ -1,5 +1,6 @@
 // Machine settings (stored on the board, edited from the screen or the apps). JSON: protocol/PROTOCOL.md "Settings".
 #pragma once
+#include <cstdint>
 #include <string>
 
 namespace roaster {
@@ -10,13 +11,19 @@ struct PidGains {
     float kd = 20.0f;  // % per C/s
 };
 
+// How BT comes from two bean probes (Settings::beanProbes == 2). A probe that fails: BT from the other one.
+enum class BeanMode : uint8_t { Average, Bean1, Bean2 };
+const char* beanModeName(BeanMode m);
+bool beanModeFromName(const char* s, BeanMode& out);
+
 struct Settings {
     std::string deviceName = "Roaster";  // Bluetooth name
     bool fahrenheit = false;             // display only; everything is stored in Celsius
     PidGains pid;
     float heatWindowSec = 2.0f;          // time-proportional window of the heater (zero-cross switching)
     int heaterCount = 1;                 // LITE: 2 = second heater on HEAT2
-    int beanProbes = 1;                  // 2: bean probe 2 is fitted (BT = the average of both)
+    int beanProbes = 1;                  // 2: bean probe 2 is fitted
+    BeanMode beanMode = BeanMode::Average;  // with 2 bean probes: BT = average, bean 1 or bean 2
     float beanMismatch = 15;             // C: two bean probes further apart than this: notice
     float maxHeatPct = 100;              // limit of the heater demand
 

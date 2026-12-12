@@ -134,6 +134,7 @@ void write(const Settings& s, JsonObject o) {
     o["heatWindowSec"] = s.heatWindowSec;
     o["heaterCount"] = s.heaterCount;
     o["beanProbes"] = s.beanProbes;
+    o["beanMode"] = beanModeName(s.beanMode);
     o["beanMismatch"] = s.beanMismatch;
     o["maxHeatPct"] = s.maxHeatPct;
     o["maxBt"] = s.maxBt;
@@ -161,6 +162,10 @@ bool read(JsonObjectConst o, Settings& s, std::string& err) {
     readNum(o, "heatWindowSec", n.heatWindowSec);
     readNum(o, "heaterCount", n.heaterCount);
     readNum(o, "beanProbes", n.beanProbes);
+    if (JsonVariantConst m = o["beanMode"]; !m.isNull() && !beanModeFromName(m.as<const char*>(), n.beanMode)) {
+        err = "beanMode: \"average\", \"bean1\" or \"bean2\"";
+        return false;
+    }
     readNum(o, "beanMismatch", n.beanMismatch);
     readNum(o, "maxHeatPct", n.maxHeatPct);
     readNum(o, "maxBt", n.maxBt);
@@ -191,6 +196,11 @@ void write(const Snapshot& s, JsonObject o) {
         if (s.in.probeOk[i]) probes.add(round1(s.in.probe[i]));
         else probes.add(nullptr);
     }
+    if (s.in.probeOk[kBean1]) o["bean1"] = round1(s.in.probe[kBean1]);
+    if (s.beanProbes == 2 && s.in.probeOk[kBean2]) o["bean2"] = round1(s.in.probe[kBean2]);
+    if (s.in.probeOk[kEnv]) o["env"] = round1(s.in.probe[kEnv]);
+    o["beanProbes"] = s.beanProbes;
+    o["beanMode"] = beanModeName(s.beanMode);
     o["ror"] = round1(s.ror);
     if (s.setpoint > 0) o["sp"] = round1(s.setpoint);
     if (s.setpointOffset != 0) o["spOffset"] = round1(s.setpointOffset);
@@ -226,7 +236,7 @@ void write(const RoastLog& l, JsonObject o) {
     JsonObject marks = o["marks"].to<JsonObject>();
     for (size_t i = 0; i < size_t(Mark::Count); ++i)
         if (l.marks[i] >= 0) marks[markName(Mark(i))] = round1(l.marks[i]);
-    o["columns"] = "t,bt,et,sp,heat,fan";
+    o["columns"] = "t,bt,et,sp,heat,fan,b1,b2";
     JsonArray rows = o["samples"].to<JsonArray>();
     for (const LogSample& s : l.samples) {
         JsonArray r = rows.add<JsonArray>();
@@ -236,6 +246,8 @@ void write(const RoastLog& l, JsonObject o) {
         r.add(float(s.sp) / 10);
         r.add(s.heat);
         r.add(s.fan);
+        r.add(float(s.b1) / 10);
+        r.add(float(s.b2) / 10);
     }
 }
 

@@ -36,7 +36,7 @@ void setPwm(int pin, uint8_t pct) {
 void Board::begin() {
     // Every output off first (the gates also have pull-downs, so they are off during reset too).
     for (int p : {kPins.heat1, kPins.heat2, kPins.master, kPins.drum, kPins.coolMotor, kPins.eject, kPins.watchdog}) outPin(p);
-    for (int p : {kPins.exhaustFan, kPins.coolFan, kPins.convectionFan}) pwmPin(p, kFanPwmHz);
+    for (int p : {kPins.exhaustFan, kPins.coolFan, kPins.convectionFan, kPins.drumPwm, kPins.coolMotorPwm}) pwmPin(p, kFanPwmHz);
     pwmPin(kPins.light, kLightPwmHz);
     if (kPins.buzzerActive) outPin(kPins.buzzer);
     else pwmPin(kPins.buzzer, kBuzzerHz);
@@ -44,6 +44,8 @@ void Board::begin() {
     caps_.heat2 = kPins.heat2 >= 0;
     caps_.master = kPins.master >= 0;
     caps_.convection = kPins.convectionFan >= 0;
+    caps_.drumSpeed = kPins.drumPwm >= 0;
+    caps_.coolMotorSpeed = kPins.coolMotorPwm >= 0;
     caps_.watchdog = kPins.watchdog >= 0;
 
     Wire.begin(kPins.sda, kPins.scl, 400000);
@@ -105,8 +107,10 @@ void Board::apply(const Outputs& o) {
     setPin(kPins.heat1, o.heat1);
     setPin(kPins.heat2, o.heat2);
     setPin(kPins.master, o.master);
-    setPin(kPins.drum, o.drum > 0);           // relays: on / off (Caps::drumSpeed = false)
+    setPin(kPins.drum, o.drum > 0);  // also enables the heater interlock when a DC drum motor is used
     setPin(kPins.coolMotor, o.coolMotor > 0);
+    setPwm(kPins.drumPwm, o.drum);
+    setPwm(kPins.coolMotorPwm, o.coolMotor);
     setPin(kPins.eject, o.eject);
     setPwm(kPins.exhaustFan, o.exhaustFan);
     setPwm(kPins.coolFan, o.coolFan);

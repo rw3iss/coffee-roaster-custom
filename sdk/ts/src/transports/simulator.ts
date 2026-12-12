@@ -1,7 +1,9 @@
 // A pretend roaster in the browser: builds and demos the apps without hardware. It speaks the same protocol, with a
 // simple heat model and a shortened state machine (the real logic is the firmware's; see firmware/test for its tests).
 import { curveAt, drumAt, fanAt, preheatTemp, roastLength, setpointAt, validateProfile } from '../profile';
-import type { Phase, Profile, Settings, Status } from '../types';
+import type { BeanMode, LogRow, Phase, Profile, Settings, Status } from '../types';
+
+const BEAN_MODES: BeanMode[] = ['average', 'bean1', 'bean2'];
 import type { Transport } from './transport';
 
 const BUILTIN: Profile[] = [
@@ -29,6 +31,8 @@ export class SimTransport implements Transport {
   readonly kind = 'sim';
   /** Seconds of simulated time per real second. */
   speed = 1;
+  /** Bean probe 1 / 2 reading (false: a lost probe, to demo the fallback). */
+  beanOk: [boolean, boolean] = [true, true];
   private lineCb: (l: string) => void = () => {};
   private closeCb: () => void = () => {};
   private timer?: ReturnType<typeof setInterval>;
@@ -38,13 +42,15 @@ export class SimTransport implements Transport {
   private active = 'medium';
   private settings: Settings = {
     deviceName: 'Simulator', fahrenheit: false, pid: { kp: 4, ki: 0.05, kd: 20 }, heatWindowSec: 2, heaterCount: 1,
-    beanProbes: 1, beanMismatch: 15, maxHeatPct: 100, maxBt: 240, maxEt: 280, currentSensor: true, ctAmpsPerVolt: 20,
+    beanProbes: 2, beanMode: 'average', beanMismatch: 15, maxHeatPct: 100, maxBt: 240, maxEt: 280, currentSensor: true, ctAmpsPerVolt: 20,
     heaterMinAmps: 3, heaterOffMaxAmps: 1, noEffectSec: 90, noEffectRise: 3, noEffectBelow: 120, offset: [0, 0, 0],
   };
   private s = { phase: 'idle' as Phase, bt: 24, et: 26, heat: 0, phaseSec: 0, roastSec: 0, charged: false, integral: 0, notice: '' };
   private manual = { heat: 0, fan: 0, drum: 0 };
   private marks: Record<string, number> = {};
-  private log: [number, number, number, number, number, number][] = [];
+  private log: LogRow[] = [];
+  private clock = 0;
+  private beanFallback = false;
   private chargeAt = -1;
 
   async connect() {
@@ -74,7 +80,7 @@ export class SimTransport implements Transport {
     switch (req.cmd) {
       case 'hello':
         return ok({ device: 'coffee-roaster', firmware: 'sim', protocol: 1, board: 'sim', name: 'Simulator',
-          caps: { probes: [true, false, true], heat2: true, master: true, drumSpeed: false, coolMotorSpeed: false,
+          caps: { probes: [true, true, true], heat2: true, master: true, drumSpeed: false, coolMotorSpeed: false,
             convection: true, panel: false, touch: false, watchdog: false }, storageUsed: 12000, storageTotal: 1900000 });
       case 'status':
         return ok(this.status());
@@ -143,12 +149,16 @@ export class SimTransport implements Transport {
         return ok();
       case 'settings.get':
         return ok(this.settings);
-      case 'settings.put':
-        Object.assign(this.settings, req.settings);
+      case 'settings.put': {
+        const ns = { ...this.settings, ...(req.settings as Partial<Settings>) };
+        if (!BEAN_MODES.includes(ns.beanMode)) return fail('beanMode: "average", "bean1" or "bean2"');
+        if (ns.beanProbes !== 1 && ns.beanProbes !== 2) return fail('beanProbes: 1 or 2');
+        this.settings = ns;
         return ok();
+      }
       case 'log.current':
         return ok({ profile: p.id, profileName: p.name, chargeAt: this.chargeAt, marks: this.marks,
-          columns: 't,bt,et,sp,heat,fan', samples: this.log });
+          columns: 't,bt,et,sp,heat,fan,b1,b2', samples: this.log });
       case 'log.list':
         return ok({ logs: [] });
       default:
@@ -167,24 +177,46 @@ export class SimTransport implements Transport {
     return undefined;
   }
 
+  /** The bean probes see the bean mass slightly differently (placement, lag); BT per beanProbes / beanMode. */
+  private beans() {
+    const t = this.clock;
+    const two = this.settings.beanProbes === 2;
+    const b1 = this.beanOk[0] ? +(this.s.bt - 0.6 + 0.8 * Math.sin(t / 40)).toFixed(1) : undefined;
+    const b2 = two && this.beanOk[1] ? +(this.s.bt + 1.4 + 0.6 * Math.sin(t / 25)).toFixed(1) : undefined;
+    const mode = two ? this.settings.beanMode : 'bean1';
+    let bt: number | undefined;
+    if (b1 !== undefined && b2 !== undefined && mode === 'average') bt = +((b1 + b2) / 2).toFixed(1);
+    else if (mode === 'bean2') bt = b2 ?? b1;
+    else bt = b1 ?? b2;
+    const split = b1 !== undefined && b2 !== undefined && Math.abs(b1 - b2) > this.settings.beanMismatch;
+    return { b1, b2, bt, split };
+  }
+
   private step(dt: number) {
     const p = this.profiles.get(this.active)!;
     const s = this.s;
+    this.clock += dt;
     s.phaseSec += dt;
     if (s.charged && ['roasting'].includes(s.phase)) s.roastSec += dt;
     const sp = this.setpoint();
+    const beans = this.beans();
+    const bt = beans.bt ?? s.bt;
+    const fallback = this.settings.beanProbes === 2 && (beans.b1 === undefined) !== (beans.b2 === undefined);
+    if (fallback && !this.beanFallback)
+      s.notice = beans.b1 !== undefined ? 'Bean probe 2 lost: BT from bean 1' : 'Bean probe 1 lost: BT from bean 2';
+    this.beanFallback = fallback;
     if (sp !== undefined) {
-      const err = sp - s.bt;
+      const err = sp - bt;
       s.integral = Math.max(-100, Math.min(100, s.integral + 0.05 * err * dt));
       s.heat = Math.max(0, Math.min(100, 4 * err + s.integral));
     } else s.heat = s.phase === 'manual' ? this.manual.heat : 0;
     s.et += ((s.heat / 100) * 6 - (s.et - 24) * 0.02) * dt;
     s.bt += (s.et - s.bt) * 0.05 * dt;
-    if (s.phase === 'preheat' && s.bt >= preheatTemp(p) - 2 && s.phaseSec > 30) {
+    if (s.phase === 'preheat' && bt >= preheatTemp(p) - 2 && s.phaseSec > 30) {
       s.phase = 'ready';
       s.notice = 'Preheat done: add the beans, then Charge';
     }
-    if (s.phase === 'roasting' && (s.roastSec >= roastLength(p) || (p.drop?.temp && s.bt >= p.drop.temp)))
+    if (s.phase === 'roasting' && (s.roastSec >= roastLength(p) || (p.drop?.temp && bt >= p.drop.temp)))
       s.notice = 'Drop now';
     if (s.phase === 'dropping' && s.phaseSec >= (p.drop?.ejectSec ?? 10)) {
       s.phase = 'cooling';
@@ -196,7 +228,8 @@ export class SimTransport implements Transport {
       s.notice = 'Roast done';
     }
     if (['preheat', 'ready', 'roasting', 'dropping', 'cooling'].includes(s.phase) && Math.floor(s.phaseSec) !== Math.floor(s.phaseSec - dt))
-      this.log.push([this.log.length, +s.bt.toFixed(1), +s.et.toFixed(1), sp ?? 0, Math.round(s.heat), this.status().out.fan]);
+      this.log.push([this.log.length, beans.bt ?? 0, +s.et.toFixed(1), sp ?? 0, Math.round(s.heat), this.status().out.fan,
+        beans.b1 ?? 0, beans.b2 ?? 0]);
     const now = Date.now();
     if (this.statusEvery && now - this.lastStatus >= this.statusEvery) {
       this.lastStatus = now;
@@ -210,10 +243,14 @@ export class SimTransport implements Transport {
     const roasting = s.phase === 'roasting';
     const active = ['preheat', 'ready', 'roasting'].includes(s.phase);
     const window = (Date.now() / 1000) % 2;
-    const last = this.log.length > 30 ? this.log[this.log.length - 31][1] : s.bt;
+    const { b1, b2, bt, split } = this.beans();
+    const et = +s.et.toFixed(1);
+    const last = this.log.length > 30 ? this.log[this.log.length - 31][1] : (bt ?? 0);
     return {
-      phase: s.phase, profile: p.id, bt: +s.bt.toFixed(1), et: +s.et.toFixed(1), probes: [+s.bt.toFixed(1), null, +s.et.toFixed(1)],
-      ror: this.log.length > 30 ? +((s.bt - last) * 2).toFixed(1) : 0, sp: this.setpoint(), roastSec: s.roastSec,
+      phase: s.phase, profile: p.id, bt, et, probes: [b1 ?? null, b2 ?? null, et], bean1: b1, bean2: b2, env: et,
+      beanProbes: this.settings.beanProbes, beanMode: this.settings.beanMode,
+      ...(split ? { beanSplit: true } : {}),
+      ror: this.log.length > 30 && bt !== undefined ? +((bt - last) * 2).toFixed(1) : 0, sp: this.setpoint(), roastSec: s.roastSec,
       phaseSec: s.phaseSec, amps: window < (s.heat / 100) * 2 ? 11 : 0,
       out: {
         heat: Math.round(s.heat), heat1: window < (s.heat / 100) * 2, heat2: false, master: active,

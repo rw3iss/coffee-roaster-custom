@@ -11,8 +11,8 @@ namespace board {
 struct Caps {
     bool probe[roaster::kProbeCount] = {false, false, false};  // channel fitted and answering at start
     bool heat2 = false, master = false;
-    bool drumSpeed = false, coolMotorSpeed = false;  // relays on both boards: on / off only
-    bool convection = false;                         // PWM on the expansion header (needs a MOSFET module)
+    bool drumSpeed = false, coolMotorSpeed = false;  // DC motor PWM channels (LITE); otherwise relays, on / off
+    bool convection = false;                         // LITE: own channel; Rev A: expansion header + MOSFET module
     bool panel = false, touch = false, watchdog = false;
 };
 

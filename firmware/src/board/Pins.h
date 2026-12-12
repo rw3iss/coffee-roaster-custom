@@ -1,4 +1,4 @@
-// GPIO maps of the two controller boards (hardware/roaster-controller and hardware/roaster-lite).
+// GPIO maps of the two controller boards (hardware/roaster-controller rev A and hardware/roaster-lite rev L2).
 // Pick the board with the PlatformIO environment: -e rev-a or -e lite.
 #pragma once
 #include <cstdint>
@@ -18,6 +18,7 @@ struct Pins {
     int tcCs[3];                   // per channel: bean 1, bean 2, environment (kNone: not on this bus)
     // Outputs
     int heat1, heat2, master, drum, coolMotor, eject;
+    int drumPwm, coolMotorPwm;     // optional 12 V DC motor channels (speed); the relay outputs still switch too
     int exhaustFan, coolFan, light, convectionFan, buzzer;
     bool buzzerActive;             // true: on/off buzzer; false: magnetic transducer driven with a tone
     int watchdog;                  // TPS3823 WDI (Rev A, JP1 closed)
@@ -32,6 +33,7 @@ constexpr Pins kPins = {
     /*tft*/ 12, 11, 13, 10, 9, 14, 21,
     /*tc bus*/ 39, 40, kNone, /*cs*/ {41, kNone, 42},
     /*heat1*/ 4, /*heat2*/ kNone, /*master*/ kNone, /*drum*/ 5, /*coolMotor*/ 6, /*eject*/ 7,
+    /*drumPwm*/ kNone, /*coolMotorPwm*/ kNone,
     /*exhaust*/ 15, /*coolFan*/ 16, /*light*/ 17, /*convection*/ 48, /*buzzer*/ 45, /*buzzerActive*/ false,
     /*watchdog*/ 46, /*heaterCurrent*/ 3, /*enc*/ 18, 38,
 };
@@ -42,6 +44,7 @@ constexpr Pins kPins = {
     /*tft*/ 12, 11, 13, 10, 9, 14, 21,
     /*tc bus = display bus*/ 12, 13, 11, /*cs: one ADS1118 reads bean 1 + environment*/ {41, kNone, 41},
     /*heat1*/ 4, /*heat2*/ 39, /*master*/ 40, /*drum*/ 5, /*coolMotor*/ 6, /*eject*/ 7,
+    /*drumPwm*/ 48, /*coolMotorPwm*/ 46,
     /*exhaust*/ 15, /*coolFan*/ 16, /*light*/ 17, /*convection*/ 42, /*buzzer*/ 45, /*buzzerActive*/ true,
     /*watchdog*/ kNone, /*heaterCurrent*/ 3, /*enc*/ 18, 38,
 };

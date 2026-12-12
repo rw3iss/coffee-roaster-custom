@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RoasterClient, SimTransport, curveAt, setpointAt, validateProfile, type Profile } from '../src';
+import { RoasterClient, SimTransport, curveAt, setpointAt, validateProfile, type Profile, type RoastLog, type Status } from '../src';
 
 const medium: Profile = {
   id: 'medium',
@@ -35,6 +35,69 @@ describe('client over the simulator', () => {
     await expect(client.control({ cmd: 'charge' })).rejects.toThrow('preheat first');
     await client.control({ cmd: 'preheat' });
     expect((await client.request<{ phase: string }>('status')).phase).toBe('preheat');
+    await client.close();
+  });
+});
+
+describe('bean probes in the simulator', () => {
+  const statusOf = (client: RoasterClient) => client.request<Status>('status');
+
+  it('reports both bean probes and follows beanMode', async () => {
+    const sim = new SimTransport();
+    const client = new RoasterClient(sim);
+    await client.open(0);
+    let s = await statusOf(client);
+    expect(s.beanProbes).toBe(2);
+    expect(s.beanMode).toBe('average');
+    expect(s.bean1).toBeTypeOf('number');
+    expect(s.bean2).toBeTypeOf('number');
+    expect(s.bean1).not.toBe(s.bean2);
+    expect(s.probes).toEqual([s.bean1, s.bean2, s.env]);
+    expect(s.bt).toBeCloseTo((s.bean1! + s.bean2!) / 2, 0);
+
+    await client.saveSettings({ beanMode: 'bean2' });
+    s = await statusOf(client);
+    expect(s.bt).toBe(s.bean2);
+    await client.saveSettings({ beanMode: 'bean1' });
+    s = await statusOf(client);
+    expect(s.bt).toBe(s.bean1);
+    await expect(client.saveSettings({ beanMode: 'both' as never })).rejects.toThrow('beanMode');
+
+    await client.saveSettings({ beanProbes: 1, beanMode: 'bean2' });
+    s = await statusOf(client);
+    expect(s.bean2).toBeUndefined();
+    expect(s.bt).toBe(s.bean1);
+    await client.close();
+  });
+
+  it('falls back to the other probe with a notice', async () => {
+    const sim = new SimTransport();
+    const client = new RoasterClient(sim);
+    await client.open(0);
+    await client.saveSettings({ beanMode: 'bean1' });
+    sim.beanOk = [false, true];
+    await new Promise((r) => setTimeout(r, 150));
+    const s = await statusOf(client);
+    expect(s.bean1).toBeUndefined();
+    expect(s.bt).toBe(s.bean2);
+    expect(s.notice).toMatch(/bean 2/);
+    await client.close();
+  });
+
+  it('logs b1 and b2 per sample', async () => {
+    const sim = new SimTransport();
+    sim.speed = 20;
+    const client = new RoasterClient(sim);
+    await client.open(0);
+    await client.control({ cmd: 'preheat' });
+    await new Promise((r) => setTimeout(r, 250));
+    const log = await client.request<RoastLog>('log.current');
+    expect(log.columns).toBe('t,bt,et,sp,heat,fan,b1,b2');
+    expect(log.samples.length).toBeGreaterThan(0);
+    const row = log.samples[0];
+    expect(row).toHaveLength(8);
+    expect(row[6]).toBeGreaterThan(0);
+    expect(row[7]).toBeGreaterThan(0);
     await client.close();
   });
 });

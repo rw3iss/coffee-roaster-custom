@@ -7,7 +7,7 @@
 	(title_block
 		(title "Coffee Roaster Controller LITE")
 		(date "2026-12-12")
-		(rev "L1")
+		(rev "L2")
 		(company "Hottop KN-8828 retrofit")
 		(comment 1 "Top level / overview")
 	)
@@ -164,7 +164,7 @@
 			)
 		)
 	)
-	(text "Thermocouples (ADS1118), heater current (CT), expansion"
+	(text "Thermocouples (ADS1118 + MCP9600), heater current (CT), expansion"
 		(exclude_from_sim no)
 		(at 280.9 32.98 0)
 		(effects
@@ -173,7 +173,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d0af5076-f0c8-56d4-a9b7-3c30c506609d")
+		(uuid "2e23e46f-f463-576e-b86d-1ebb7bc57178")
 	)
 	(sheet
 		(at 20.32 60.96)
@@ -348,7 +348,7 @@
 		)
 		(uuid "9c37bc51-eb5d-54d4-8a95-63066e0b22ae")
 	)
-	(text "Low-cost controller for a Hottop KN-8828. NO MAINS ON THIS BOARD.\nInput: external 12 V >= 2.5 A supply (J1 terminal or J2 jack). AP63205 buck -> 5 V, AMS1117 -> 3.3 V. USB-C can power logic.\nMains loads: off-board 12 V 4-channel relay module (J9: drum, cooling motor, eject, spare)\n             + 30 A heater master relay module (J10) + 1-2 DC-input SSRs for the heater(s) (J11).\nHeater SSR drivers are interlocked in hardware with DRUM_CMD. CT clamp on J8 detects a stuck SSR / open element.\nThermocouples: one ADS1118 reads BT + ET (ungrounded K-type), internal cold-junction sensor.\nDC loads: exhaust fan, cooling fan, light (12 V low-side PWM). 12 V active buzzer.\nUI: ST7796S SPI TFT + FT6336U touch (J15); TCA9555 front panel (J16, Rev A pinout)."
+	(text "Low-cost controller for a Hottop KN-8828. NO MAINS ON THIS BOARD.\nInput: external 12 V >= 2.5 A supply (J1 terminal or J2 jack). AP63205 buck -> 5 V, AMS1117 -> 3.3 V. USB-C can power logic.\nMains loads: off-board 12 V 4-channel relay module (J9: drum, cooling motor, eject, spare)\n             + 30 A heater master relay module (J10) + 1-2 DC-input SSRs for the heater(s) (J11).\nHeater SSR drivers are interlocked in hardware with DRUM_CMD. CT clamp on J8 detects a stuck SSR / open element.\nThermocouples: ADS1118 reads bean 1 + env (ungrounded K-type); optional MCP9600 (I2C) reads bean 2.\nDC loads: exhaust fan, cooling fan, light, + optional convection fan, DC drum, DC stirrer (12 V PWM). Buzzer.\nUI: ST7796S SPI TFT + FT6336U touch (J15); TCA9555 front panel (J16, Rev A pinout)."
 		(exclude_from_sim no)
 		(at 20.32 106 0)
 		(effects
@@ -370,7 +370,7 @@
 		)
 		(uuid "89329ef3-96c5-5355-a33d-023013291061")
 	)
-	(text "IO0  BOOT                IO12 SPI_SCK (TFT + ADC)   IO39 HEAT2_CMD\nIO1  I2C_SDA             IO13 SPI_MISO (ADC only)   IO40 MASTER_CMD\nIO2  I2C_SCL             IO14 TFT_RST / CTP_RST     IO41 TC_CS (ADS1118)\nIO3  HEAT_ISENSE (CT)    IO15 FAN_EXH_PWM           IO42 EXP_IO42 (spare)\nIO4  HEAT1_CMD           IO16 FAN_COOL_PWM          IO43/44 UART0\nIO5  DRUM_CMD            IO17 LIGHT_PWM             IO45 BUZZER\nIO6  COOLM_CMD           IO18 ENC_A                 IO46 not used (strap)\nIO7  EJECT_CMD           IO19/20 USB D-/D+          IO47 IOX_INT\nIO8  CTP_INT             IO21 TFT_BL                IO48 EXP_IO48 (spare)\nIO9  TFT_DC              IO38 ENC_B\nIO10 TFT_CS              IO35-37 reserved (PSRAM)\nIO11 SPI_MOSI            TCA9555: P00-07 buttons/enc/chaff, P10-16 LEDs, P17 AUXAC_CMD"
+	(text "IO0  BOOT                IO12 SPI_SCK (TFT + ADC)   IO39 HEAT2_CMD\nIO1  I2C_SDA             IO13 SPI_MISO (ADC only)   IO40 MASTER_CMD\nIO2  I2C_SCL             IO14 TFT_RST / CTP_RST     IO41 TC_CS (ADS1118)\nIO3  HEAT_ISENSE (CT)    IO15 FAN_EXH_PWM           IO42 CONV_PWM        \nIO4  HEAT1_CMD           IO16 FAN_COOL_PWM          IO43/44 UART0\nIO5  DRUM_CMD            IO17 LIGHT_PWM             IO45 BUZZER\nIO6  COOLM_CMD           IO18 ENC_A                 IO46 STIR_PWM (strap)\nIO7  EJECT_CMD           IO19/20 USB D-/D+          IO47 IOX_INT\nIO8  CTP_INT             IO21 TFT_BL                IO48 DRUMDC_PWM      \nIO9  TFT_DC              IO38 ENC_B\nIO10 TFT_CS              IO35-37 reserved (PSRAM)\nIO11 SPI_MOSI            TCA9555: P00-07 buttons/enc/chaff, P10-16 LEDs, P17 AUXAC_CMD"
 		(exclude_from_sim no)
 		(at 20.32 141 0)
 		(effects

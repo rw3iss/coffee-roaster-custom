@@ -8,7 +8,7 @@ There are two board versions:
 | Version | Folder | Summary |
 |---|---|---|
 | Rev A (full) | `roaster-controller/` | Everything on one 4.75" × 4.5" board: mains PSU, 4 relays, heater triac. PCBWay, ~$300–400 for 2. |
-| LITE (rev L1) | [`roaster-lite/`](roaster-lite/README.md) | 95 × 75 mm, 12 V only. External 12 V supply, relay module, master relay, SSR(s), ADS1118, heater 2 output. JLCPCB SMT, ~$70–100 for 2. |
+| LITE (rev L2) | [`roaster-lite/`](roaster-lite/README.md) | 100 × 90 mm, 12 V only. External 12 V supply, relay module, master relay, SSR(s), ADS1118 + MCP9600 (3 probes), heater 2 output, optional convection / DC drum / DC stirrer PWM. JLCPCB SMT, ~$70–100 for 2. |
 
 This file documents Rev A. See `roaster-lite/README.md` for the LITE board.
 
@@ -149,11 +149,11 @@ The firmware (`../firmware`) supports these features; what each board needs:
 
 | Feature | Rev A / LITE now | Change |
 |---|---|---|
-| Third thermocouple (second bean probe) | Two channels on the board (bean, environment) | **None needed:** an MCP9600 thermocouple board (I2C 0x60) on Rev A J6 (Qwiic) or LITE J7 (I2C pins) is found at start-up. Next revision: a third channel on the board (Rev A: a third MAX31855; LITE: a second ADS1118 with its CS on IO48). |
-| Drum and cooling stirrer speed | Relays: on / off | The Hottop's motors are fixed-speed AC gear motors. For real speed control, fit 12 V / 24 V DC gear motors and drive them with PWM MOSFET channels (next revision: two more low-side channels like the fan outputs). The firmware already sends % to these outputs (`hello.caps.drumSpeed`). |
-| Convection fan (inside the chamber) | PWM on the expansion header (Rev A IO48, LITE IO42) | An external 12 V MOSFET module. Next revision: a fourth low-side PWM channel with its own JST connector. |
+| Third thermocouple (second bean probe) | Rev A: 2 channels. LITE L2: 3 channels (ADS1118 bean 1 + env, MCP9600 U6 bean 2 on J18) | Rev A: plug an MCP9600 board (I2C 0x60) into J6 (Qwiic); the firmware finds it at start-up. LITE: none. |
+| Drum and cooling stirrer speed | Rev A: relays (on / off). LITE L2: relays + DC PWM channels J20 (drum, IO48) and J21 (stirrer, IO46) | The Hottop's motors are fixed-speed AC gear motors. For speed control, fit 12 V DC gear motors on J20 / J21. The firmware sends % to them (`hello.caps.drumSpeed`, `coolMotorSpeed`) and still drives DRUM_CMD for the heater interlock. Rev A: an external MOSFET module. |
+| Convection fan (inside the chamber) | Rev A: PWM on the expansion header IO48. LITE L2: J19 (IO42), own MOSFET channel | Rev A: an external 12 V MOSFET module. LITE: none. |
 | Window light dimming | PWM channel already (Rev A J14 / LITE J14) | None. |
-| Memory for a larger UI and many profiles | ESP32-S3 with 8 MB PSRAM; 8 MB (LITE) / 16 MB (Rev A) flash | **None needed.** The firmware with LVGL is ~1.2 MB; LittleFS has 1.9 MB (LITE) / 7.9 MB (Rev A) for profiles and the last 50 roast logs. For LITE, the N16R8 module (+$1) gives room for over-the-air updates and more logs: same footprint, change U3 and `board_upload.flash_size`. |
+| Memory for a larger UI and many profiles | ESP32-S3-WROOM-1-N16R8 on both boards: 16 MB flash, 8 MB PSRAM | **None needed.** The firmware with LVGL is ~1.2 MB; two 4 MB app slots allow over-the-air updates; LittleFS has 7.9 MB for profiles and the last 50 roast logs. |
 | LITE shared SPI bus | The display and the ADS1118 share SCK / MOSI / MISO | The firmware locks the bus per transfer. If the display shows glitches on real hardware, the next revision gives the ADS1118 its own SCK / MISO pins. |
 
 ## PCB

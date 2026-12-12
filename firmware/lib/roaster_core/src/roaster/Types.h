@@ -43,7 +43,7 @@ enum ProbeIndex : uint8_t { kBean1 = 0, kBean2 = 1, kEnv = 2, kProbeCount = 3 };
 struct Readings {
     float probe[kProbeCount] = {0, 0, 0};       // raw, per channel
     bool probeOk[kProbeCount] = {false, false, false};
-    // Derived by the controller: BT = bean probes (averaged when both read), ET = environment probe.
+    // Derived by the controller: BT = bean probe(s) per Settings::beanMode, ET = environment probe.
     float bt = 0, et = 0;
     bool btOk = false, etOk = false;
     float heaterAmps = 0;

@@ -15,7 +15,7 @@ and talks to the apps over USB and Bluetooth (`../protocol/PROTOCOL.md`).
 3. Build and flash for your board:
    ```bash
    cd firmware
-   pio run -e lite -t upload      # LITE board
+   pio run -e lite -t upload      # LITE board (16 MB module; use -e lite-8mb for an N8R8)
    pio run -e rev-a -t upload     # Rev A board
    ```
 4. Watch the log / talk to it:
@@ -82,11 +82,12 @@ watchdog (close JP1 once this firmware runs).
 ## Using it
 
 - **Roast tab**: phase, timer, bean / environment / target temperature, rate of rise, heater power, the chart
-  (bean, environment and the profile's planned curve ahead), the outputs, and the buttons: **Preheat → Charge →
+  (bean, environment and the profile's planned curve ahead; with two bean probes also bean 1 / bean 2 as
+  readings and dim chart lines), the outputs, and the buttons: **Preheat → Charge →
   Drop**, **Mark** (dry end, first crack, …), **−/+** (shift the target), **Stop / Silence**.
 - **Profiles tab**: pick the active profile and preview its curves. Edit profiles in the app (`../apps/web`).
 - **Manual tab**: drive every output by hand (the heater still needs the drum, and the safety checks stay on).
-- **Settings tab**: device info, probes, connections, °C / °F.
+- **Settings tab**: device info, probes, connections, °C / °F, **BT from** (bean mode, with two bean probes).
 - **Front panel**: START = the main action (Preheat / Charge / Drop / Reset), HEAT = mark the next event while
   roasting, COOL = cool now, EJECT = drop, encoder = shift the target (manual: heater ±5 %), encoder push = silence.
 
@@ -113,15 +114,28 @@ port. ET = environment probe, BT = bean probe.
 **PID tuning.** Start with the defaults (kp 4, ki 0.05, kd 20). If the bean temperature overshoots the curve,
 lower kp or ki; if it lags behind, raise kp. Watch the chart and the heater % in the app while you change them.
 
+### Bean probes
+
+With `beanProbes` 2, `beanMode` (Settings tab **BT from**, or `settings.put`) picks what BT is. Both probes are
+always shown (status `bean1` / `bean2`, log columns `b1` / `b2`). With one bean probe, BT = bean 1.
+
+| `beanMode` | Both read | One reads | Neither |
+|---|---|---|---|
+| `average` (default) | mean of both | that one + notice | fault `sensor_bt` |
+| `bean1` | bean 1 | that one + notice | fault `sensor_bt` |
+| `bean2` | bean 2 | that one + notice | fault `sensor_bt` |
+
+`beanSplit` (status, bean line in red on the screen) when both read and differ by more than `beanMismatch`.
+
 ### Optional parts
 
 | Part | Setting / wiring |
 |---|---|
-| Second bean probe | An MCP9600 thermocouple board (I2C, address 0x60) on the Qwiic connector (Rev A J6) or the expansion header I2C pins (LITE J7). It is found at start-up. Set `beanProbes` to 2: BT is then the average. |
+| Second bean probe | LITE L2: on the board (MCP9600 U6, probe on J18). Rev A: an MCP9600 board (I2C 0x60) on the Qwiic connector J6. It is found at start-up. Set `beanProbes` to 2 and pick `beanMode` (see "Bean probes"). |
 | Heater current (CT) | Clip the SCT-013-020 on one heater wire, plug it in (Rev A J19, LITE J8), set `currentSensor` to true. |
 | Second heater (LITE) | A second SSR on J11 pin 3, set `heaterCount` to 2. Heater 1 takes the first half of the demand, heater 2 the rest. |
-| Convection fan | PWM on the expansion header (Rev A IO48 = J7 pin 5, LITE IO42 = J7 pin 4) through a 12 V MOSFET module. Set the profile's `convection` curve. |
-| Drum / cooling stirrer speed | The boards switch these motors with relays (on / off). The profile curves and the app already use %: a DC motor with a PWM driver on a spare output gives real speed control (see `../hardware/README.md`, "Board changes"). |
+| Convection fan | LITE L2: J19 (IO42). Rev A: PWM on the expansion header (IO48 = J7 pin 5) through a 12 V MOSFET module. Set the profile's `convection` curve. |
+| Drum / cooling stirrer speed | The relay outputs switch the stock AC motors on / off. LITE L2 also has 12 V DC motor PWM channels: J20 drum (IO48), J21 stirrer (IO46). Fit DC gear motors there for real speed control (`hello.caps.drumSpeed` / `coolMotorSpeed` = true). The drum relay output still switches, so the heater interlock works. |
 
 ## Updating
 

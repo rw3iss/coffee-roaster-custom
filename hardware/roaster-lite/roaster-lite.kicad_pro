@@ -371,6 +371,18 @@
       {
         "netclass": "Power",
         "pattern": "*/HEAT_ILK"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/CONV_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/DRUMDC_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/STIR_N"
       }
     ]
   },

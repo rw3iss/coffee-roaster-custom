@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { formatClock, formatTemp, setpointAt, type ControlCommand, type Profile, type RoastLog } from '@roaster/sdk';
+import { formatClock, formatTemp, setpointAt, type BeanMode, type ControlCommand, type Profile, type RoastLog } from '@roaster/sdk';
 import { CurveChart } from '../components/CurveChart';
 import { connection, useConnection } from '../state';
 
@@ -14,6 +14,8 @@ const PRIMARY: Record<string, { label: string; cmd?: ControlCommand['cmd'] }> = 
   cooling: { label: 'Cooling' },
   manual: { label: 'Manual' },
 };
+
+const BEAN_MODES: Record<BeanMode, string> = { average: 'average', bean1: 'bean 1', bean2: 'bean 2' };
 
 export function Dashboard() {
   const conn = useConnection();
@@ -33,6 +35,9 @@ export function Dashboard() {
   if (!s) return <p class="muted">Waiting for status…</p>;
   const send = (c: ControlCommand) => connection.client?.control(c).then(() => setError('')).catch((e) => setError(e.message));
   const primary = PRIMARY[s.phase];
+  const twoBeans = s.beanProbes === 2;
+  const column = (i: number): [number, number][] =>
+    log?.samples.filter((r) => r[i]).map((r) => [r[0], r[i] as number]) ?? [];
   const chargeAt = log && log.chargeAt >= 0 ? log.chargeAt : (log?.samples.length ?? 0);
   const maxT = Math.max(log?.samples.length ?? 0, chargeAt + (profile?.drop?.maxSec ?? 900) + 60);
   const plan: [number, number][] = profile
@@ -51,7 +56,9 @@ export function Dashboard() {
       </header>
       {(s.fault || s.notice) && <p class={s.fault ? 'banner fault' : 'banner'}>{s.fault ? `Fault: ${s.fault}` : s.notice}</p>}
       <div class="readings">
-        <Reading label="Bean" value={formatTemp(s.bt)} class="bt" />
+        <Reading label={twoBeans ? `Bean (${BEAN_MODES[s.beanMode ?? 'average']})` : 'Bean'} value={formatTemp(s.bt)} class="bt" />
+        {twoBeans && <Reading label="Bean 1" value={formatTemp(s.bean1)} class={s.beanSplit ? 'b1 split' : 'b1'} />}
+        {twoBeans && <Reading label="Bean 2" value={formatTemp(s.bean2)} class={s.beanSplit ? 'b2 split' : 'b2'} />}
         <Reading label="Env" value={formatTemp(s.et)} class="et" />
         <Reading label="Target" value={formatTemp(s.sp)} class="sp" />
         <Reading label="RoR" value={`${s.ror.toFixed(1)}/min`} />
@@ -61,8 +68,9 @@ export function Dashboard() {
         maxT={maxT}
         series={[
           { className: 'sp', points: plan },
-          { className: 'et', points: log?.samples.filter((r) => r[2]).map((r) => [r[0], r[2]]) ?? [] },
-          { className: 'bt', points: log?.samples.filter((r) => r[1]).map((r) => [r[0], r[1]]) ?? [] },
+          ...(twoBeans ? [{ className: 'b1', points: column(6) }, { className: 'b2', points: column(7) }] : []),
+          { className: 'et', points: column(2) },
+          { className: 'bt', points: column(1) },
         ]}
       />
       <div class="chips">
@@ -83,6 +91,27 @@ export function Dashboard() {
         <button class="danger" onClick={() => send({ cmd: s.alarm ? 'silence' : 'stop' })}>{s.alarm ? 'Silence' : 'Stop'}</button>
       </div>
       {error && <p class="banner fault">{error}</p>}
+      <details class="settings">
+        <summary>Settings</summary>
+        <label class="row">
+          BT from
+          <select
+            value={s.beanMode ?? 'average'}
+            disabled={!twoBeans}
+            onChange={(e) =>
+              connection.client
+                ?.saveSettings({ beanMode: e.currentTarget.value as BeanMode })
+                .then(() => setError(''))
+                .catch((err) => setError(err.message))
+            }
+          >
+            {Object.entries(BEAN_MODES).map(([v, label]) => (
+              <option key={v} value={v}>{label}</option>
+            ))}
+          </select>
+          {!twoBeans && <span class="muted">(needs two bean probes: set beanProbes to 2)</span>}
+        </label>
+      </details>
     </section>
   );
 }

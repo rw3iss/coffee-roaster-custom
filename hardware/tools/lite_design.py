@@ -84,7 +84,7 @@ def hdr(ref, value, pins, **k):
                 {str(i + 1): net for i, net in enumerate(pins)}, **k)
 
 
-d = Design("Coffee Roaster Controller LITE", "L1", "2026-12-12", "Hottop KN-8828 retrofit",
+d = Design("Coffee Roaster Controller LITE", "L2", "2026-12-12", "Hottop KN-8828 retrofit",
            project="roaster-lite")
 
 # =====================================================================================
@@ -131,8 +131,8 @@ pw.block("Test points + mounting", [
 # =====================================================================================
 mcu = d.sheet("MCU", "mcu.kicad_sch", "ESP32-S3 module, USB-C, reset/boot, UART")
 
-mcu.block("ESP32-S3-WROOM-1-N8R8", [
-    Part("U3", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1-N8R8", "", {
+mcu.block("ESP32-S3-WROOM-1-N16R8", [
+    Part("U3", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1-N16R8", "", {
         "3V3": "+3V3", "GND": "GND", "EN": "ESP_EN",
         "IO0": "BOOT", "IO1": "I2C_SDA", "IO2": "I2C_SCL", "IO3": "HEAT_ISENSE",
         "IO4": "HEAT1_CMD", "IO5": "DRUM_CMD", "IO6": "COOLM_CMD", "IO7": "EJECT_CMD",
@@ -141,13 +141,13 @@ mcu.block("ESP32-S3-WROOM-1-N8R8", [
         "IO15": "FAN_EXH_PWM", "IO16": "FAN_COOL_PWM", "IO17": "LIGHT_PWM", "IO18": "ENC_A",
         "USB_D-": "USB_DN", "USB_D+": "USB_DP", "IO21": "TFT_BL",
         "IO35": "NC", "IO36": "NC", "IO37": "NC",
-        "IO38": "ENC_B", "IO39": "HEAT2_CMD", "IO40": "MASTER_CMD", "IO41": "TC_CS", "IO42": "EXP_IO42",
-        "RXD0": "U0RXD", "TXD0": "U0TXD", "IO45": "BUZZER", "IO46": "NC", "IO47": "IOX_INT", "IO48": "EXP_IO48",
-    }, mpn="ESP32-S3-WROOM-1-N8R8", mfr="Espressif", LCSC="C2913201",
-        desc="8 MB flash, 8 MB octal PSRAM (IO35-37 used internally)"),
+        "IO38": "ENC_B", "IO39": "HEAT2_CMD", "IO40": "MASTER_CMD", "IO41": "TC_CS", "IO42": "CONV_PWM",
+        "RXD0": "U0RXD", "TXD0": "U0TXD", "IO45": "BUZZER", "IO46": "STIR_PWM", "IO47": "IOX_INT", "IO48": "DRUMDC_PWM",
+    }, mpn="ESP32-S3-WROOM-1-N16R8", mfr="Espressif", LCSC="C2913202",
+        desc="16 MB flash, 8 MB octal PSRAM (IO35-37 used internally)"),
     C("C11", "22uF", "+3V3", "GND", C0805), C("C12", "100nF", "+3V3", "GND"),
 ], note="Antenna at the board edge, no copper under it.\n"
-        "Straps: IO0 pull-up (boot button), IO45 pulled low by the buzzer gate resistor, IO46 left open.")
+        "Straps: IO0 pull-up (boot button), IO45 and IO46 pulled low by their MOSFET gate resistors.")
 
 mcu.block("Reset + boot", [
     R("R2", "10k", "+3V3", "ESP_EN"), C("C13", "1uF", "ESP_EN", "GND"),
@@ -171,7 +171,7 @@ mcu.block("USB-C (power + native USB)", [
 ])
 
 # =====================================================================================
-sn = d.sheet("Sensors", "sensors.kicad_sch", "Thermocouples (ADS1118), heater current (CT), expansion")
+sn = d.sheet("Sensors", "sensors.kicad_sch", "Thermocouples (ADS1118 + MCP9600), heater current (CT), expansion")
 
 tc_parts = [
     Part("U4", "Analog_ADC:ADS1118IDGS", "ADS1118IDGSR", "Package_SO:TSSOP-10_3x3mm_P0.5mm", {
@@ -196,6 +196,21 @@ sn.block("Thermocouples BT (bean) + ET (air), K-type, ungrounded probes", tc_par
          note="AIN0/1 = BT, AIN2/3 = ET, PGA +-0.256 V. Cold junction: ADS1118 internal sensor (place next to J5/J6).\n"
               "Open probe -> input goes to full scale. Firmware converts with the NIST K-type table.")
 
+sn.block("Bean probe 2 — MCP9600 thermocouple-to-I2C (0x60), optional", [
+    Part("U6", "Sensor_Temperature:MCP96xx01x-x-MX", "MCP9600-E/MX", "", {
+        "V_{IN}+": "B2_P", "V_{IN}-": "B2_N", "V_{DD}": "+3V3", "GND": "GND", "ADDR": "GND",
+        "SCL": "I2C_SCL", "SDA": "I2C_SDA", "V_{SENSE}": "NC", "SC_Alert": "NC", "OC_Alert": "NC",
+        "Alert_1": "NC", "Alert_2": "NC", "Alert_3": "NC", "Alert_4": "NC"},
+        mpn="MCP9600-E/MX", mfr="Microchip", LCSC="C220851",
+        desc="Thermocouple EMF to C, own cold-junction sensor. Firmware detects it at boot. DNP to save ~$9."),
+    C("C24", "100nF", "+3V3", "GND"),
+    Part("J18", "Connector:Screw_Terminal_01x02", "TC_B2", TB2_35, {"1": "B2_PI", "2": "B2_NI"},
+         desc="Bean probe 2: 1 = K+ (yellow, US), 2 = K- (red, US). Hand-solder."),
+    R("R91", "100R", "B2_PI", "B2_P"), R("R92", "100R", "B2_NI", "B2_N"),
+    C("C25", "100nF", "B2_P", "B2_N", desc="Differential filter (datasheet fig. 6-9)"),
+    R("R93", "1M", "+3V3", "B2_P", desc="Open-probe detect"), R("R94", "1M", "B2_N", "GND"),
+], note="Second bean probe for averaging or side-by-side display. Place U6 next to J18 (cold junction).")
+
 sn.block("Heater current sense — external clip-on CT", [
     Part("J8", "Connector:Conn_01x02_Pin", "CT IN", XH2, {"1": "CT_SIG", "2": "CT_BIAS"},
          desc="Clip-on CT around ONE heater wire, e.g. YHDC SCT-013-020 (20 A : 1 V). Hand-solder."),
@@ -207,8 +222,8 @@ sn.block("Heater current sense — external clip-on CT", [
 
 sn.block("I2C pull-ups + expansion", [
     R("R19", "4.7k", "+3V3", "I2C_SDA"), R("R20", "4.7k", "+3V3", "I2C_SCL"),
-    hdr("J7", "EXPANSION", ["+5V", "+3V3", "GND", "EXP_IO42", "EXP_IO48", "I2C_SDA", "I2C_SCL", "GND"],
-        desc="Spare IO42, IO48 + I2C. Optional."),
+    hdr("J7", "I2C EXP", ["+5V", "+3V3", "GND", "I2C_SDA", "I2C_SCL", "GND"],
+        desc="I2C expansion (e.g. a third MCP9600 breakout at 0x61-0x67). Optional."),
 ])
 
 # =====================================================================================
@@ -260,6 +275,17 @@ for n, (tag, pwm, j) in enumerate((("EXH", "FAN_EXH_PWM", "J12"), ("COOL", "FAN_
     r, q, dd = r + 2, q + 1, dd + 1
 dcs = d.sheet("DC Outputs", "outputs_dc.kicad_sch", "12 V PWM outputs (fans, light) and buzzer")
 dcs.block("12 V PWM outputs: exhaust fan, cooling fan, light", dc)
+
+ext = []
+for tag, pwm, j, label in (("CONV", "CONV_PWM", "J19", "CONV FAN"), ("DRUMDC", "DRUMDC_PWM", "J20", "DRUM DC"),
+                           ("STIR", "STIR_PWM", "J21", "STIR DC")):
+    ext += [R(f"R{r}", "100R", pwm, f"{tag}_G"), R(f"R{r + 1}", "100k", f"{tag}_G", "GND"),
+            NFET(f"Q{q}", f"{tag}_G", f"{tag}_N"), SS34(f"D{dd}", f"{tag}_N", "+12V"),
+            Part(j, "Connector:Conn_01x02_Pin", label, XH2, {"1": "+12V", "2": f"{tag}_N"}, desc="Hand-solder.")]
+    r, q, dd = r + 2, q + 1, dd + 1
+dcs.block("Optional 12 V PWM outputs: convection fan, DC drum motor, DC cooling-tray stirrer", ext,
+          note="For 12 V DC motors / fans up to ~2 A each (check the 12 V supply budget).\n"
+               "Firmware runs DRUM_CMD with DRUMDC so the heater interlock still works with a DC drum motor.")
 
 dcs.block("Buzzer (12 V active, through-hole)", [
     R(f"R{r}", "100R", "BUZZER", "BUZ_G"), R(f"R{r + 1}", "100k", "BUZ_G", "GND", desc="Also holds IO45 low at reset"),
@@ -324,20 +350,20 @@ d.root_notes += [
      "Mains loads: off-board 12 V 4-channel relay module (J9: drum, cooling motor, eject, spare)\n"
      "             + 30 A heater master relay module (J10) + 1-2 DC-input SSRs for the heater(s) (J11).\n"
      "Heater SSR drivers are interlocked in hardware with DRUM_CMD. CT clamp on J8 detects a stuck SSR / open element.\n"
-     "Thermocouples: one ADS1118 reads BT + ET (ungrounded K-type), internal cold-junction sensor.\n"
-     "DC loads: exhaust fan, cooling fan, light (12 V low-side PWM). 12 V active buzzer.\n"
+     "Thermocouples: ADS1118 reads bean 1 + env (ungrounded K-type); optional MCP9600 (I2C) reads bean 2.\n"
+     "DC loads: exhaust fan, cooling fan, light, + optional convection fan, DC drum, DC stirrer (12 V PWM). Buzzer.\n"
      "UI: ST7796S SPI TFT + FT6336U touch (J15); TCA9555 front panel (J16, Rev A pinout).", 1.27),
     (20.32, 135, "GPIO MAP (ESP32-S3)", 2.5),
     (20.32, 141,
      "IO0  BOOT                IO12 SPI_SCK (TFT + ADC)   IO39 HEAT2_CMD\n"
      "IO1  I2C_SDA             IO13 SPI_MISO (ADC only)   IO40 MASTER_CMD\n"
      "IO2  I2C_SCL             IO14 TFT_RST / CTP_RST     IO41 TC_CS (ADS1118)\n"
-     "IO3  HEAT_ISENSE (CT)    IO15 FAN_EXH_PWM           IO42 EXP_IO42 (spare)\n"
+     "IO3  HEAT_ISENSE (CT)    IO15 FAN_EXH_PWM           IO42 CONV_PWM        \n"
      "IO4  HEAT1_CMD           IO16 FAN_COOL_PWM          IO43/44 UART0\n"
      "IO5  DRUM_CMD            IO17 LIGHT_PWM             IO45 BUZZER\n"
-     "IO6  COOLM_CMD           IO18 ENC_A                 IO46 not used (strap)\n"
+     "IO6  COOLM_CMD           IO18 ENC_A                 IO46 STIR_PWM (strap)\n"
      "IO7  EJECT_CMD           IO19/20 USB D-/D+          IO47 IOX_INT\n"
-     "IO8  CTP_INT             IO21 TFT_BL                IO48 EXP_IO48 (spare)\n"
+     "IO8  CTP_INT             IO21 TFT_BL                IO48 DRUMDC_PWM      \n"
      "IO9  TFT_DC              IO38 ENC_B\n"
      "IO10 TFT_CS              IO35-37 reserved (PSRAM)\n"
      "IO11 SPI_MOSI            TCA9555: P00-07 buttons/enc/chaff, P10-16 LEDs, P17 AUXAC_CMD", 1.27),

@@ -12,6 +12,7 @@ struct LogSample {
     int16_t bt, et;   // C x 10
     int16_t sp;       // C x 10 (0 = none)
     uint8_t heat, fan;
+    int16_t b1, b2;   // C x 10 per bean probe (0 = no reading / not fitted)
 };
 
 struct RoastLog {
