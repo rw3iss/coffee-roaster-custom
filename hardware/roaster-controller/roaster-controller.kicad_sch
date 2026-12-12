@@ -1,0 +1,488 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e")
+	(paper "A3")
+	(title_block
+		(title "Coffee Roaster Controller")
+		(date "2026-12-12")
+		(rev "A")
+		(company "Hottop KN-8828 retrofit")
+		(comment 1 "Top level / overview")
+	)
+	(lib_symbols
+	)
+	(sheet
+		(at 20.32 30.48)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1e61d2ce-81b4-5573-9c95-0f51c4a84420")
+		(property "Sheetname" "Power"
+			(at 20.32 29.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 20.32 48.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-controller"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "Mains input, 12 V PSU, 5 V buck, 3.3 V LDO"
+		(exclude_from_sim no)
+		(at 21.82 32.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "af763c5a-b303-5c39-b22a-12c4a9f87724")
+	)
+	(sheet
+		(at 149.86 30.48)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a0bb9bf9-b2fe-5be2-bbc3-356a61c8f50e")
+		(property "Sheetname" "MCU"
+			(at 149.86 29.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 149.86 48.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-controller"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "ESP32-S3 module, USB-C, reset/boot, hardware watchdog"
+		(exclude_from_sim no)
+		(at 151.36 32.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d4e01494-9324-5bd8-b73e-8865228d21a0")
+	)
+	(sheet
+		(at 279.4 30.48)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "20087515-f3cf-589a-9b88-8765658e0bad")
+		(property "Sheetname" "Sensors"
+			(at 279.4 29.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at 279.4 48.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-controller"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "Thermocouples (BT/ET), I2C + expansion"
+		(exclude_from_sim no)
+		(at 280.9 32.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "686d51c7-dd15-5f7c-9ad3-073ef7eb0887")
+	)
+	(sheet
+		(at 20.32 60.96)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "352c58f3-a26d-5521-8664-a5b30f8f1c59")
+		(property "Sheetname" "AC Outputs"
+			(at 20.32 60.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs_ac.kicad_sch"
+			(at 20.32 79.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-controller"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "Mains loads: drum motor, cooling motor, eject"
+		(exclude_from_sim no)
+		(at 21.82 63.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "6908bbcb-c3d4-5286-9298-e52d91d6ca24")
+	)
+	(sheet
+		(at 149.86 60.96)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "34a684da-447a-5e2c-b240-e6f2e911a435")
+		(property "Sheetname" "Heater"
+			(at 149.86 60.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "heater.kicad_sch"
+			(at 149.86 79.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-controller"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "Heater: zero-cross triac, own fuse, drum interlock"
+		(exclude_from_sim no)
+		(at 151.36 63.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "1e1b42b5-8e22-5417-8dc9-a35c28b5795c")
+	)
+	(sheet
+		(at 279.4 60.96)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a63c1960-e27e-5ec4-8d12-0187846d99ab")
+		(property "Sheetname" "DC Outputs"
+			(at 279.4 60.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs_dc.kicad_sch"
+			(at 279.4 79.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-controller"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "7")
+				)
+			)
+		)
+	)
+	(text "12 V PWM outputs: exhaust fan, cooling fan, chamber light; buzzer"
+		(exclude_from_sim no)
+		(at 280.9 63.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "2f3d4173-ebd2-5a4e-8aa7-54ad29e12008")
+	)
+	(sheet
+		(at 20.32 91.44)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c")
+		(property "Sheetname" "User Interface"
+			(at 20.32 90.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ui.kicad_sch"
+			(at 20.32 109.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-controller"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "8")
+				)
+			)
+		)
+	)
+	(text "TFT display, front-panel buttons/LEDs (I2C expander), encoder, chaff switch"
+		(exclude_from_sim no)
+		(at 21.82 93.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c2b13113-8749-5232-829a-aa395af2b494")
+	)
+	(text "SYSTEM OVERVIEW"
+		(exclude_from_sim no)
+		(at 20.32 100 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left top)
+		)
+		(uuid "8f40a33a-8428-5f6c-8617-e2fc45bd8351")
+	)
+	(text "Controller for a Hottop KN-8828 drum roaster with the OEM board removed.\nMCU: ESP32-S3-WROOM-1-N16R8 (Wi-Fi + BLE for the web/BLE app, native USB, 16 MB flash, 8 MB PSRAM).\nPower: 120 VAC -> IRM-20-12 (12 V) -> AP63205 buck (5 V) -> AP7361C LDO (3.3 V). USB-C can power logic for programming.\nMains loads: drum motor, cooling stir motor, eject solenoid via 3x G5LE relays + spare K4 (G5NB) output (fused T2A).\nHeater: on-board BTA24 triac + MOC3063 zero-cross opto, own F15A fuse; hardware-interlocked with DRUM_CMD; CT current sense.\nDC loads: exhaust fan, cooling fan, chamber light — 12 V low-side PWM with polyfuse and flyback per channel.\nSensors: 2x MAX31855K (BT bean probe, ET air probe), Qwiic I2C, chaff-tray switch.\nUI: 3.5\" ST7796S SPI TFT + FT6336U capacitive touch; front panel via TCA9555 (6 buttons + encoder + 7 LEDs).\nSafety: TPS3823 hardware watchdog (JP1), every output gate pulled low at reset, heater/drum interlock, MOV + fuse,\n        Hottop thermal cut-off kept in series with the heater."
+		(exclude_from_sim no)
+		(at 20.32 106 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "917c7969-52af-527b-a16b-989502f8ccda")
+	)
+	(text "GPIO MAP (ESP32-S3)"
+		(exclude_from_sim no)
+		(at 20.32 140 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left top)
+		)
+		(uuid "16fa22ca-d9bd-57aa-bc5e-3bd6e281f15a")
+	)
+	(text "IO0  BOOT button          IO12 TFT_SCK             IO39 TC_SCK (MAX31855)\nIO1  I2C_SDA             IO13 TFT_MISO            IO40 TC_MISO\nIO2  I2C_SCL             IO14 TFT_RST / CTP_RST   IO41 TC_CS_BT\nIO3  HEAT_ISENSE (CT)    IO15 FAN_EXH_PWM         IO42 TC_CS_ET\nIO4  HEAT_CMD (SSR)      IO16 FAN_COOL_PWM        IO43 U0TXD (debug)\nIO5  DRUM_CMD (K1)       IO17 AUX_PWM (light)     IO44 U0RXD (debug)\nIO6  COOLM_CMD (K2)      IO18 ENC_A               IO45 BUZZER (strap: low)\nIO7  EJECT_CMD (K3)      IO19 USB_D-              IO46 WDI (strap: low)\nIO8  CTP_INT             IO20 USB_D+              IO47 IOX_INT (TCA9555)\nIO9  TFT_DC              IO21 TFT_BL (PWM)        IO48 EXP_IO48 (spare)\nIO10 TFT_CS              IO35-37 reserved (PSRAM)\nIO11 TFT_MOSI            IO38 ENC_B\nI2C devices: TCA9555 0x20, FT6336U 0x38, Qwiic sensors."
+		(exclude_from_sim no)
+		(at 20.32 146 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "088e6080-539c-51b4-b212-7c38032cd27b")
+	)
+	(text "TCA9555 MAP"
+		(exclude_from_sim no)
+		(at 230 100 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left top)
+		)
+		(uuid "5808d416-39be-5f74-8f6f-3023b93543c0")
+	)
+	(text "P00 BTN_START   P10 LED_START\nP01 BTN_HEAT    P11 LED_HEAT\nP02 BTN_DRUM    P12 LED_DRUM\nP03 BTN_FAN     P13 LED_FAN\nP04 BTN_COOL    P14 LED_COOL\nP05 BTN_EJECT   P15 LED_EJECT\nP06 ENC_SW      P16 LED_ALARM\nP07 CHAFF_SW    P17 AUXAC_CMD (K4)"
+		(exclude_from_sim no)
+		(at 230 106 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "0556e067-1916-568e-bce0-9a123e902d50")
+	)
+	(text "VERIFY BEFORE ORDERING"
+		(exclude_from_sim no)
+		(at 230 140 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left top)
+		)
+		(uuid "3f8e0ee3-062d-5af9-b159-99689ac958e9")
+	)
+	(text "1. Hottop fan voltages (exhaust + cooling) are 12 VDC. If 24 V, change PS1 to IRM-20-24 and add a 12 V buck.\n2. Eject actuator is a 120 VAC solenoid (not DC).\n3. Display module header order matches J15, and its VCC accepts 5 V (MSP3521 does; else feed +3V3).\n4. Thermocouple probes are ungrounded (isolated junction).\n5. Drum motor + cooling motor + solenoid total < 2 A (F1)."
+		(exclude_from_sim no)
+		(at 230 146 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "361b27b8-b131-5f02-b294-498f7733cedb")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

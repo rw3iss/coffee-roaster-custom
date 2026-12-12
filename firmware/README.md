@@ -87,3 +87,9 @@ int HEAT_SWITCH_MIN_MS = 1000;
 
 int PIN_SD_CS = 65;
 ```
+---
+
+> **Status:** this firmware targets the original Arduino Mega 2560 build
+> (HX8357 parallel TFT, MAX6675, relay module). The new boards in `../hardware/`
+> use an ESP32-S3; the port is the next step. Run the scripts from this folder
+> (`./scripts/build.sh`).

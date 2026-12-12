@@ -1,0 +1,13 @@
+(version 1)
+(rule "mains_to_selv"
+  (condition "(A.NetClass == 'Mains' || A.NetClass == 'Heater') && B.NetClass != 'Mains' && B.NetClass != 'Heater' && B.Net != '' && !B.memberOfFootprint('U9')")
+  (constraint clearance (min 3.0mm)))
+(rule "triac_area"
+  (condition "A.intersectsCourtyard('Q10') || A.intersectsCourtyard('R62')")
+  (constraint clearance (min 0.5mm)))
+(rule "opto_pins"
+  (condition "A.NetClass == 'Mains' && B.memberOfFootprint('U9')")
+  (constraint clearance (min 0.8mm)))
+(rule "neckdown"
+  (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.15mm)))

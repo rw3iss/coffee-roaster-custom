@@ -1,0 +1,390 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e")
+	(paper "A3")
+	(title_block
+		(title "Coffee Roaster Controller LITE")
+		(date "2026-12-12")
+		(rev "L1")
+		(company "Hottop KN-8828 retrofit")
+		(comment 1 "Top level / overview")
+	)
+	(lib_symbols
+	)
+	(sheet
+		(at 20.32 30.48)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1e61d2ce-81b4-5573-9c95-0f51c4a84420")
+		(property "Sheetname" "Power"
+			(at 20.32 29.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 20.32 48.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-lite"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "12 V input (external supply), 5 V buck, 3.3 V LDO"
+		(exclude_from_sim no)
+		(at 21.82 32.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "739128a9-588d-577d-8afd-a9054ac894ea")
+	)
+	(sheet
+		(at 149.86 30.48)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a0bb9bf9-b2fe-5be2-bbc3-356a61c8f50e")
+		(property "Sheetname" "MCU"
+			(at 149.86 29.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 149.86 48.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-lite"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "ESP32-S3 module, USB-C, reset/boot, UART"
+		(exclude_from_sim no)
+		(at 151.36 32.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "904eb815-7fe0-5407-bb4e-f72ed6436093")
+	)
+	(sheet
+		(at 279.4 30.48)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "20087515-f3cf-589a-9b88-8765658e0bad")
+		(property "Sheetname" "Sensors"
+			(at 279.4 29.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at 279.4 48.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-lite"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "Thermocouples (ADS1118), heater current (CT), expansion"
+		(exclude_from_sim no)
+		(at 280.9 32.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d0af5076-f0c8-56d4-a9b7-3c30c506609d")
+	)
+	(sheet
+		(at 20.32 60.96)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "07472e1a-2d05-538a-9442-1c0cba43bc4d")
+		(property "Sheetname" "Outputs"
+			(at 20.32 60.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs.kicad_sch"
+			(at 20.32 79.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-lite"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "Open-drain outputs to relay modules and SSRs"
+		(exclude_from_sim no)
+		(at 21.82 63.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e935a331-6ed7-5773-b040-6977d5a99d83")
+	)
+	(sheet
+		(at 149.86 60.96)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a63c1960-e27e-5ec4-8d12-0187846d99ab")
+		(property "Sheetname" "DC Outputs"
+			(at 149.86 60.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs_dc.kicad_sch"
+			(at 149.86 79.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-lite"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "12 V PWM outputs (fans, light) and buzzer"
+		(exclude_from_sim no)
+		(at 151.36 63.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "48c4ad13-abc9-5a66-9530-10e2c7fc5234")
+	)
+	(sheet
+		(at 279.4 60.96)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c")
+		(property "Sheetname" "User Interface"
+			(at 279.4 60.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ui.kicad_sch"
+			(at 279.4 79.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-lite"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "7")
+				)
+			)
+		)
+	)
+	(text "Display, front panel (TCA9555), encoder, chaff switch"
+		(exclude_from_sim no)
+		(at 280.9 63.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "6b6b9aa3-def4-5f45-b1ce-98987e4a47d7")
+	)
+	(text "SYSTEM OVERVIEW (LITE)"
+		(exclude_from_sim no)
+		(at 20.32 100 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left top)
+		)
+		(uuid "9c37bc51-eb5d-54d4-8a95-63066e0b22ae")
+	)
+	(text "Low-cost controller for a Hottop KN-8828. NO MAINS ON THIS BOARD.\nInput: external 12 V >= 2.5 A supply (J1 terminal or J2 jack). AP63205 buck -> 5 V, AMS1117 -> 3.3 V. USB-C can power logic.\nMains loads: off-board 12 V 4-channel relay module (J9: drum, cooling motor, eject, spare)\n             + 30 A heater master relay module (J10) + 1-2 DC-input SSRs for the heater(s) (J11).\nHeater SSR drivers are interlocked in hardware with DRUM_CMD. CT clamp on J8 detects a stuck SSR / open element.\nThermocouples: one ADS1118 reads BT + ET (ungrounded K-type), internal cold-junction sensor.\nDC loads: exhaust fan, cooling fan, light (12 V low-side PWM). 12 V active buzzer.\nUI: ST7796S SPI TFT + FT6336U touch (J15); TCA9555 front panel (J16, Rev A pinout)."
+		(exclude_from_sim no)
+		(at 20.32 106 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f3f59678-4a01-5f4c-a6b1-6768b8050f3b")
+	)
+	(text "GPIO MAP (ESP32-S3)"
+		(exclude_from_sim no)
+		(at 20.32 135 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left top)
+		)
+		(uuid "89329ef3-96c5-5355-a33d-023013291061")
+	)
+	(text "IO0  BOOT                IO12 SPI_SCK (TFT + ADC)   IO39 HEAT2_CMD\nIO1  I2C_SDA             IO13 SPI_MISO (ADC only)   IO40 MASTER_CMD\nIO2  I2C_SCL             IO14 TFT_RST / CTP_RST     IO41 TC_CS (ADS1118)\nIO3  HEAT_ISENSE (CT)    IO15 FAN_EXH_PWM           IO42 EXP_IO42 (spare)\nIO4  HEAT1_CMD           IO16 FAN_COOL_PWM          IO43/44 UART0\nIO5  DRUM_CMD            IO17 LIGHT_PWM             IO45 BUZZER\nIO6  COOLM_CMD           IO18 ENC_A                 IO46 not used (strap)\nIO7  EJECT_CMD           IO19/20 USB D-/D+          IO47 IOX_INT\nIO8  CTP_INT             IO21 TFT_BL                IO48 EXP_IO48 (spare)\nIO9  TFT_DC              IO38 ENC_B\nIO10 TFT_CS              IO35-37 reserved (PSRAM)\nIO11 SPI_MOSI            TCA9555: P00-07 buttons/enc/chaff, P10-16 LEDs, P17 AUXAC_CMD"
+		(exclude_from_sim no)
+		(at 20.32 141 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ee181dca-d0dd-5387-84bc-65dbbd3896ae")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

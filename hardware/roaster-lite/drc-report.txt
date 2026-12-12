@@ -1,0 +1,28 @@
+** Drc report for roaster-lite.kicad_pcb **
+** Created on 2026-12-12T13:18:31 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 1 DRC violations **
+[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; 1 spokes connected to isolated island)
+    Local override; warning
+    @(100.3000 mm, 100.3000 mm): Zone 'GND_F.Cu' [GND] on F.Cu, priority 0
+    @(171.1900 mm, 131.0000 mm): PTH pad 3 [GND] of J7
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - Silkscreen clipped by board edge
+    - Text height out of range
+    - Footprint component type doesn't match footprint pads
+    - Footprint not found in libraries
+    - Footprint doesn't match copy in library
+
+** End of Report **

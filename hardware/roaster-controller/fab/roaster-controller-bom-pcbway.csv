@@ -1,0 +1,72 @@
+Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,Your Instructions / Notes
+1,BZ1,1,CUI Devices,CMT-8504-100-SMT-TR,"CMT-8504-100-SMT - Magnetic transducer, PWM ~4 kHz",MagneticBuzzer_CUI_CMT-8504-100-SMT,SMD,
+2,C1,1,Panasonic,EEU-FR1E471,470uF 25V,CP_Radial_D8.0mm_P3.50mm,THT,
+3,"C10,C12,C6,C7,C8",5,,,22uF 10V,C_1206_3216Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+4,"C11,C14,C16,C19,C22,C31,C4,C5",8,,,100nF,C_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+5,"C13,C30,C34",3,,,10uF,C_0805_2012Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+6,C15,1,,,1uF,C_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+7,C17,1,,,4.7uF,C_0805_2012Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+8,"C18,C21,C32,C33,C35",5,,,10nF - Differential filter (MAX31855 datasheet),C_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+9,"C2,C3",2,,,10uF 25V,C_1206_3216Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+10,C9,1,,,10uF 10V,C_0805_2012Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+11,D1,1,Littelfuse,SMAJ15CA,SMAJ15CA - 12 V rail TVS,D_SMA,SMD,
+12,"D10,D16,D17,D6,D8",5,Diodes Inc,1N4148W-7-F,1N4148W,D_SOD-123,SMD,
+13,"D11,D18,D7,D9",4,Wurth,150060YS75000,YEL,LED_0603_1608Metric,SMD,
+14,D12,1,Wurth,150060RS75000,RED,LED_0603_1608Metric,SMD,
+15,"D13,D14,D15,D3,D4",5,onsemi,SS34,SS34,D_SMA,SMD,
+16,D19,1,Nexperia,BAT54S,BAT54S - Clamps the ADC input,SOT-23,SMD,
+17,"D2,D5",2,Wurth,150060GS75000,GRN,LED_0603_1608Metric,SMD,
+18,F1,1,Keystone / Littelfuse,3517 (clips) + 0218002.MXP,T2A 250V 5x20 - Board fuse: PSU + relay-switched motor/solenoid loads. Heater current does NOT pass through the PCB.,Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal,THT,
+19,"F2,F3,F4",3,Littelfuse,1812L110/33DR,1.1A 33V,Fuse_1812_4532Metric,SMD,
+20,F5,1,Littelfuse,01000056Z (clips) + 0216015.MXP,"F15A 250V 5x20 - Heater branch fuse, 15 A ceramic",Fuseholder_Clip-5x20mm_Littelfuse_100_Inline_P20.50x4.60mm_D1.30mm_Horizontal,THT,
+21,"FB1,FB2,FB3,FB4",4,Murata,BLM18AG601SN1D,600R@100MHz,L_0603_1608Metric,SMD,
+22,J1,1,Phoenix Contact,1715734,"MAINS IN - Mains input: L, N, PE","TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",THT,
+23,J10,1,Phoenix Contact,1715721,EJECT OUT,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,
+24,J11,1,Phoenix Contact,1715721,"HEATER - 1 = to heater, 2 = L from thermal cut-off (17.5 A rated)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,
+25,J12,1,JST,B2B-XH-A(LF)(SN),EXH,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,THT,
+26,J13,1,JST,B2B-XH-A(LF)(SN),COOL,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,THT,
+27,J14,1,JST,B2B-XH-A(LF)(SN),AUX,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,THT,
+28,J15,1,,,DISPLAY - Matches LCDwiki MSP3521 header order; verify against the purchased module,PinHeader_1x14_P2.54mm_Vertical,THT,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+29,J16,1,Wurth,61202021621,FRONT PANEL - Buttons/encoder switch to GND; panel LED anodes to +3V3,IDC-Header_2x10_P2.54mm_Vertical,THT,
+30,J17,1,JST,B2B-XH-A(LF)(SN),CHAFF SW - Hottop chaff-tray microswitch (closed = tray in),JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,THT,
+31,J18,1,Phoenix Contact,1715721,AUX OUT,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,
+32,J19,1,JST,B2B-XH-A(LF)(SN),"CT IN - Clip-on CT around ONE heater wire, e.g. YHDC SCT-013-020 (20 A : 1 V)",JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,THT,
+33,J2,1,GCT,USB4105-GF-A,USB-C,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,THT,
+34,J3,1,,,"UART0 - GND, TX, RX, 3V3",PinHeader_1x04_P2.54mm_Vertical,THT,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+35,J4,1,Phoenix Contact,1984617,"TC_BT - BT probe: 1 = K+ (yellow, US), 2 = K- (red, US)","TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",THT,
+36,J5,1,Phoenix Contact,1984617,"TC_ET - ET probe: 1 = K+ (yellow, US), 2 = K- (red, US)","TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",THT,
+37,J6,1,JST,SM04B-SRSS-TB,"QWIIC - Qwiic/STEMMA-QT: smoke/VOC, IR bean temp (MLX90614), etc.",JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,SMD,
+38,J7,1,,,"EXPANSION - Spare IO48 + I2C. A first-crack mic can use I2S/PDM over IO48 + I2C board, or USB",PinHeader_1x08_P2.54mm_Vertical,THT,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+39,J8,1,Phoenix Contact,1715721,DRUM OUT,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,
+40,J9,1,Phoenix Contact,1715721,COOLM OUT,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,
+41,JP1,1,,,WDT_EN - Close once firmware feeds the watchdog,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+42,JP2,1,,,ILK_BYPASS - Leave OPEN: heater only runs while drum relay is commanded,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+43,"K1,K2,K3",3,Omron,G5LE-1 DC12,"G5LE-1 DC12 - SPDT 10 A 250 VAC, 12 V coil; NO contact used",Relay_SPDT_Omron-G5LE-1,THT,
+44,K4,1,Omron,G5NB-1A-E DC12,"G5NB-1A DC12 - SPST-NO 5 A 250 VAC, 12 V coil, 10 mm coil-contact",Relay_SPST_Omron_G5NB,THT,
+45,L1,1,Bourns,SRN6045TA-4R7M,4.7uH 3A,L_Bourns_SRN6045TA,SMD,
+46,PS1,1,MEAN WELL,IRM-20-12,"IRM-20-12 - 20 W 12 V 1.67 A, reinforced isolation",Converter_ACDC_MeanWell_IRM-20-xx_THT,THT,
+47,"Q1,Q11,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9",10,Alpha & Omega,AO3400A,AO3400A,SOT-23,SMD,
+48,Q10,1,STMicroelectronics,BTA24-600BWRG,"BTA24-600BWRG - 25 A snubberless triac, insulated tab (TO-220AB), ~10 W at 11 A. At board edge: bolt tab to a <= 3.5 K/W",TO-220-3_Vertical,THT,
+49,"R1,R11,R12",3,,,4.7k,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+50,"R10,R3,R4,R42,R43,R44,R45,R46,R47,R48,R49,R5,R50,R51,R59,R60,R67,R68,R9",19,,,10k - Keeps chip deselected during reset,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+51,"R13,R17,R21,R25,R27,R31,R33,R35,R37,R63",10,,,100R,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+52,"R14,R18,R22,R26,R28,R32,R34,R36,R38,R64",10,,,100k,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+53,"R15,R19,R23,R30,R65",5,,,2.2k,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+54,"R2,R29,R6,R69",4,,,1k,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+55,R39,1,,,0R - Volume trim; CMT-8504 is rated 5 V,R_0805_2012Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+56,"R40,R41",2,,,33R,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+57,"R52,R53,R54,R55,R56,R57,R58",7,,,330R,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+58,R61,1,,,180R 0.5W - Opto-triac current limit (120 VAC value; 360R for 230 VAC),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,THT,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+59,R62,1,,,330R - Gate to A1,R_1206_3216Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+60,"R7,R8",2,,,5.1k,R_0603_1608Metric,SMD,"Generic part OK (X7R/X5R caps, 1% thick-film resistors)"
+61,RV1,1,Littelfuse,V14E150P,150VRMS MOV - Surge clamp. 120 VAC: 150 VRMS MOV. For 230 VAC use a 275 VRMS part (V14E275P).,RV_Disc_D15.5mm_W5mm_P7.5mm,THT,
+62,SW1,1,E-Switch,TL3342F160QG,RESET,SW_SPST_TL3342,SMD,
+63,SW2,1,E-Switch,TL3342F160QG,BOOT,SW_SPST_TL3342,SMD,
+64,U1,1,Diodes Inc,AP63205WU-7,"AP63205WU - 12 V -> 5 V, 2 A sync buck, fixed output",TSOT-23-6,SMD,
+65,U2,1,Diodes Inc,AP7361C-33E-13,"AP7361C-33E - 1 A LDO, 360 mV dropout",SOT-223-3_TabPin2,SMD,
+66,U3,1,Espressif,ESP32-S3-WROOM-1-N16R8,ESP32-S3-WROOM-1-N16R8 - IO35-37 are used by octal PSRAM; do not connect,ESP32-S3-WROOM-1,THT,
+67,U4,1,Texas Instruments,TPS3823-33DBVR,TPS3823-33 - Supervisor + 1.6 s watchdog. Firmware must toggle WDI.,SOT-23-5,SMD,
+68,U5,1,STMicroelectronics,USBLC6-2SC6,USBLC6-2SC6,SOT-23-6,SMD,
+69,"U6,U7",2,Analog Devices,MAX31855KASA+T,"MAX31855KASA+ - K-type TC to digital, 0.25 C, fault detect",SOIC-8_3.9x4.9mm_P1.27mm,SMD,
+70,U8,1,Texas Instruments,TCA9555PWR,TCA9555PWR,TSSOP-24_4.4x7.8mm_P0.65mm,SMD,
+71,U9,1,onsemi,MOC3063M,"MOC3063M - Zero-cross opto-triac, 5 kV isolation",DIP-6_W7.62mm,THT,
