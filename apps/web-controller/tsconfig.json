@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./build",
+    "target": "es2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmitOnError": true,
+    "lib": ["es2021", "dom", "DOM.Iterable"],
+    "strict": false,
+    "strictNullChecks": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "sourceMap": true,
+    "inlineSources": true,
+    "rootDir": "./",
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "incremental": true,
+    "skipLibCheck": true,
+    "noImplicitAny": false,
+    "noImplicitThis": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+        "*": [
+            "./src/*"
+        ],
+        "app/*": [
+            "./src/*"
+        ],
+        "lib/*": [
+            "./src/lib/*"
+        ],
+        "components/*": [
+            "./src/components/*"
+        ],
+        "styles/*": [
+            "./src/styles/*"
+        ]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "./src/styles/*"]
+}

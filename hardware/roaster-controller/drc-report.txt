@@ -1,0 +1,40 @@
+** Drc report for roaster-controller.kicad_pcb **
+** Created on 2026-12-12T03:59:51 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 4 DRC violations **
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; 1 spokes connected to isolated island)
+    Local override; warning
+    @(100.3000 mm, 100.3000 mm): Zone 'GND_B.Cu' [GND] on B.Cu, priority 0
+    @(176.1900 mm, 113.8000 mm): PTH pad 1 [GND] of J3
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; 1 spokes connected to isolated island)
+    Local override; warning
+    @(100.3000 mm, 100.3000 mm): Zone 'GND_B.Cu' [GND] on B.Cu, priority 0
+    @(192.3900 mm, 109.5000 mm): PTH pad 8 [GND] of J7
+[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; 1 spokes connected to isolated island)
+    Local override; warning
+    @(100.3000 mm, 100.3000 mm): Zone 'GND_F.Cu' [GND] on F.Cu, priority 0
+    @(179.6900 mm, 109.5000 mm): PTH pad 3 [GND] of J7
+[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; 1 spokes connected to isolated island)
+    Local override; warning
+    @(100.3000 mm, 100.3000 mm): Zone 'GND_F.Cu' [GND] on F.Cu, priority 0
+    @(182.2300 mm, 109.5000 mm): PTH pad 4 [GND] of J7
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - Silkscreen clipped by board edge
+    - Text height out of range
+    - Footprint component type doesn't match footprint pads
+    - Footprint not found in libraries
+    - Footprint doesn't match copy in library
+
+** End of Report **

@@ -1,6 +1,12 @@
-# lib/
+# KiCad
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+*.repair.kicad_pcb
 
-.cache/
-build/
+# Python
+__pycache__/
 
-backup/
+# OS / editors
+.DS_Store

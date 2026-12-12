@@ -1,0 +1,6 @@
+# lib/
+
+.cache/
+build/
+
+backup/

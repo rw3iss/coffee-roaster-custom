@@ -1,0 +1,8 @@
+@import "./mixins/inputs";
+
+.number {
+    font-family: var(--input-font);
+    font-size: var(--input-font-size);
+    color: var(--input-color);
+    letter-spacing: var(--input-letter-spacing);
+}
