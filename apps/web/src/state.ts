@@ -1,0 +1,72 @@
+// App-wide connection state: one RoasterClient at a time, its status and device info.
+import { useEffect, useState } from 'preact/hooks';
+import {
+  RoasterClient,
+  SimTransport,
+  WebBluetoothTransport,
+  WebSerialTransport,
+  type Hello,
+  type Status,
+  type Transport,
+} from '@roaster/sdk';
+
+type Listener = () => void;
+
+class Connection {
+  client?: RoasterClient;
+  hello?: Hello;
+  status?: Status;
+  error = '';
+  private listeners = new Set<Listener>();
+
+  async connect(kind: 'usb' | 'ble' | 'sim') {
+    const transport: Transport =
+      kind === 'usb' ? new WebSerialTransport() : kind === 'ble' ? new WebBluetoothTransport() : new SimTransport();
+    const client = new RoasterClient(transport);
+    try {
+      this.error = '';
+      client.onStatus((s) => {
+        this.status = s;
+        this.emit();
+      });
+      client.onClose(() => {
+        this.client = undefined;
+        this.status = undefined;
+        this.emit();
+      });
+      this.hello = await client.open(500);
+      this.client = client;
+    } catch (e) {
+      this.error = e instanceof Error ? e.message : String(e);
+    }
+    this.emit();
+  }
+
+  async disconnect() {
+    await this.client?.close();
+    this.client = undefined;
+    this.emit();
+  }
+
+  subscribe(l: Listener) {
+    this.listeners.add(l);
+    return () => this.listeners.delete(l);
+  }
+  private emit() {
+    this.listeners.forEach((l) => l());
+  }
+}
+
+export const connection = new Connection();
+
+/** Re-renders the component on every connection / status change. */
+export function useConnection() {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const off = connection.subscribe(() => tick((n) => n + 1));
+    return () => {
+      off();
+    };
+  }, []);
+  return connection;
+}

@@ -8,5 +8,14 @@ fp-info-cache
 # Python
 __pycache__/
 
+# Firmware (PlatformIO)
+firmware/.pio/
+firmware/.vscode/
+
+# Web / SDK
+node_modules/
+dist/
+*.tsbuildinfo
+
 # OS / editors
 .DS_Store

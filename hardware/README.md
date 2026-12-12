@@ -1,4 +1,4 @@
-# Roaster Controller — Rev A schematic + PCB
+# Hardware: Rev A schematic + PCB (and LITE)
 
 Controller board for a Hottop KN-8828 drum roaster with the OEM board removed.
 KiCad 10 project: `roaster-controller/roaster-controller.kicad_pro`.
@@ -142,6 +142,19 @@ Still open:
 - IO45 and IO46 are strapping pins; leave them low until boot completes.
 - Heater current: sample IO3 at ≥ 2 kHz, compute RMS. Alarm and stop the drum if current flows with HEAT_CMD off (shorted triac), or no current flows with it on (open element).
 - K4: set TCA9555 P17 as output; high = relay on.
+
+## Board changes for the optional features
+
+The firmware (`../firmware`) supports these features; what each board needs:
+
+| Feature | Rev A / LITE now | Change |
+|---|---|---|
+| Third thermocouple (second bean probe) | Two channels on the board (bean, environment) | **None needed:** an MCP9600 thermocouple board (I2C 0x60) on Rev A J6 (Qwiic) or LITE J7 (I2C pins) is found at start-up. Next revision: a third channel on the board (Rev A: a third MAX31855; LITE: a second ADS1118 with its CS on IO48). |
+| Drum and cooling stirrer speed | Relays: on / off | The Hottop's motors are fixed-speed AC gear motors. For real speed control, fit 12 V / 24 V DC gear motors and drive them with PWM MOSFET channels (next revision: two more low-side channels like the fan outputs). The firmware already sends % to these outputs (`hello.caps.drumSpeed`). |
+| Convection fan (inside the chamber) | PWM on the expansion header (Rev A IO48, LITE IO42) | An external 12 V MOSFET module. Next revision: a fourth low-side PWM channel with its own JST connector. |
+| Window light dimming | PWM channel already (Rev A J14 / LITE J14) | None. |
+| Memory for a larger UI and many profiles | ESP32-S3 with 8 MB PSRAM; 8 MB (LITE) / 16 MB (Rev A) flash | **None needed.** The firmware with LVGL is ~1.2 MB; LittleFS has 1.9 MB (LITE) / 7.9 MB (Rev A) for profiles and the last 50 roast logs. For LITE, the N16R8 module (+$1) gives room for over-the-air updates and more logs: same footprint, change U3 and `board_upload.flash_size`. |
+| LITE shared SPI bus | The display and the ADS1118 share SCK / MOSI / MISO | The firmware locks the bus per transfer. If the display shows glitches on real hardware, the next revision gives the ADS1118 its own SCK / MISO pins. |
 
 ## PCB
 
