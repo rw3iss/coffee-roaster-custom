@@ -11,7 +11,7 @@ this project replaces it with its own hardware, firmware and apps.
 | `hardware/tools/` | Python scripts that generate the schematics, place/route the boards and write fab files | |
 | [`firmware/`](firmware/README.md) | Current firmware (Arduino Mega 2560 + HX8357 + MAX6675) | Works; to be ported to the ESP32-S3 boards |
 | [`apps/web-controller/`](apps/web-controller/README.md) | Web Bluetooth control app (TypeScript + Preact) | Demo; BLE send is a stub |
-| [`apps/lvgl-ui/`](apps/lvgl-ui/README.md) | Touchscreen UI (LVGL, SquareLine export) with a PC simulator | Prototype |
+| [`apps/lvgl-ui/`](apps/lvgl-ui/README.md) | Touchscreen UI (LVGL, SquareLine export) with a PC simulator. Clone `lvgl` and `lv_drivers` into it first (see its `.gitmodules`). | Prototype |
 
 ## Next steps
 
