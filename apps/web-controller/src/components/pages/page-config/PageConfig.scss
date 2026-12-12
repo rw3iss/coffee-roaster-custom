@@ -1,0 +1,55 @@
+#config {
+    display: flex;
+    flex: 1 0 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 100%;
+    background: var(--page-pg);
+
+    .menu {
+        flex: 0.2 0 20%;
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        padding: 20px 0px 20px 10px;
+        background: var(--panel-bg);
+        //background: rgb(17, 34, 51);
+        //background: linear-gradient(90deg, rgba(17, 34, 51, 1) 0%, rgba(21, 38, 54, 1) 50%, rgba(17, 34, 51, 1) 100%);
+
+        .menu-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 5px 0;
+            padding: 15px;
+            text-align: left;
+            //background: var(--button-bg);
+            //border-bottom: 1px solid #345;
+            color: var(--button-color);
+            font-weight: bold;
+            border-top-left-radius: var(--default-radius);
+            border-bottom-left-radius: var(--default-radius);
+
+            &:hover {
+                cursor: pointer;
+                background: var(--button-bg-hover);
+                color: var(--button-color-hover);
+                background: rgb(34, 51, 68);
+            }
+
+            &.active {
+                background: var(--button-bg-hover);
+                color: var(--button-color-hover);
+            }
+        }
+    }
+
+    .section {
+        flex: 0.8 0 80%;
+        width: 80%;
+        padding: 15px;
+        background: var(--button-bg-hover);
+        border-top-left-radius: var(--default-radius);
+    }
+}
