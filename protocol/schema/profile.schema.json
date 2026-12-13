@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rw3iss/coffee-roaster-custom/protocol/schema/profile.schema.json",
+  "title": "Roast profile",
+  "type": "object",
+  "required": ["id", "name", "temp"],
+  "additionalProperties": false,
+  "$defs": {
+    "probe": { "enum": ["bt", "et"] },
+    "curve": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          { "type": "number", "minimum": 0, "maximum": 3600, "description": "s since charge" },
+          { "type": "number" }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "percentCurve": {
+      "allOf": [{ "$ref": "#/$defs/curve" }],
+      "items": { "prefixItems": [{}, { "minimum": 0, "maximum": 100 }] }
+    }
+  },
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]{1,32}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "notes": { "type": "string" },
+    "controlProbe": { "$ref": "#/$defs/probe", "default": "bt" },
+    "fcTemp": { "type": "number", "minimum": 0, "maximum": 260, "description": "Expected first-crack bean temperature, C; 0 or absent = no first-crack estimate" },
+    "preheat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temp": { "type": "number", "minimum": 50, "maximum": 260, "default": 200 },
+        "probe": { "$ref": "#/$defs/probe", "default": "bt" },
+        "holdSec": { "type": "number", "minimum": 0, "default": 30 },
+        "maxSec": { "type": "number", "minimum": 0, "default": 1200 },
+        "fan": { "type": "number", "minimum": 0, "maximum": 100, "default": 15 },
+        "drum": { "type": "number", "minimum": 0, "maximum": 100, "default": 100 }
+      }
+    },
+    "temp": {
+      "allOf": [{ "$ref": "#/$defs/curve" }],
+      "minItems": 1,
+      "items": { "prefixItems": [{}, { "minimum": 0, "maximum": 260 }] },
+      "description": "C setpoint on the control probe"
+    },
+    "fan": { "$ref": "#/$defs/percentCurve", "description": "% exhaust fan" },
+    "drum": { "$ref": "#/$defs/percentCurve", "description": "% drum speed (empty: preheat.drum)" },
+    "convection": { "$ref": "#/$defs/percentCurve", "description": "% convection fan (empty: off)" },
+    "drop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temp": { "type": "number", "minimum": 0, "maximum": 260, "default": 0, "description": "0 = off" },
+        "maxSec": { "type": "number", "minimum": 60, "maximum": 3600, "default": 900 },
+        "auto": { "type": "boolean", "default": false },
+        "ejectSec": { "type": "number", "minimum": 0, "default": 10 }
+      }
+    },
+    "cool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seconds": { "type": "number", "minimum": 0, "maximum": 1800, "default": 240 },
+        "untilTemp": { "type": "number", "minimum": 0, "default": 0 },
+        "fan": { "type": "number", "minimum": 0, "maximum": 100, "default": 100 },
+        "motor": { "type": "number", "minimum": 0, "maximum": 100, "default": 100 }
+      }
+    }
+  }
+}

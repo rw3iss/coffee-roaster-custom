@@ -7,7 +7,7 @@
 	(title_block
 		(title "Coffee Roaster Controller LITE")
 		(date "2026-12-12")
-		(rev "L1")
+		(rev "L3")
 		(company "Hottop KN-8828 retrofit")
 		(comment 1 "12 V input (external supply), 5 V buck, 3.3 V LDO")
 	)

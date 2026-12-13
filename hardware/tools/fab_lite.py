@@ -44,7 +44,7 @@ def main():
     cpl, bom, hand = [], OrderedDict(), OrderedDict()
     for fp in sorted(board.GetFootprints(), key=lambda f: (f.GetReference()[0], int("0" + "".join(c for c in f.GetReference() if c.isdigit())))):
         ref = fp.GetReference()
-        if fp.IsExcludedFromBOM() or ref.startswith(("H", "TP", "#")):
+        if fp.IsExcludedFromBOM() or ref.startswith(("H", "TP", "JP", "#")):   # JP = solder jumpers (copper only)
             continue
         get = lambda n: fp.GetFieldText(n) if fp.HasField(n) else ""
         fpname = fp.GetFPID().GetLibItemName().wx_str()
