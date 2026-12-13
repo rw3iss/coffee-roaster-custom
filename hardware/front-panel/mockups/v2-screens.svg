@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1914" height="600" viewBox="0 0 956.8000000000001 300"><rect x="0.00" y="0.00" width="956.80" height="300.00" rx="0" fill="#0e0f11" />
+<text x="16.00" y="22.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="14" fill="#e8e6e3" text-anchor="start" font-weight="700" >Screens v2 (480 x 320 px at 62 %): four tiles at the bottom = the four keys / knobs</text>
+<g transform="translate(16.0,36) scale(0.62)"><rect x="0.00" y="0.00" width="480.00" height="320.00" rx="0" fill="#14161a" />
+<rect x="0.00" y="0.00" width="480.00" height="26.00" rx="0" fill="#1d2026" />
+<rect x="6.00" y="4.00" width="88.00" height="18.00" rx="9" fill="#ff8a3d" />
+<text x="50.00" y="17.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#151515" text-anchor="middle" font-weight="700" >ROASTING</text>
+<text x="102.00" y="18.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="400" >Medium (City+)</text>
+<text x="474.00" y="19.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" fill="#e8e6e3" text-anchor="end" font-weight="700" >07:42</text>
+<text x="330.00" y="18.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="end" font-weight="400" >DTR 6%   USB ● BLE</text>
+<text x="8.00" y="44.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >BEAN</text>
+<text x="8.00" y="78.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="32" fill="#ff8a3d" text-anchor="start" font-weight="700" >196.4°</text>
+<text x="8.00" y="93.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >B1 195.9 · B2 196.9</text>
+<text x="8.00" y="110.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >ENV</text>
+<text x="8.00" y="130.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#4fb3ff" text-anchor="start" font-weight="600" >231°</text>
+<text x="8.00" y="146.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >RoR</text>
+<text x="8.00" y="166.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#c58bff" text-anchor="start" font-weight="600" >9.8 ↘</text>
+<text x="8.00" y="182.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >TARGET</text>
+<text x="8.00" y="199.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" fill="#8a8f98" text-anchor="start" font-weight="400" >198° +1.6</text>
+<rect x="124.00" y="32.00" width="352.00" height="166.00" rx="6" fill="#181b20" />
+<line x1="124" y1="73.5" x2="476" y2="73.5" stroke="#262a31"/>
+<line x1="124" y1="115.0" x2="476" y2="115.0" stroke="#262a31"/>
+<line x1="124" y1="156.5" x2="476" y2="156.5" stroke="#262a31"/>
+<polyline points="124.0,65.2 153.3,125.0 212.0,98.4 270.7,81.8 329.3,71.8 388.0,63.2 446.7,55.9 476.0,53.2" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="124.0,38.6 153.3,61.9 182.7,55.2 241.3,47.9 300.0,45.3 349.9,44.6" fill="none" stroke="#4fb3ff" stroke-width="2.5"/>
+<polyline points="153.3,158.2 182.7,148.2 212.0,161.5 241.3,170.1 270.7,176.1 300.0,180.7 329.3,184.7 349.9,185.4" fill="none" stroke="#c58bff" stroke-width="1.5" opacity="0.8"/>
+<polyline points="124.0,65.2 138.7,105.0 153.3,128.3 182.7,113.0 212.0,98.4 241.3,89.1 270.7,81.1 300.0,74.5 329.3,71.2 349.9,67.9" fill="none" stroke="#ff8a3d" stroke-width="3"/>
+<line x1="349.9" y1="32" x2="349.9" y2="198" stroke="#fff" stroke-opacity="0.25"/>
+<line x1="153.3" y1="186" x2="153.3" y2="198" stroke="#f2b233" stroke-width="1.5"/>
+<text x="156.33" y="195.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >TP</text>
+<line x1="246.2" y1="186" x2="246.2" y2="198" stroke="#f2b233" stroke-width="1.5"/>
+<text x="249.22" y="195.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >DE</text>
+<line x1="339.1" y1="186" x2="339.1" y2="198" stroke="#f2b233" stroke-width="1.5"/>
+<text x="342.11" y="195.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >FC</text>
+<rect x="124.00" y="203.00" width="121.22" height="22.00" rx="3" fill="#3d8b5a" />
+<text x="129.00" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#e8e6e3" text-anchor="start" font-weight="600" >DRY 4:10</text>
+<rect x="246.22" y="203.00" width="102.64" height="22.00" rx="3" fill="#b5793a" />
+<text x="251.22" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#e8e6e3" text-anchor="start" font-weight="600" >MAILLARD 3:32</text>
+<rect x="349.87" y="203.00" width="125.13" height="22.00" rx="3" fill="#2b2f36" />
+<text x="354.87" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#e8e6e3" text-anchor="start" font-weight="600" >DEV —</text>
+<text x="8.00" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#f2b233" text-anchor="start" font-weight="600" >FC ~0:40</text>
+<rect x="3.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#2a2f38" stroke="#ff5d4f" stroke-width="2.5" />
+<rect x="9.00" y="306.00" width="63.24" height="5.00" rx="2.5" fill="#ff5d4f" />
+<rect x="9.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="11.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#ff5d4f" text-anchor="start" font-weight="700" >HEAT</text>
+<text x="11.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >62%</text>
+<text x="11.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >auto · PID</text>
+<text x="109.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#ff5d4f" text-anchor="end" font-weight="400" >◉</text>
+<rect x="123.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<rect x="129.00" y="306.00" width="35.70" height="5.00" rx="2.5" fill="#53d18a" />
+<rect x="129.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="131.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#53d18a" text-anchor="start" font-weight="700" >AIR</text>
+<text x="131.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >35%</text>
+<text x="131.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >exhaust fan</text>
+<rect x="243.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<rect x="249.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="#8a8f98" />
+<rect x="249.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="251.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="700" >DRUM</text>
+<text x="251.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >100%</text>
+<text x="251.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >relay: on</text>
+<rect x="363.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<rect x="369.00" y="306.00" width="40.80" height="5.00" rx="2.5" fill="#b07cff" />
+<rect x="369.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="371.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#b07cff" text-anchor="start" font-weight="700" >CONV</text>
+<text x="371.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >40%</text>
+<text x="371.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >push: next ▸</text></g>
+<text x="16.00" y="254.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >Roasting: HEAT selected (outlined) for the ADJUST knob</text>
+<g transform="translate(329.6,36) scale(0.62)"><rect x="0.00" y="0.00" width="480.00" height="320.00" rx="0" fill="#14161a" />
+<rect x="0.00" y="0.00" width="480.00" height="26.00" rx="0" fill="#1d2026" />
+<rect x="6.00" y="4.00" width="88.00" height="18.00" rx="9" fill="#ff8a3d" />
+<text x="50.00" y="17.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#151515" text-anchor="middle" font-weight="700" >ROASTING</text>
+<text x="102.00" y="18.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="400" >Medium (City+)</text>
+<text x="474.00" y="19.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" fill="#e8e6e3" text-anchor="end" font-weight="700" >07:42</text>
+<text x="330.00" y="18.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="end" font-weight="400" >DTR 6%   USB ● BLE</text>
+<text x="8.00" y="44.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >BEAN</text>
+<text x="8.00" y="78.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="32" fill="#ff8a3d" text-anchor="start" font-weight="700" >196.4°</text>
+<text x="8.00" y="93.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >B1 195.9 · B2 196.9</text>
+<text x="8.00" y="110.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >ENV</text>
+<text x="8.00" y="130.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#4fb3ff" text-anchor="start" font-weight="600" >231°</text>
+<text x="8.00" y="146.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >RoR</text>
+<text x="8.00" y="166.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#c58bff" text-anchor="start" font-weight="600" >9.8 ↘</text>
+<text x="8.00" y="182.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >TARGET</text>
+<text x="8.00" y="199.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" fill="#8a8f98" text-anchor="start" font-weight="400" >198° +1.6</text>
+<rect x="124.00" y="32.00" width="352.00" height="166.00" rx="6" fill="#181b20" />
+<line x1="124" y1="73.5" x2="476" y2="73.5" stroke="#262a31"/>
+<line x1="124" y1="115.0" x2="476" y2="115.0" stroke="#262a31"/>
+<line x1="124" y1="156.5" x2="476" y2="156.5" stroke="#262a31"/>
+<polyline points="124.0,65.2 153.3,125.0 212.0,98.4 270.7,81.8 329.3,71.8 388.0,63.2 446.7,55.9 476.0,53.2" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="124.0,38.6 153.3,61.9 182.7,55.2 241.3,47.9 300.0,45.3 349.9,44.6" fill="none" stroke="#4fb3ff" stroke-width="2.5"/>
+<polyline points="153.3,158.2 182.7,148.2 212.0,161.5 241.3,170.1 270.7,176.1 300.0,180.7 329.3,184.7 349.9,185.4" fill="none" stroke="#c58bff" stroke-width="1.5" opacity="0.8"/>
+<polyline points="124.0,65.2 138.7,105.0 153.3,128.3 182.7,113.0 212.0,98.4 241.3,89.1 270.7,81.1 300.0,74.5 329.3,71.2 349.9,67.9" fill="none" stroke="#ff8a3d" stroke-width="3"/>
+<line x1="349.9" y1="32" x2="349.9" y2="198" stroke="#fff" stroke-opacity="0.25"/>
+<line x1="153.3" y1="186" x2="153.3" y2="198" stroke="#f2b233" stroke-width="1.5"/>
+<text x="156.33" y="195.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >TP</text>
+<line x1="246.2" y1="186" x2="246.2" y2="198" stroke="#f2b233" stroke-width="1.5"/>
+<text x="249.22" y="195.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >DE</text>
+<line x1="339.1" y1="186" x2="339.1" y2="198" stroke="#f2b233" stroke-width="1.5"/>
+<text x="342.11" y="195.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >FC</text>
+<rect x="124.00" y="203.00" width="121.22" height="22.00" rx="3" fill="#3d8b5a" />
+<text x="129.00" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#e8e6e3" text-anchor="start" font-weight="600" >DRY 4:10</text>
+<rect x="246.22" y="203.00" width="102.64" height="22.00" rx="3" fill="#b5793a" />
+<text x="251.22" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#e8e6e3" text-anchor="start" font-weight="600" >MAILLARD 3:32</text>
+<rect x="349.87" y="203.00" width="125.13" height="22.00" rx="3" fill="#2b2f36" />
+<text x="354.87" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#e8e6e3" text-anchor="start" font-weight="600" >DEV —</text>
+<text x="8.00" y="218.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#f2b233" text-anchor="start" font-weight="600" >FC ~0:40</text>
+<rect x="3.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<rect x="9.00" y="306.00" width="63.24" height="5.00" rx="2.5" fill="#ff5d4f" />
+<rect x="9.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="11.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#ff5d4f" text-anchor="start" font-weight="700" >HEAT</text>
+<text x="11.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >62%</text>
+<text x="11.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >auto · PID</text>
+<rect x="123.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<rect x="129.00" y="306.00" width="35.70" height="5.00" rx="2.5" fill="#53d18a" />
+<rect x="129.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="131.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#53d18a" text-anchor="start" font-weight="700" >AIR</text>
+<text x="131.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >35%</text>
+<text x="131.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >exhaust fan</text>
+<rect x="243.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<rect x="249.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="#8a8f98" />
+<rect x="249.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="251.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="700" >DRUM</text>
+<text x="251.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >100%</text>
+<text x="251.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >relay: on</text>
+<rect x="363.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#2a2f38" stroke="#b07cff" stroke-width="2.5" />
+<rect x="369.00" y="306.00" width="40.80" height="5.00" rx="2.5" fill="#b07cff" />
+<rect x="369.00" y="306.00" width="102.00" height="5.00" rx="2.5" fill="none" stroke="#3a3f48" stroke-width="0.8" />
+<text x="371.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#b07cff" text-anchor="start" font-weight="700" >CONV</text>
+<text x="371.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >40%</text>
+<text x="371.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >push: next ▸</text>
+<text x="469.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#b07cff" text-anchor="end" font-weight="400" >◉</text>
+<rect x="244.00" y="40.00" width="230.00" height="186.00" rx="8" fill="#14161a" stroke="#b07cff" stroke-width="2" />
+<text x="256.00" y="60.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#b07cff" text-anchor="start" font-weight="700" >TILE 4</text>
+<text x="462.00" y="60.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="end" font-weight="400" >turn · push</text>
+<rect x="250.00" y="70.00" width="218.00" height="22.00" rx="4" fill="#2a2f38" />
+<text x="258.00" y="86.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="start" font-weight="600" >Convection fan</text>
+<text x="460.00" y="86.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="end" font-weight="400" >40%</text>
+<rect x="250.00" y="95.00" width="218.00" height="22.00" rx="4" fill="none" />
+<text x="258.00" y="111.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="start" font-weight="400" >Cooling fan</text>
+<text x="460.00" y="111.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="end" font-weight="400" >auto</text>
+<rect x="250.00" y="120.00" width="218.00" height="22.00" rx="4" fill="none" />
+<text x="258.00" y="136.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="start" font-weight="400" >Stirrer</text>
+<text x="460.00" y="136.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="end" font-weight="400" >auto</text>
+<rect x="250.00" y="145.00" width="218.00" height="22.00" rx="4" fill="none" />
+<text x="258.00" y="161.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="start" font-weight="400" >Light</text>
+<text x="460.00" y="161.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="end" font-weight="400" >70%</text>
+<rect x="250.00" y="170.00" width="218.00" height="22.00" rx="4" fill="none" />
+<text x="258.00" y="186.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="start" font-weight="400" >Eject</text>
+<text x="460.00" y="186.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="end" font-weight="400" >closed</text>
+<rect x="250.00" y="195.00" width="218.00" height="22.00" rx="4" fill="none" />
+<text x="258.00" y="211.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="start" font-weight="400" >Target offset</text>
+<text x="460.00" y="211.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="end" font-weight="400" >+1.6°</text></g>
+<text x="329.60" y="254.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >MORE pressed: choose what tile 4 controls</text>
+<g transform="translate(643.2,36) scale(0.62)"><rect x="0.00" y="0.00" width="480.00" height="320.00" rx="0" fill="#14161a" />
+<rect x="0.00" y="0.00" width="480.00" height="26.00" rx="0" fill="#1d2026" />
+<rect x="6.00" y="4.00" width="88.00" height="18.00" rx="9" fill="#2fae66" />
+<text x="50.00" y="17.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#151515" text-anchor="middle" font-weight="700" >READY</text>
+<text x="102.00" y="18.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="400" >Medium (City+)</text>
+<text x="474.00" y="19.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" fill="#e8e6e3" text-anchor="end" font-weight="700" >--:--</text>
+<text x="8.00" y="50.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#e8e6e3" text-anchor="start" font-weight="700" >Medium (City+)</text>
+<text x="8.00" y="70.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="400" >Charge 200° · drop 218° · 11:30 · 8 points</text>
+<text x="8.00" y="106.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="start" font-weight="400" >BEAN 24.1°   ENV 25.8°   board 31°</text>
+<text x="8.00" y="128.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="400" >Last roast: 2026-12-11 · 11:42 · drop 217.6°</text>
+<rect x="8.00" y="140.00" width="464.00" height="84.00" rx="6" fill="#181b20" />
+<polyline points="8.0,156.8 46.7,187.0 124.0,173.6 201.3,165.2 278.7,160.2 356.0,155.8 433.3,152.1 472.0,150.8" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="3.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#2a2f38" stroke="#3b82f6" stroke-width="2.5" />
+<text x="11.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="700" >PROFILE</text>
+<text x="11.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="21" fill="#e8e6e3" text-anchor="start" font-weight="700" >Medium</text>
+<text x="11.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >turn: choose</text>
+<text x="109.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#3b82f6" text-anchor="end" font-weight="400" >◉</text>
+<rect x="123.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<text x="131.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#2fae66" text-anchor="start" font-weight="700" >PREHEAT</text>
+<text x="131.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >190°</text>
+<text x="131.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >push: start</text>
+<rect x="243.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<text x="251.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#f2b233" text-anchor="start" font-weight="700" >MANUAL</text>
+<text x="251.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >off</text>
+<text x="251.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >push: on</text>
+<rect x="363.00" y="232.00" width="114.00" height="86.00" rx="7" fill="#1b1e24" stroke="#2b2f36" stroke-width="1" />
+<text x="371.00" y="251.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#8a8f98" text-anchor="start" font-weight="700" >MENU</text>
+<text x="371.00" y="284.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="27" fill="#e8e6e3" text-anchor="start" font-weight="700" >≡</text>
+<text x="371.00" y="298.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >settings, logs</text></g>
+<text x="643.20" y="254.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >Idle: the keys become soft keys</text>
+<text x="16.00" y="280.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >Chart is 352 px wide (was 322); phase strip shows drying / Maillard / development times; readouts stay on the left.</text></svg>
