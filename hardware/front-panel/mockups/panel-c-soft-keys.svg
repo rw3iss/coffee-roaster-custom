@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="890" viewBox="0 0 178 178"><defs><marker id="a" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 z" fill="#8a8f98"/></marker></defs>
+<rect x="0.00" y="0.00" width="178.00" height="178.00" rx="0" fill="#0e0f11" />
+<text x="14.00" y="8.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="5" fill="#e8e6e3" text-anchor="start" font-weight="700" >Front panel C - soft keys</text>
+<text x="14.00" y="12.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="start" font-weight="400" >4.0" MSP4031 (480 x 320), 1:1 mm.</text>
+<g transform="translate(14,16)">
+<rect x="0.00" y="0.00" width="150.00" height="96.00" rx="3" fill="#23262c" stroke="#3a3e46" stroke-width="0.5" />
+<rect x="8.00" y="6.00" width="108.00" height="60.88" rx="1" fill="none" stroke="#5a5f68" stroke-width="0.3" stroke-dasharray="1.5 1"/>
+<rect x="12.50" y="7.10" width="86.52" height="58.68" rx="1.5" fill="#0b0c0e" />
+<g transform="translate(14.00,8.60) scale(0.17400)"><rect x="0.00" y="0.00" width="480.00" height="320.00" rx="0" fill="#14161a" />
+<rect x="0.00" y="0.00" width="480.00" height="30.00" rx="0" fill="#1d2026" />
+<rect x="8.00" y="6.00" width="92.00" height="18.00" rx="9" fill="#ff8a3d" />
+<text x="54.00" y="19.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="700" >ROASTING</text>
+<text x="110.00" y="20.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#8a8f98" text-anchor="start" font-weight="400" >Medium (City+)</text>
+<text x="472.00" y="21.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" fill="#e8e6e3" text-anchor="end" font-weight="700" >07:42</text>
+<text x="400.00" y="20.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="end" font-weight="400" >USB ● BLE</text>
+<text x="10.00" y="56.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >BEAN</text>
+<text x="10.00" y="92.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="34" fill="#ff8a3d" text-anchor="start" font-weight="700" >196.4°</text>
+<text x="10.00" y="108.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#8a8f98" text-anchor="start" font-weight="400" >B1 195.9  B2 196.9</text>
+<text x="10.00" y="132.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >ENV</text>
+<text x="10.00" y="156.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="24" fill="#4fb3ff" text-anchor="start" font-weight="600" >231°</text>
+<text x="10.00" y="180.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >RoR</text>
+<text x="10.00" y="204.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#c58bff" text-anchor="start" font-weight="600" >9.8°/min</text>
+<text x="10.00" y="226.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#8a8f98" text-anchor="start" font-weight="400" >TARGET</text>
+<text x="10.00" y="244.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" fill="#8a8f98" text-anchor="start" font-weight="400" >198° (+1.6)</text>
+<rect x="150.00" y="40.00" width="322.00" height="196.00" rx="6" fill="#181b20" />
+<line x1="150" y1="89.0" x2="472" y2="89.0" stroke="#262a31" stroke-width="1"/>
+<line x1="150" y1="138.0" x2="472" y2="138.0" stroke="#262a31" stroke-width="1"/>
+<line x1="150" y1="187.0" x2="472" y2="187.0" stroke="#262a31" stroke-width="1"/>
+<polyline points="150.0,79.2 176.8,149.8 230.5,118.4 284.2,98.8 337.8,87.0 391.5,76.8 445.2,68.2 472.0,65.1" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="150.0,47.8 176.8,75.3 203.7,67.4 257.3,58.8 311.0,55.7 356.6,54.9" fill="none" stroke="#4fb3ff" stroke-width="2.5"/>
+<polyline points="176.8,189.0 203.7,177.2 230.5,192.9 257.3,203.1 284.2,210.1 311.0,215.6 337.8,220.3 356.6,221.1" fill="none" stroke="#c58bff" stroke-width="1.5" opacity="0.8"/>
+<polyline points="150.0,79.2 163.4,126.2 176.8,153.7 203.7,135.6 230.5,118.4 257.3,107.4 284.2,98.0 311.0,90.2 337.8,86.3 356.6,82.3" fill="none" stroke="#ff8a3d" stroke-width="3"/>
+<line x1="356.6" y1="40" x2="356.6" y2="236" stroke="#ffffff" stroke-opacity="0.25"/>
+<line x1="176.8" y1="222" x2="176.8" y2="236" stroke="#f2b233" stroke-width="1.5"/>
+<text x="179.83" y="232.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >TP</text>
+<line x1="284.2" y1="222" x2="284.2" y2="236" stroke="#f2b233" stroke-width="1.5"/>
+<text x="287.17" y="232.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >DRY</text>
+<line x1="346.8" y1="222" x2="346.8" y2="236" stroke="#f2b233" stroke-width="1.5"/>
+<text x="349.78" y="232.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#f2b233" text-anchor="start" font-weight="400" >FC</text>
+<text x="466.00" y="54.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" fill="#8a8f98" text-anchor="end" font-weight="400" >plan ─ ─   BT ━   ET ━   RoR ─</text>
+<rect x="10.00" y="254.00" width="150.00" height="22.00" rx="5" fill="#1d2026" stroke="#ff5d4f" stroke-width="2" />
+<rect x="12.00" y="256.00" width="90.52" height="18.00" rx="4" fill="#ff5d4f" opacity="0.35"/>
+<text x="18.00" y="270.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#e8e6e3" text-anchor="start" font-weight="700" >HEAT</text>
+<text x="152.00" y="270.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#e8e6e3" text-anchor="end" font-weight="400" >62%  auto</text>
+<rect x="168.00" y="254.00" width="150.00" height="22.00" rx="5" fill="#1d2026" />
+<rect x="170.00" y="256.00" width="51.10" height="18.00" rx="4" fill="#53d18a" opacity="0.35"/>
+<text x="176.00" y="270.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#e8e6e3" text-anchor="start" font-weight="700" >AIR</text>
+<text x="310.00" y="270.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#e8e6e3" text-anchor="end" font-weight="400" >35%  manual</text>
+<rect x="326.00" y="254.00" width="150.00" height="22.00" rx="5" fill="#1d2026" />
+<rect x="328.00" y="256.00" width="146.00" height="18.00" rx="4" fill="#8a8f98" opacity="0.35"/>
+<text x="334.00" y="270.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#e8e6e3" text-anchor="start" font-weight="700" >DRUM</text>
+<text x="468.00" y="270.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#e8e6e3" text-anchor="end" font-weight="400" >100%</text>
+<rect x="3.00" y="286.00" width="114.00" height="30.00" rx="5" fill="#262a31" />
+<text x="60.00" y="306.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="middle" font-weight="700" >CHARGE</text>
+<rect x="123.00" y="286.00" width="114.00" height="30.00" rx="5" fill="#262a31" />
+<text x="180.00" y="306.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="700" >MARK FC</text>
+<rect x="243.00" y="286.00" width="114.00" height="30.00" rx="5" fill="#262a31" />
+<text x="300.00" y="306.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="middle" font-weight="700" >AIR</text>
+<rect x="363.00" y="286.00" width="114.00" height="30.00" rx="5" fill="#262a31" />
+<text x="420.00" y="306.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" fill="#e8e6e3" text-anchor="middle" font-weight="700" >MENU</text></g>
+<circle cx="24.439999999999998" cy="79" r="5.7" fill="#1b1d21"/>
+<circle cx="24.439999999999998" cy="79" r="4.5" fill="#4a4f58"/>
+<circle cx="24.439999999999998" cy="79" r="3.3" fill="#ffffff" opacity="0.08"/>
+<text x="24.44" y="89.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.6" fill="#e8e6e3" text-anchor="middle" font-weight="700" >F1</text>
+<text x="24.44" y="93.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.6" fill="#8a8f98" text-anchor="middle" font-weight="400" ></text>
+<circle cx="45.31999999999999" cy="79" r="5.7" fill="#1b1d21"/>
+<circle cx="45.31999999999999" cy="79" r="4.5" fill="#4a4f58"/>
+<circle cx="45.31999999999999" cy="79" r="3.3" fill="#ffffff" opacity="0.08"/>
+<text x="45.32" y="89.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.6" fill="#e8e6e3" text-anchor="middle" font-weight="700" >F2</text>
+<text x="45.32" y="93.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.6" fill="#8a8f98" text-anchor="middle" font-weight="400" ></text>
+<circle cx="66.2" cy="79" r="5.7" fill="#1b1d21"/>
+<circle cx="66.2" cy="79" r="4.5" fill="#4a4f58"/>
+<circle cx="66.2" cy="79" r="3.3" fill="#ffffff" opacity="0.08"/>
+<text x="66.20" y="89.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.6" fill="#e8e6e3" text-anchor="middle" font-weight="700" >F3</text>
+<text x="66.20" y="93.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.6" fill="#8a8f98" text-anchor="middle" font-weight="400" ></text>
+<circle cx="87.08" cy="79" r="5.7" fill="#1b1d21"/>
+<circle cx="87.08" cy="79" r="4.5" fill="#4a4f58"/>
+<circle cx="87.08" cy="79" r="3.3" fill="#ffffff" opacity="0.08"/>
+<text x="87.08" y="89.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.6" fill="#e8e6e3" text-anchor="middle" font-weight="700" >F4</text>
+<text x="87.08" y="93.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.6" fill="#8a8f98" text-anchor="middle" font-weight="400" ></text>
+<circle cx="135" cy="28" r="13.5" fill="none" stroke="#ff5d4f" stroke-width="0.8" opacity="0.7"/>
+<circle cx="135" cy="28" r="11.0" fill="#30343b" stroke="#4a4f58" stroke-width="0.6"/>
+<line x1="144.40" y1="28.00" x2="146.00" y2="28.00" stroke="#555b65" stroke-width="0.5"/>
+<line x1="144.08" y1="30.43" x2="145.63" y2="30.85" stroke="#555b65" stroke-width="0.5"/>
+<line x1="143.14" y1="32.70" x2="144.53" y2="33.50" stroke="#555b65" stroke-width="0.5"/>
+<line x1="141.65" y1="34.65" x2="142.78" y2="35.78" stroke="#555b65" stroke-width="0.5"/>
+<line x1="139.70" y1="36.14" x2="140.50" y2="37.53" stroke="#555b65" stroke-width="0.5"/>
+<line x1="137.43" y1="37.08" x2="137.85" y2="38.63" stroke="#555b65" stroke-width="0.5"/>
+<line x1="135.00" y1="37.40" x2="135.00" y2="39.00" stroke="#555b65" stroke-width="0.5"/>
+<line x1="132.57" y1="37.08" x2="132.15" y2="38.63" stroke="#555b65" stroke-width="0.5"/>
+<line x1="130.30" y1="36.14" x2="129.50" y2="37.53" stroke="#555b65" stroke-width="0.5"/>
+<line x1="128.35" y1="34.65" x2="127.22" y2="35.78" stroke="#555b65" stroke-width="0.5"/>
+<line x1="126.86" y1="32.70" x2="125.47" y2="33.50" stroke="#555b65" stroke-width="0.5"/>
+<line x1="125.92" y1="30.43" x2="124.37" y2="30.85" stroke="#555b65" stroke-width="0.5"/>
+<line x1="125.60" y1="28.00" x2="124.00" y2="28.00" stroke="#555b65" stroke-width="0.5"/>
+<line x1="125.92" y1="25.57" x2="124.37" y2="25.15" stroke="#555b65" stroke-width="0.5"/>
+<line x1="126.86" y1="23.30" x2="125.47" y2="22.50" stroke="#555b65" stroke-width="0.5"/>
+<line x1="128.35" y1="21.35" x2="127.22" y2="20.22" stroke="#555b65" stroke-width="0.5"/>
+<line x1="130.30" y1="19.86" x2="129.50" y2="18.47" stroke="#555b65" stroke-width="0.5"/>
+<line x1="132.57" y1="18.92" x2="132.15" y2="17.37" stroke="#555b65" stroke-width="0.5"/>
+<line x1="135.00" y1="18.60" x2="135.00" y2="17.00" stroke="#555b65" stroke-width="0.5"/>
+<line x1="137.43" y1="18.92" x2="137.85" y2="17.37" stroke="#555b65" stroke-width="0.5"/>
+<line x1="139.70" y1="19.86" x2="140.50" y2="18.47" stroke="#555b65" stroke-width="0.5"/>
+<line x1="141.65" y1="21.35" x2="142.78" y2="20.22" stroke="#555b65" stroke-width="0.5"/>
+<line x1="143.14" y1="23.30" x2="144.53" y2="22.50" stroke="#555b65" stroke-width="0.5"/>
+<line x1="144.08" y1="25.57" x2="145.63" y2="25.15" stroke="#555b65" stroke-width="0.5"/>
+<line x1="135" y1="19.0" x2="135" y2="24.0" stroke="#e8e6e3" stroke-width="1.2" stroke-linecap="round"/>
+<text x="135.00" y="45.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="4.2" fill="#e8e6e3" text-anchor="middle" font-weight="700" >HEAT</text>
+<text x="135.00" y="50.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.8" fill="#8a8f98" text-anchor="middle" font-weight="400" >push: auto/man.</text>
+<circle cx="135" cy="70" r="7.7" fill="#1b1d21"/>
+<circle cx="135" cy="70" r="6.5" fill="#e0453a"/>
+<circle cx="135" cy="70" r="5.3" fill="#ffffff" opacity="0.08"/>
+<text x="135.00" y="82.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.6" fill="#e8e6e3" text-anchor="middle" font-weight="700" >STOP</text>
+<text x="135.00" y="86.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.6" fill="#8a8f98" text-anchor="middle" font-weight="400" >hold: e-stop</text>
+<circle cx="127" cy="6" r="1.6" fill="#ff5d4f"/><circle cx="127" cy="6" r="2.8" fill="#ff5d4f" opacity="0.18"/><text x="127.00" y="11.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.6" fill="#8a8f98" text-anchor="middle" font-weight="400" >HEAT</text>
+<circle cx="142" cy="6" r="1.6" fill="#e0453a"/><circle cx="142" cy="6" r="2.8" fill="#e0453a" opacity="0.18"/><text x="142.00" y="11.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="2.6" fill="#8a8f98" text-anchor="middle" font-weight="400" >ALARM</text>
+<line x1="0" y1="101" x2="150" y2="101" stroke="#8a8f98" stroke-width="0.25" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="75.00" y="106.30" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="middle" font-weight="400" >150 mm</text>
+<line x1="-5" y1="0" x2="-5" y2="96" stroke="#8a8f98" stroke-width="0.25" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="-6.50" y="48.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="middle" font-weight="400" transform="rotate(-90 -6.5 48.0)">96 mm</text>
+</g>
+<text x="14.00" y="128.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.2" fill="#e8e6e3" text-anchor="start" font-weight="400" >C · Soft keys (most flexible)</text>
+<text x="14.00" y="134.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.2" fill="#8a8f98" text-anchor="start" font-weight="400" >Four keys under the screen; the screen shows what each one does now</text>
+<text x="14.00" y="140.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.2" fill="#8a8f98" text-anchor="start" font-weight="400" >(Preheat / Charge / Drop, Mark, Air, Menu ...).</text>
+<text x="14.00" y="146.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.2" fill="#8a8f98" text-anchor="start" font-weight="400" >One HEAT knob for the fast control; air and drum through F3 + knob.</text>
+<text x="14.00" y="152.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.2" fill="#8a8f98" text-anchor="start" font-weight="400" >STOP is always a fixed hardware key.</text>
+<text x="14.00" y="158.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.2" fill="#8a8f98" text-anchor="start" font-weight="400" >Needs the most firmware work, but new features never need new buttons.</text>
+<text x="14.00" y="164.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3.2" fill="#8a8f98" text-anchor="start" font-weight="400" >Fits J16: 5 buttons + 1 encoder.</text></svg>
