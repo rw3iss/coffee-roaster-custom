@@ -1,9 +1,7 @@
 Designator,Qty,Value,Footprint
-BZ1,1,12V active,Buzzer_12x9.5RM7.6
 C1,1,220uF 25V,CP_Radial_D8.0mm_P3.50mm
 J1,1,12V IN,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 J2,1,12V JACK,BarrelJack_Horizontal
-J4,1,UART0,PinHeader_1x04_P2.54mm_Vertical
 J5,1,TC_BT,"TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal"
 J6,1,TC_ET,"TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal"
 J7,1,I2C EXP,PinHeader_1x06_P2.54mm_Vertical
@@ -21,3 +19,4 @@ J18,1,TC_B2,"TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal"
 J19,1,CONV FAN,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
 J20,1,DRUM DC,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
 J21,1,STIR DC,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
+J22,1,SPEAKER,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical

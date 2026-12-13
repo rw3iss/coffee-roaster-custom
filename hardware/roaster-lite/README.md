@@ -1,8 +1,4 @@
-# Roaster Controller LITE (rev L3, in progress)
-
-> **Rev L3 status:** the schematic (`roaster-lite.pdf`) has the I2S speaker amplifier in place of the
-> buzzer, and no UART header. The board file, fab files and images below still show **rev L2**; they are
-> rebuilt when the L3 changes are complete. Do not order from `fab/` until then.
+# Roaster Controller LITE (rev L3)
 
 Low-cost version of the Hottop KN-8828 controller. **No mains voltage on this
 board.** It runs from an external 12 V supply and switches the mains loads
@@ -20,6 +16,8 @@ SMD only); you hand-solder the through-hole connectors.
 | Heater | 1 (triac) | 1 + optional heater 2 (2 SSR outputs) |
 | Flash | 16 MB (N16R8) | 16 MB (N16R8) |
 | Optional DC outputs | — | Convection fan, DC drum motor, DC stirrer (12 V PWM) |
+| Sound | Magnetic buzzer | I2S amplifier + 8 Ω 3 W speaker (tones and voice clips) |
+| Front panel | 6 buttons, 1 knob, 7 LEDs | Panel bus: 4 knobs, 3 buttons, 2 LEDs (layout E2) |
 | Est. cost, 2 boards | ~$300–400 (PCBWay) | ~$70–100 (JLCPCB) + modules |
 
 ## What is on the board
@@ -32,18 +30,39 @@ SMD only); you hand-solder the through-hole connectors.
 | Thermocouples | ADS1118 (U4), J5 = bean 1, J6 = env (ET), 100 Ω + 10 nF filter, 1 MΩ open-probe bias | Ungrounded K-type probes only. Cold junction = ADS1118 internal sensor. |
 | Bean probe 2 (optional) | MCP9600 (U6, I2C 0x60), J18, 100 Ω + 100 nF filter, 1 MΩ open-probe bias | Firmware finds it at boot. Average both bean probes, or use one; both always show. Mark U6 DNP to save ~$9. |
 | Heater current | J8 (clip-on CT, SCT-013-020) → IO3 | Detects a stuck SSR or a broken element. |
-| Relay-module outputs | J9: +12V, GND, DRUM, COOLM, EJECT, AUX(spare) | Open drain, active = low. Fits 12 V **low-level-trigger** 4-ch modules. |
-| Master relay output | J10: +12V, GND, MASTER | 12 V 30 A relay module (low-level trigger). |
+| Relay-module outputs | J9: VCC, GND, DRUM, COOLM, EJECT, AUX(spare) | Open drain, active = low. **Low-level-trigger** 4-ch module. VCC = **+5 V by default** (JP1 pads 1-2 bridged) for a 5 V module; for a **12 V module**, cut JP1 1-2 and bridge 2-3. |
+| Master relay output | J10: +12V, GND, MASTER | A 12 V 30 A relay module (low-level trigger), or a bare 12 V relay coil (e.g. NT90, 40 A) between pin 1 and pin 3; the flyback diode is on the board. |
 | SSR outputs | J11: 1 = +12V (both SSR +), 2 = SSR1 −, 3 = SSR2 − | Hardware interlock: heat only while DRUM_CMD is on. LEDs D11/D13 show each heater. |
 | 12 V PWM | J12 exhaust fan, J13 cooling fan, J14 light (XH: 1 = +12V, 2 = switched −) | AO3400A low side + SS34 flyback. |
 | Optional 12 V PWM | J19 convection fan (IO42), J20 DC drum motor (IO48), J21 DC cooling-tray stirrer (IO46) | Same circuit, ~2 A each. Add their current to the 12 V supply budget. |
 | Speaker | MAX98357A I2S class-D amplifier (U7, 5 V, gain 12 dB) → J22, 8 Ω 3 W speaker | ~1.8 W. I2S on IO44 (BCLK), IO45 (LRCLK), IO43 (DIN). Speaker wires float: never connect either to GND. |
-| UI | J15 display (MSP3521/MSP4031 order), J16 front panel (Rev A pinout), J17 chaff switch | TCA9555 at 0x20. |
+| Display | J15: 4.0" MSP4031 (ST7796S/U + FT6336U capacitive touch). The 3.5" MSP3521 has the same pinout. | Order: VCC GND CS RST DC SDI SCK LED SDO CTP_SCL CTP_RST CTP_SDA CTP_INT SD_CS. SDO and SD_CS are not connected. A resistive-touch (XPT2046) module shows the picture but its touch does not work. |
+| Front panel | J16 panel bus (2×10 IDC) + TCA9555 (U5, 0x20); J17 chaff switch | See "Front panel (J16)" below. |
 | I2C expansion | J7: +5V, +3V3, GND, SDA, SCL, GND | E.g. a third MCP9600 breakout at 0x61–0x67. |
 
 GPIO and TCA9555 maps: see the root sheet of `roaster-lite.pdf`.
 Differences from Rev A firmware map: SPI bus shared (IO11 MOSI, IO12 SCK, IO13 MISO = ADS1118 only),
-TC_CS = IO41, HEAT2 = IO39, MASTER = IO40, CONV = IO42, DRUM DC = IO48, STIR DC = IO46. All GPIOs are used. The display's SDO pin is not connected.
+TC_CS = IO41, HEAT2 = IO39, MASTER = IO40, CONV = IO42, DRUM DC = IO48, STIR DC = IO46. All GPIOs are used. The display's SDO pin is not connected. IO0 (BOOT) is also the knob 1 push switch.
+
+## Front panel (J16)
+
+J16 is a general panel bus: knob 1 on direct GPIOs plus 14 lines (PNL0–13) on the TCA9555. Each line has a 10 kΩ
+pull-up on this board. Buttons and knob contacts switch to GND. LEDs: anode through a resistor (330 Ω–1 kΩ) to +3V3,
+cathode to the line (the TCA9555 sinks it). The firmware maps the lines per panel layout.
+
+| J16 pin | Signal | Layout E2 |
+|---|---|---|
+| 1 | +3V3 | |
+| 2, 20 | GND | |
+| 3, 4 | ENC_A, ENC_B (IO18, IO38) | Knob 1 HEAT: A, B |
+| 5 | ENC_SW (IO0) | Knob 1 HEAT: push. Holding it at power-on starts download mode (same as BOOT). |
+| 6, 7, 8 | PNL0, PNL1, PNL2 | Knob 2 AIR: A, B, push |
+| 9, 10, 11 | PNL3, PNL4, PNL5 | Knob 3 DRUM: A, B, push |
+| 12, 13, 14 | PNL6, PNL7, PNL8 | Knob 4 MORE: A, B, push |
+| 15, 16, 17 | PNL9, PNL10, PNL11 | START, MARK, STOP |
+| 18, 19 | PNL12, PNL13 | LED HEAT, LED ALARM (sink) |
+
+Panel mockup: `../front-panel/mockups/v2-panel-e2-status-left.png`.
 
 ## Wiring (mains side, off-board)
 
@@ -51,6 +70,7 @@ TC_CS = IO41, HEAT2 = IO39, MASTER = IO40, CONV = IO42, DRUM DC = IO48, STIR DC 
 MAINS L ─┬─ Hottop thermal cut-off ── master relay (30 A, NO) ──┬─ SSR1 (AC) ── heater 1 ── N
          │                                                      └─ SSR2 (AC) ── heater 2 ── N   (optional)
          └─ 4-ch relay module COMs (fused 5 A) ── NO1 drum, NO2 cooling motor, NO3 eject, NO4 spare ── loads ── N
+            (10 A relays: drum motor, stirrer motor and eject solenoid are well below that)
 CT clamp: around the wire after the master relay (both heater wires through it, same direction, if heater 2 is used)
 12 V supply: separate 120 VAC → 12 V unit; its output to J1/J2.
 ```
@@ -68,7 +88,7 @@ CT clamp: around the wire after the master relay (both heater wires through it, 
 2. Turn on **PCB Assembly**: Economic, **Top side**, quantity **2**.
 3. Upload `fab/roaster-lite-bom-jlcpcb.csv` (BOM) and `fab/roaster-lite-cpl-jlcpcb.csv` (CPL).
 4. In the part check, confirm all 31 lines match (LCSC numbers are filled in).
-   - 7 extended parts (ESP32-S3 N16R8, ADS1118, MCP9600, TCA9555, AP63205, inductor, USB-C): about $3 loading fee each.
+   - 8 extended parts (ESP32-S3 N16R8, ADS1118, MCP9600, MAX98357A, TCA9555, AP63205, inductor, USB-C): about $3 loading fee each.
    - To skip bean probe 2, remove the U6 (MCP9600) line: saves ~$9.40 + $3 per board.
    - If one is out of stock, pick an equivalent with the same footprint.
 5. **Check the placement preview.** Rotations come straight from KiCad. Look at the transistors,
@@ -81,11 +101,11 @@ CT clamp: around the wire after the master relay (both heater wires through it, 
 | Item | Qty | Notes |
 |---|---|---|
 | 12 V DC supply, ≥ 2.5 A | 1 | You have one. 5.5×2.1 mm plug (J2) or bare wires (J1). |
-| 4-channel 12 V relay module, low-level trigger, opto-isolated | 1 | 10 A Songle-type relays. Set the H/L jumper to L if it has one. |
-| 1-channel 12 V 30 A relay module, low-level trigger | 1 | Heater master. |
+| 4-channel 5 V relay module, low-level trigger, opto-isolated (10 A relays) | 1 | You have one. Set the H/L jumper to L if it has one. A 12 V module also works: change JP1. |
+| 12 V heater master relay: NT90 (40 A) bare relay, or a 30 A relay module | 1 | You have two NT90s. Mount the bare relay on a small carrier with screw terminals (mains). |
 | SSR-40DA (DC 3–32 V in, 24–380 VAC out, zero-cross) + heatsink + thermal paste | 1 (2 for heater 2) | |
 | YHDC SCT-013-020 clip-on CT (20 A : 1 V) | 1 | Cut the 3.5 mm plug, crimp a JST XH 2-pin housing. |
-| Display: LCDwiki MSP3521 (3.5") or MSP4031 (4.0"), ST7796S + FT6336U | 1 | 14 female-female Dupont wires. |
+| Display: LCDwiki MSP4031 4.0" (ST7796S + FT6336U capacitive) | 1 | 14 female-female Dupont wires. |
 | 8 Ω 3 W speaker | 1 | You have one. 2-pin JST XH housing on the leads. |
 | K-type **ungrounded** probes | 2 (3 with bean probe 2) | Bean: 1.5–3 mm sheath; env: any ungrounded. |
 | 12 V DC motors / fan (optional) | | Convection fan, DC drum gearmotor, DC stirrer. Only if you use J19–J21. |
@@ -113,7 +133,7 @@ Through-hole parts per board (LCSC or Amazon, generic is fine):
 ## Board results
 
 - ERC: 0 violations. DRC: 0 errors, 0 unconnected, 0 schematic-parity issues;
-  1 warning (`starved_thermal` on J9 pin 2 on F.Cu; the B.Cu pour connects it fully).
+  0 warnings. ERC: 1 warning (U7 exposed pad pin type; it is on GND as required).
 - JLCPCB rules: 0.15 mm min track (0.127 mm allowed), 0.3 mm min drill. The ESP32
   module's thermal vias are opened from 0.2 mm to 0.3 mm in the board file.
 - GND pours on both layers with stitching vias.

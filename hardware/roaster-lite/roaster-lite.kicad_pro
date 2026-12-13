@@ -591,7 +591,11 @@
       },
       {
         "netclass": "Power",
-        "pattern": "*/BUZ_N"
+        "pattern": "*/SPK_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/SPK_N"
       },
       {
         "netclass": "Power",

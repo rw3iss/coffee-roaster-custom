@@ -1,5 +1,7 @@
 # Front panel: mockups
 
+**Chosen: layout E2** (`mockups/v2-panel-e2-status-left.png`). Wiring: `../roaster-lite/README.md`, "Front panel (J16)".
+
 2D mockups for the front panel with the 4.0" MSP4031 display (ST7796S, 480 × 320, landscape).
 Drawings are 1:1 in mm. The panel sizes are placeholders until the Hottop front opening is measured.
 Regenerate: `python3 ../tools/panel_mockups.py` (round 1) and `python3 ../tools/panel_mockups_v2.py` (round 2). Needs `rsvg-convert`.

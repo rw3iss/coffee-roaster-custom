@@ -3713,15 +3713,26 @@
 		)
 		(uuid "719620df-9760-5372-8b4e-1c00c3bccfb3")
 	)
-	(label "BOOT"
+	(global_label "BOOT"
+		(shape bidirectional)
 		(at 33.02 44.45 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "fd062086-5b81-5a96-99fc-6e07d5df78e7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 33.02 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(no_connect
 		(at 66.04 57.15)
@@ -4484,7 +4495,7 @@
 	)
 	(rectangle
 		(start 137.16 15.24)
-		(end 243.84 55.88)
+		(end 247.65 57.15)
 		(stroke
 			(width 0)
 			(type dash)
@@ -4492,7 +4503,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "2f3fd865-9c7c-5aba-97d0-fdadb19df145")
+		(uuid "2879d865-d1b2-51a8-a529-6751d99210e7")
 	)
 	(text "Reset + boot"
 		(exclude_from_sim no)
@@ -5221,19 +5232,30 @@
 		)
 		(uuid "de8e3395-a13e-5715-9840-856d704486dd")
 	)
-	(label "BOOT"
+	(global_label "BOOT"
+		(shape bidirectional)
 		(at 201.93 44.45 270)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "b5a9d28a-9f09-5254-8a8a-1038579e08f7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 201.93 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 226.06 31.75 0)
+		(at 228.6 31.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5241,9 +5263,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "903d0bda-8b31-5823-a93c-92700b3434e0")
+		(uuid "796b9560-5728-54a7-8ecc-430e5fe78b72")
 		(property "Reference" "SW2"
-			(at 226.06 27.432 0)
+			(at 228.6 27.432 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5251,7 +5273,7 @@
 			)
 		)
 		(property "Value" "BOOT"
-			(at 226.06 33.528 0)
+			(at 228.6 33.528 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5259,7 +5281,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
-			(at 226.06 31.75 0)
+			(at 228.6 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5268,7 +5290,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 31.75 0)
+			(at 228.6 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5277,7 +5299,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 226.06 31.75 0)
+			(at 228.6 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5286,7 +5308,7 @@
 			)
 		)
 		(property "LCSC" "C318884"
-			(at 226.06 31.75 0)
+			(at 228.6 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5295,7 +5317,7 @@
 			)
 		)
 		(property "MPN" "TS-1187A-B-A-B"
-			(at 226.06 31.75 0)
+			(at 228.6 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5304,10 +5326,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "561e3f74-0fcf-5567-982e-9af7717d1180")
+			(uuid "53dca287-4c4d-57a4-816a-c3d4b3e290b3")
 		)
 		(pin "2"
-			(uuid "c7e7efb9-c4d3-55b7-ba5e-075c4ef65172")
+			(uuid "d8fbe35c-a0cc-5682-af7b-714b6099f45d")
 		)
 		(instances
 			(project "roaster-lite"
@@ -5320,47 +5342,58 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 31.75) (xy 218.44 31.75)
+			(xy 223.52 31.75) (xy 220.98 31.75)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6c0e6791-a02d-55b6-b49a-17e16ba88448")
+		(uuid "9dcea9e4-2526-5419-a799-0a0285a6900c")
 	)
-	(label "BOOT"
-		(at 218.44 31.75 180)
+	(global_label "BOOT"
+		(shape bidirectional)
+		(at 220.98 31.75 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "c29da2f8-a44c-53c7-ae64-a079e96e09cb")
+		(uuid "7bd2a493-9d7c-52e6-8fcf-506e5a7436df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 220.98 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 231.14 31.75) (xy 233.68 31.75)
+			(xy 233.68 31.75) (xy 236.22 31.75)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a24a02af-d735-5809-87d4-ff19406f3eba")
+		(uuid "62c73364-9d6a-5afa-98e0-35f9e48b03d6")
 	)
 	(wire
 		(pts
-			(xy 233.68 31.75) (xy 233.68 34.29)
+			(xy 236.22 31.75) (xy 236.22 34.29)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5ba4d684-a3e8-5971-9536-3ee916b5de80")
+		(uuid "4be362a1-914b-5844-9369-08206c1795ba")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 233.68 34.29 0)
+		(at 236.22 34.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5368,9 +5401,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9e0dd181-9c29-5280-9529-97c6835ca680")
+		(uuid "84c524f7-b3fb-50d5-ba9f-2a6f58e6978c")
 		(property "Reference" "#PWR048"
-			(at 233.68 34.29 0)
+			(at 236.22 34.29 0)
 			(hide yes)
 			(effects
 				(font
@@ -5379,7 +5412,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 233.68 38.99 0)
+			(at 236.22 38.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5387,7 +5420,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 233.68 34.29 0)
+			(at 236.22 34.29 0)
 			(hide yes)
 			(effects
 				(font
@@ -5396,7 +5429,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 233.68 34.29 0)
+			(at 236.22 34.29 0)
 			(hide yes)
 			(effects
 				(font
@@ -5405,7 +5438,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 233.68 34.29 0)
+			(at 236.22 34.29 0)
 			(hide yes)
 			(effects
 				(font
@@ -5414,7 +5447,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f0272b8-4749-52cf-bd2f-a77fb21fd2e6")
+			(uuid "e807fb85-a781-5ae7-ae2d-fba180cdf6bb")
 		)
 		(instances
 			(project "roaster-lite"
@@ -5426,8 +5459,8 @@
 		)
 	)
 	(rectangle
-		(start 251.46 15.24)
-		(end 361.95 85.09)
+		(start 255.27 15.24)
+		(end 365.76 85.09)
 		(stroke
 			(width 0)
 			(type dash)
@@ -5435,11 +5468,11 @@
 		(fill
 			(type none)
 		)
-		(uuid "fa36d780-f69f-5f2b-845e-d4f6ad4b5f3c")
+		(uuid "9ea9edf5-cfeb-5c25-8569-5562807b2e5c")
 	)
 	(text "USB-C (power + native USB)"
 		(exclude_from_sim no)
-		(at 252.73 16.51 0)
+		(at 256.54 16.51 0)
 		(effects
 			(font
 				(size 2.0 2.0)
@@ -5447,11 +5480,11 @@
 			)
 			(justify left top)
 		)
-		(uuid "7987b470-f70e-5086-862a-ca35cae7bc09")
+		(uuid "9428c713-aab5-5bf5-941f-f28924163112")
 	)
 	(symbol
 		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
-		(at 266.7 49.53 0)
+		(at 270.51 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5459,9 +5492,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "599d716c-3802-5603-b39f-63beb6269e51")
+		(uuid "47302687-fef9-5032-983d-04f2bce05d6f")
 		(property "Reference" "J3"
-			(at 256.54 30.48 0)
+			(at 260.35 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5470,7 +5503,7 @@
 			)
 		)
 		(property "Value" "USB-C"
-			(at 256.54 73.66 0)
+			(at 260.35 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5479,7 +5512,7 @@
 			)
 		)
 		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
-			(at 266.7 49.53 0)
+			(at 270.51 49.53 0)
 			(hide yes)
 			(effects
 				(font
@@ -5488,7 +5521,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 49.53 0)
+			(at 270.51 49.53 0)
 			(hide yes)
 			(effects
 				(font
@@ -5497,7 +5530,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 266.7 49.53 0)
+			(at 270.51 49.53 0)
 			(hide yes)
 			(effects
 				(font
@@ -5506,7 +5539,7 @@
 			)
 		)
 		(property "LCSC" "C165948"
-			(at 266.7 49.53 0)
+			(at 270.51 49.53 0)
 			(hide yes)
 			(effects
 				(font
@@ -5515,7 +5548,7 @@
 			)
 		)
 		(property "MPN" "TYPE-C-31-M-12"
-			(at 266.7 49.53 0)
+			(at 270.51 49.53 0)
 			(hide yes)
 			(effects
 				(font
@@ -5524,7 +5557,7 @@
 			)
 		)
 		(property "Manufacturer" "HRO"
-			(at 266.7 49.53 0)
+			(at 270.51 49.53 0)
 			(hide yes)
 			(effects
 				(font
@@ -5533,55 +5566,55 @@
 			)
 		)
 		(pin "A1"
-			(uuid "c8dd5622-143b-5d8c-83a8-ee6ba4579edb")
+			(uuid "edb791ec-7a0f-5e66-bc47-eb50aecdf570")
 		)
 		(pin "A4"
-			(uuid "6bb2400b-02d7-50d0-b078-ca137818a91a")
+			(uuid "869fe1d3-6be5-5d34-b889-b4466828beba")
 		)
 		(pin "A5"
-			(uuid "645b066d-8b28-5aba-a294-2150def2b37b")
+			(uuid "8cfb00c7-4ef5-5239-9f71-2cd4ee034b55")
 		)
 		(pin "A6"
-			(uuid "4821d21f-5052-5e67-8128-db5bcf47beae")
+			(uuid "732c62c0-6a98-57ea-91a6-b7040fe961e7")
 		)
 		(pin "A7"
-			(uuid "3b8fe4a3-46d3-5e62-9aa1-5997cedd0115")
+			(uuid "b6c3ffed-f199-57b6-b693-c1f27b222b06")
 		)
 		(pin "A8"
-			(uuid "c7784ef2-be9d-56f7-91d5-83b17fb04c56")
+			(uuid "526168b4-7af3-5e90-baa4-016420ab4589")
 		)
 		(pin "A9"
-			(uuid "22020590-2e10-564f-93d6-ee21eb33d1bf")
+			(uuid "4aa2a06e-155a-5642-8232-f68712de433a")
 		)
 		(pin "A12"
-			(uuid "dcdaac12-1dfe-5352-97ba-f346de27f510")
+			(uuid "a7445d4e-f85d-5e3b-9c1c-4fd0e3e6d4e3")
 		)
 		(pin "B1"
-			(uuid "51a05c54-13ae-5bf2-ac5f-b3d60162188a")
+			(uuid "bcd23426-dddd-5450-bad0-351d077f2ffe")
 		)
 		(pin "B4"
-			(uuid "e6e6b101-5da7-5a57-8361-eb4eff8f832e")
+			(uuid "445f3834-2866-5593-8d63-230ea00e1cc7")
 		)
 		(pin "B5"
-			(uuid "7c4f5f21-d800-5f99-a158-2ae30078d5a2")
+			(uuid "fda717a0-567f-5da7-bac1-c32d13564f43")
 		)
 		(pin "B6"
-			(uuid "7af68235-2e98-5791-ae1c-5555678c3bb1")
+			(uuid "21187afd-3f7d-5cf4-a9a1-7e23c06f7499")
 		)
 		(pin "B7"
-			(uuid "97652819-408d-5ae4-a449-fec7a13dfaa2")
+			(uuid "747ba81e-5f63-5ff4-8bae-b5a97d00835c")
 		)
 		(pin "B8"
-			(uuid "1142d372-b4e3-5949-931a-8c4e48489a80")
+			(uuid "6a397f40-abf9-5a5a-9831-69a6dc098f80")
 		)
 		(pin "B9"
-			(uuid "0920cf28-c04b-5939-a052-a0a88d5fe4c3")
+			(uuid "cf94c4db-5434-5210-8dd4-c46fe06b830c")
 		)
 		(pin "B12"
-			(uuid "11bfb748-08d6-5f19-a536-3c9974e0f8f6")
+			(uuid "b092033e-6b22-5407-9858-503ea71c1362")
 		)
 		(pin "SH"
-			(uuid "7a3056b1-6e7e-550e-b2b3-791394ca1608")
+			(uuid "75406a60-bd31-56c2-8392-210be88be842")
 		)
 		(instances
 			(project "roaster-lite"
@@ -5594,17 +5627,17 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 72.39) (xy 266.7 74.93)
+			(xy 270.51 72.39) (xy 270.51 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dc22ed04-50c5-5486-b3ee-6025f6b40e4d")
+		(uuid "a602c670-9eb1-5442-9a60-ddc17d636bc1")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 266.7 74.93 0)
+		(at 270.51 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5612,9 +5645,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "797d69c1-6714-5a24-a23a-361bfdee4b03")
+		(uuid "5b18f1b0-3e32-57de-b24a-aed73695f1c8")
 		(property "Reference" "#PWR049"
-			(at 266.7 74.93 0)
+			(at 270.51 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5623,7 +5656,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 266.7 79.63 0)
+			(at 270.51 79.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5631,7 +5664,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 74.93 0)
+			(at 270.51 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5640,7 +5673,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 74.93 0)
+			(at 270.51 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5649,7 +5682,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 266.7 74.93 0)
+			(at 270.51 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5658,7 +5691,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d2e73799-33a8-572e-884f-b86434e32652")
+			(uuid "aa8b5d5b-6412-5c9a-b07c-7979e1ef4a06")
 		)
 		(instances
 			(project "roaster-lite"
@@ -5671,27 +5704,27 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 34.29) (xy 284.48 34.29)
+			(xy 285.75 34.29) (xy 288.29 34.29)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a1ea5a50-fe55-5819-94ca-b3b669555855")
+		(uuid "a3f28dbd-963c-5513-bc52-382bd35e9a29")
 	)
 	(wire
 		(pts
-			(xy 284.48 34.29) (xy 284.48 31.75)
+			(xy 288.29 34.29) (xy 288.29 31.75)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "10203f39-a302-59e9-9533-797ebd4a2f35")
+		(uuid "4c10d790-b9d7-52e8-85d1-9335f083214b")
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 284.48 31.75 0)
+		(at 288.29 31.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5699,9 +5732,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8c44b87d-e386-5d41-a7ce-8d3b974ca917")
+		(uuid "773c52f7-e526-58e9-9560-7ac924fcb8b9")
 		(property "Reference" "#PWR050"
-			(at 284.48 31.75 0)
+			(at 288.29 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5710,7 +5743,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 284.48 28.05 0)
+			(at 288.29 28.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5718,7 +5751,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 284.48 31.75 0)
+			(at 288.29 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5727,7 +5760,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 284.48 31.75 0)
+			(at 288.29 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5736,7 +5769,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 284.48 31.75 0)
+			(at 288.29 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -5745,7 +5778,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fa8bb581-1986-5cb5-9456-8befc5bf37bc")
+			(uuid "296d0e83-d436-526a-8b3c-b55e7dfe5a99")
 		)
 		(instances
 			(project "roaster-lite"
@@ -5758,145 +5791,145 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 39.37) (xy 284.48 39.37)
+			(xy 285.75 39.37) (xy 288.29 39.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f7b03035-39f9-5b62-9cd6-9cda67656d84")
+		(uuid "9d8c3253-f2bc-5cab-a854-09a652862c8d")
 	)
 	(label "USB_CC1"
-		(at 284.48 39.37 0)
+		(at 288.29 39.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "8ac26086-b0f4-530d-bf72-9d1653dc4e82")
+		(uuid "b8f84afb-5e45-5f00-868a-1e61a19ad84c")
 	)
 	(wire
 		(pts
-			(xy 281.94 52.07) (xy 284.48 52.07)
+			(xy 285.75 52.07) (xy 288.29 52.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "404591e1-62d5-56da-bbbf-1babde156133")
+		(uuid "c6458ef6-e5cc-5fa4-861f-ade60b368b2c")
 	)
 	(label "USB_DP"
-		(at 284.48 52.07 0)
+		(at 288.29 52.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "65c14d35-232d-5ffb-9813-f00dbc8dcba4")
+		(uuid "d079119b-9a66-5036-897d-37c17f43725d")
 	)
 	(wire
 		(pts
-			(xy 281.94 46.99) (xy 284.48 46.99)
+			(xy 285.75 46.99) (xy 288.29 46.99)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2c509811-ae9d-5ac3-8817-16ce54799d84")
+		(uuid "81b95270-a53b-5762-8e11-6d5f7481730c")
 	)
 	(label "USB_DN"
-		(at 284.48 46.99 0)
+		(at 288.29 46.99 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "ade22dc0-28f9-5b67-983c-260c283a934d")
+		(uuid "4bd5fdd8-9e3f-554f-b1e1-c555ac1aa9e9")
 	)
 	(no_connect
-		(at 281.94 62.23)
-		(uuid "3ecd51e6-47d8-5d6a-a3bb-62e4f785e15e")
+		(at 285.75 62.23)
+		(uuid "8e78719c-69c9-57cd-bcad-21cd416e1f37")
 	)
 	(wire
 		(pts
-			(xy 281.94 41.91) (xy 284.48 41.91)
+			(xy 285.75 41.91) (xy 288.29 41.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "45ee53ca-d61a-50e5-a96c-7975d13fa084")
+		(uuid "876a5153-3244-5dba-8ec3-b8bd79cff8af")
 	)
 	(label "USB_CC2"
-		(at 284.48 41.91 0)
+		(at 288.29 41.91 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "667719b8-08c0-50fe-81b9-27bca1d3ff55")
+		(uuid "8d6adc54-b50f-5d74-b833-621906ec23c1")
 	)
 	(wire
 		(pts
-			(xy 281.94 54.61) (xy 284.48 54.61)
+			(xy 285.75 54.61) (xy 288.29 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ecfbd814-89b2-5937-bb87-bb0620a5e63e")
+		(uuid "350a12da-c9b3-5951-a7c3-2508081dbe82")
 	)
 	(label "USB_DP"
-		(at 284.48 54.61 0)
+		(at 288.29 54.61 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "314e3046-f264-50c7-b534-bd1a5be71783")
+		(uuid "b851edfe-ff68-5d46-9718-0ae3512c5d09")
 	)
 	(wire
 		(pts
-			(xy 281.94 49.53) (xy 284.48 49.53)
+			(xy 285.75 49.53) (xy 288.29 49.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "210395ba-2151-51a9-ac55-b9a2de1eaf13")
+		(uuid "6c112898-8963-5c2c-b825-e632d0b75300")
 	)
 	(label "USB_DN"
-		(at 284.48 49.53 0)
+		(at 288.29 49.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "4644609e-a393-50fd-8215-def6fc21eb75")
+		(uuid "53bdd975-29a6-5ae3-b6ee-e24edd1f5e50")
 	)
 	(no_connect
-		(at 281.94 64.77)
-		(uuid "194d1023-8909-52fd-b5d2-27e2b3ad185e")
+		(at 285.75 64.77)
+		(uuid "3b70b96f-9d0a-560c-9ec0-fcf87047eb35")
 	)
 	(wire
 		(pts
-			(xy 259.08 72.39) (xy 259.08 74.93)
+			(xy 262.89 72.39) (xy 262.89 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e198effa-461d-55fd-98f2-4d4677fb7a52")
+		(uuid "af5afa31-e016-5f34-991c-17306edeee58")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 259.08 74.93 0)
+		(at 262.89 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5904,9 +5937,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "10096d2f-5f44-55ee-be57-8dcdcabd71a3")
+		(uuid "e0fdd5d5-7afa-5ddc-adac-f4e8e5ff296e")
 		(property "Reference" "#PWR051"
-			(at 259.08 74.93 0)
+			(at 262.89 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5915,7 +5948,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 259.08 79.63 0)
+			(at 262.89 79.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5923,7 +5956,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 259.08 74.93 0)
+			(at 262.89 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5932,7 +5965,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 259.08 74.93 0)
+			(at 262.89 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5941,7 +5974,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 259.08 74.93 0)
+			(at 262.89 74.93 0)
 			(hide yes)
 			(effects
 				(font
@@ -5950,7 +5983,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ef2b0549-b0fe-5e32-a3f6-7dad950b991d")
+			(uuid "3e430703-153e-56cf-80de-ec1a55fac030")
 		)
 		(instances
 			(project "roaster-lite"
@@ -5963,7 +5996,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 298.45 39.37 0)
+		(at 302.26 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5971,9 +6004,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "953c7bf3-e75e-51b6-850d-9557ba2e8c0f")
+		(uuid "52a51652-95e4-5f4d-a7dd-879bbdcd6302")
 		(property "Reference" "R4"
-			(at 301.736 38.1 0)
+			(at 305.546 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5982,7 +6015,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 301.736 40.64 0)
+			(at 305.546 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5991,7 +6024,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 298.45 39.37 0)
+			(at 302.26 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6000,7 +6033,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 298.45 39.37 0)
+			(at 302.26 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6009,7 +6042,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 298.45 39.37 0)
+			(at 302.26 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6018,7 +6051,7 @@
 			)
 		)
 		(property "LCSC" "C23186"
-			(at 298.45 39.37 0)
+			(at 302.26 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6027,10 +6060,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f9ab230-1573-59a4-8a93-3bb332d64cc2")
+			(uuid "89d619a9-12e6-50e6-97e9-3567e515938d")
 		)
 		(pin "2"
-			(uuid "52397d70-a502-5033-b53d-1a4436cd632d")
+			(uuid "90f638d9-4361-5f62-a8cc-a9caa07f471a")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6043,37 +6076,37 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 35.56) (xy 298.45 33.02)
+			(xy 302.26 35.56) (xy 302.26 33.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "09392bdf-7e2d-5e3f-ac2e-9e6619315240")
+		(uuid "c0ec4c4b-60cf-5828-9ade-4b6912c0b55f")
 	)
 	(label "USB_CC1"
-		(at 298.45 33.02 90)
+		(at 302.26 33.02 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a1c177c1-3d87-5b01-9963-cc0fdac27c50")
+		(uuid "962ced97-44e0-5abb-a813-c3f21f449011")
 	)
 	(wire
 		(pts
-			(xy 298.45 43.18) (xy 298.45 45.72)
+			(xy 302.26 43.18) (xy 302.26 45.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "617de3c3-bc10-570e-a981-a3d691fac7c8")
+		(uuid "0b920000-10e2-503f-bbdc-4ee75e78e467")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 298.45 45.72 0)
+		(at 302.26 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6081,9 +6114,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "def259fc-0ccb-54f7-98c1-b76950052afe")
+		(uuid "32a03561-a7ac-5f06-8ab8-920acb7dc376")
 		(property "Reference" "#PWR052"
-			(at 298.45 45.72 0)
+			(at 302.26 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6092,7 +6125,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 298.45 50.42 0)
+			(at 302.26 50.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6100,7 +6133,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 298.45 45.72 0)
+			(at 302.26 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6109,7 +6142,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 298.45 45.72 0)
+			(at 302.26 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6118,7 +6151,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 298.45 45.72 0)
+			(at 302.26 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6127,7 +6160,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d28e090-ccf2-5ee0-b878-b01fa45a8945")
+			(uuid "70545382-2651-5595-8084-bb85e07102f7")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6140,7 +6173,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 312.42 39.37 0)
+		(at 316.23 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6148,9 +6181,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a36663f6-2e86-50f7-a1f5-de69aac41d92")
+		(uuid "ebb6faf1-8dd8-5c18-a015-8cb8972dbf7d")
 		(property "Reference" "R5"
-			(at 315.706 38.1 0)
+			(at 319.516 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6159,7 +6192,7 @@
 			)
 		)
 		(property "Value" "5.1k"
-			(at 315.706 40.64 0)
+			(at 319.516 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6168,7 +6201,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 312.42 39.37 0)
+			(at 316.23 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6177,7 +6210,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 312.42 39.37 0)
+			(at 316.23 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6186,7 +6219,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 312.42 39.37 0)
+			(at 316.23 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6195,7 +6228,7 @@
 			)
 		)
 		(property "LCSC" "C23186"
-			(at 312.42 39.37 0)
+			(at 316.23 39.37 0)
 			(hide yes)
 			(effects
 				(font
@@ -6204,10 +6237,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "25a04084-9892-55d3-8161-2b1c46b89903")
+			(uuid "c98685ef-fa33-5d5b-9285-076fad69ef74")
 		)
 		(pin "2"
-			(uuid "dd790a8e-40c3-5df4-bfe6-2bec01a7a27f")
+			(uuid "76dd04cd-0479-5509-9c57-f9b5a9a56721")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6220,37 +6253,37 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 35.56) (xy 312.42 33.02)
+			(xy 316.23 35.56) (xy 316.23 33.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7d36d3d2-ed49-5748-bf12-b2e3794fad32")
+		(uuid "c11e9966-89f7-512e-8ee3-388728c406ee")
 	)
 	(label "USB_CC2"
-		(at 312.42 33.02 90)
+		(at 316.23 33.02 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "3ef88560-52d1-52e9-8f4a-ff064fa4e74b")
+		(uuid "09c5bd4f-f0e4-59d4-816e-0759281fb8ef")
 	)
 	(wire
 		(pts
-			(xy 312.42 43.18) (xy 312.42 45.72)
+			(xy 316.23 43.18) (xy 316.23 45.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4de4a159-f889-552d-85c0-1737bb2b79df")
+		(uuid "ddc18c4a-4491-5000-9037-2d059957a69b")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 312.42 45.72 0)
+		(at 316.23 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6258,9 +6291,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "769fd4cf-cc88-5966-baf3-92b2e0bcf676")
+		(uuid "c2f3e234-eb5a-56d1-977b-ec214c67b1b6")
 		(property "Reference" "#PWR053"
-			(at 312.42 45.72 0)
+			(at 316.23 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6269,7 +6302,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 312.42 50.42 0)
+			(at 316.23 50.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6277,7 +6310,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 312.42 45.72 0)
+			(at 316.23 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6286,7 +6319,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 312.42 45.72 0)
+			(at 316.23 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6295,7 +6328,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 312.42 45.72 0)
+			(at 316.23 45.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -6304,7 +6337,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "63b32dc4-b932-50db-a1b1-74a26aa15291")
+			(uuid "10b58041-3a75-5e33-b369-4c2253d9fd15")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6317,7 +6350,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 327.66 38.1 0)
+		(at 331.47 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6325,9 +6358,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "274cb072-32b6-5420-8de8-8a0acf94c5ea")
+		(uuid "696b65a8-2f34-5689-a3db-797c8a8be54e")
 		(property "Reference" "C14"
-			(at 331.962 36.83 0)
+			(at 335.772 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6336,7 +6369,7 @@
 			)
 		)
 		(property "Value" "4.7uF"
-			(at 331.962 39.37 0)
+			(at 335.772 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6345,7 +6378,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 327.66 38.1 0)
+			(at 331.47 38.1 0)
 			(hide yes)
 			(effects
 				(font
@@ -6354,7 +6387,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 38.1 0)
+			(at 331.47 38.1 0)
 			(hide yes)
 			(effects
 				(font
@@ -6363,7 +6396,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 38.1 0)
+			(at 331.47 38.1 0)
 			(hide yes)
 			(effects
 				(font
@@ -6372,7 +6405,7 @@
 			)
 		)
 		(property "LCSC" "C19666"
-			(at 327.66 38.1 0)
+			(at 331.47 38.1 0)
 			(hide yes)
 			(effects
 				(font
@@ -6381,10 +6414,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d211f33a-7e28-5726-ba64-7f782d05e85b")
+			(uuid "a20058b8-d7de-5651-af63-b13a1b235733")
 		)
 		(pin "2"
-			(uuid "129dd850-f92a-5d55-b66d-1c32645353e6")
+			(uuid "8ce8b778-b250-51a5-b5d1-c9d52e0eb077")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6397,17 +6430,17 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 34.29) (xy 327.66 31.75)
+			(xy 331.47 34.29) (xy 331.47 31.75)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1d3dbd4b-80ea-5328-86f8-f59428c69a60")
+		(uuid "8d00b358-9b4e-5dca-86dd-e8e46827d6d8")
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 327.66 31.75 0)
+		(at 331.47 31.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6415,9 +6448,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cdcc3b4e-fc07-56fc-8538-e29c3d8b82e8")
+		(uuid "fbe48907-c2f2-5139-960e-38813655b66c")
 		(property "Reference" "#PWR054"
-			(at 327.66 31.75 0)
+			(at 331.47 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -6426,7 +6459,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 327.66 28.05 0)
+			(at 331.47 28.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6434,7 +6467,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 327.66 31.75 0)
+			(at 331.47 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -6443,7 +6476,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 31.75 0)
+			(at 331.47 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -6452,7 +6485,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 31.75 0)
+			(at 331.47 31.75 0)
 			(hide yes)
 			(effects
 				(font
@@ -6461,7 +6494,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "88b2a1a0-284e-5848-b959-cea7747b6384")
+			(uuid "f902696f-94e5-53a0-912d-d4dddc566507")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6474,17 +6507,17 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 41.91) (xy 327.66 44.45)
+			(xy 331.47 41.91) (xy 331.47 44.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "36ecec91-b0c8-5b83-b094-b5970f28942c")
+		(uuid "df6eeecf-add9-5f57-af14-ba5b9a37a71d")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 327.66 44.45 0)
+		(at 331.47 44.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6492,9 +6525,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "11d665ef-d7f3-5142-8260-1836e4b5b562")
+		(uuid "3d062898-ca5e-509d-8036-42b625a408fb")
 		(property "Reference" "#PWR055"
-			(at 327.66 44.45 0)
+			(at 331.47 44.45 0)
 			(hide yes)
 			(effects
 				(font
@@ -6503,7 +6536,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 327.66 49.15 0)
+			(at 331.47 49.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6511,7 +6544,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 327.66 44.45 0)
+			(at 331.47 44.45 0)
 			(hide yes)
 			(effects
 				(font
@@ -6520,7 +6553,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.66 44.45 0)
+			(at 331.47 44.45 0)
 			(hide yes)
 			(effects
 				(font
@@ -6529,7 +6562,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.66 44.45 0)
+			(at 331.47 44.45 0)
 			(hide yes)
 			(effects
 				(font
@@ -6538,7 +6571,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "996cd69e-6cbf-5b77-8191-41adefd9be3c")
+			(uuid "0cf19107-7f63-505c-9182-d05d1cf73c4d")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6551,7 +6584,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 342.9 30.48 0)
+		(at 346.71 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6559,9 +6592,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "69b46661-b7d8-5abe-971c-87351a7a4580")
+		(uuid "a1ccdefb-fe56-53bf-84a1-640fa1d589c4")
 		(property "Reference" "#FLG04"
-			(at 346.186 29.21 0)
+			(at 349.996 29.21 0)
 			(hide yes)
 			(effects
 				(font
@@ -6571,7 +6604,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 346.186 31.75 0)
+			(at 349.996 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6580,7 +6613,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 342.9 30.48 0)
+			(at 346.71 30.48 0)
 			(hide yes)
 			(effects
 				(font
@@ -6589,7 +6622,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 342.9 30.48 0)
+			(at 346.71 30.48 0)
 			(hide yes)
 			(effects
 				(font
@@ -6598,7 +6631,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 342.9 30.48 0)
+			(at 346.71 30.48 0)
 			(hide yes)
 			(effects
 				(font
@@ -6607,7 +6640,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0577f3c8-897a-58dc-898a-79e4a863c359")
+			(uuid "d033e736-d649-51ea-b4c4-5fa73cdaef26")
 		)
 		(instances
 			(project "roaster-lite"
@@ -6620,17 +6653,17 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 30.48) (xy 342.9 33.02)
+			(xy 346.71 30.48) (xy 346.71 33.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7f56a0a2-57e4-549e-b512-38919bd51fc1")
+		(uuid "589f7cfb-c51e-5883-aea3-83fe07c13b4f")
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 342.9 33.02 180)
+		(at 346.71 33.02 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6638,9 +6671,9 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "006fc1fb-002e-5cb2-b421-ac75812173e6")
+		(uuid "8f9cd18a-0a48-5f7c-8b82-edad445de497")
 		(property "Reference" "#PWR056"
-			(at 342.9 33.02 0)
+			(at 346.71 33.02 0)
 			(hide yes)
 			(effects
 				(font
@@ -6649,7 +6682,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 342.9 37.72 0)
+			(at 346.71 37.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6657,7 +6690,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 342.9 33.02 0)
+			(at 346.71 33.02 0)
 			(hide yes)
 			(effects
 				(font
@@ -6666,7 +6699,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 342.9 33.02 0)
+			(at 346.71 33.02 0)
 			(hide yes)
 			(effects
 				(font
@@ -6675,7 +6708,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 342.9 33.02 0)
+			(at 346.71 33.02 0)
 			(hide yes)
 			(effects
 				(font
@@ -6684,7 +6717,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "20fd0b15-08ca-50f9-b905-6c379d46afaf")
+			(uuid "cc082511-5302-5b77-b2f2-ed214ef0f14e")
 		)
 		(instances
 			(project "roaster-lite"
