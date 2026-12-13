@@ -20,7 +20,7 @@ The chart is wider (352 px) and a phase strip shows drying / Maillard / developm
 | D | 4 select keys | ADJUST knob, START, MARK, STOP | 7 buttons + 1 encoder | Yes (one LED line used as an input) |
 | E | 4 encoders (direct) | START, MARK, STOP | 4 encoders + 3 buttons = 15 | Only if the 7 LED lines become inputs |
 | F | 4 encoders (coarse; push selects) | ADJUST (fine / menu), START, MARK, STOP | 18 | No: panel gets its own TCA9555 on the J7 I2C cable |
-| G | 2 × 2 select keys left, ADJUST center | START, MARK, STOP | 7 buttons + 1 encoder | Yes |
+| G | 2 × 2 select keys left, ADJUST center | START, MARK, STOP | 7 buttons + 1 encoder | Yes (one LED line used as an input) |
 
 ![D](mockups/v2-panel-d-select-adjust.png)
 

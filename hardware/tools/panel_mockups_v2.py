@@ -162,7 +162,7 @@ def panel_d():
              button(COL_X, 87, "MARK", "", BLUE, d=13),
              button(COL_X, 110, "STOP", "", RED, d=13),
              *foot()]
-    notes = ["D · Select keys + ADJUST knob  (fits J16 as is: 7 buttons + 1 encoder)",
+    notes = ["D · Select keys + ADJUST knob  (fits J16: 7 buttons + 1 encoder; 1 LED line used as an input)",
              "Press a key: that tile is outlined and the big ADJUST knob changes it. Default after START: HEAT.",
              "MORE: press again to pick what tile 4 shows (convection, cooling fan, stirrer, light, eject, target offset).",
              "Idle screen: the same keys become PROFILE / PREHEAT / MANUAL / MENU (soft keys).",
@@ -219,7 +219,7 @@ def panel_g():
               led(10, 8, HEAT, "HEAT"), led(ENV_W - 10, 8, RED, "ALARM")]
     for x, yy, c in ((22, y + 10, HEAT), (44, y + 10, AIR), (22, y + 34, DIM), (44, y + 34, PURPLE)):
         parts.append(f'<circle cx="{x}" cy="{yy}" r="7.6" fill="none" stroke="{c}" stroke-width="0.5"/>')
-    notes = ["G · Centered screen, ADJUST in the middle  (fits J16 as is: 7 buttons + 1 encoder)",
+    notes = ["G · Centered screen, ADJUST in the middle  (fits J16: 7 buttons + 1 encoder; 1 LED line used as an input)",
              "Same behavior as D. Left hand selects (2 x 2 block), right hand turns; START / MARK / STOP on the right.",
              "Keys do not line up with the screen tiles, so the tiles get the same colors as the key rings.",
              "Uses the full 127 mm height; nothing in the bottom strip."]

@@ -149,7 +149,7 @@
 <line x1="-5" y1="0" x2="-5" y2="127.0" stroke="#8a8f98" stroke-width="0.25" marker-start="url(#a)" marker-end="url(#a)"/>
 <text x="-6.50" y="63.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="middle" font-weight="400" transform="rotate(-90 -6.5 63.5)">127 mm (5")</text>
 </g>
-<text x="14.00" y="161.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#e8e6e3" text-anchor="start" font-weight="400" >D · Select keys + ADJUST knob  (fits J16 as is: 7 buttons + 1 encoder)</text>
+<text x="14.00" y="161.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#e8e6e3" text-anchor="start" font-weight="400" >D · Select keys + ADJUST knob  (fits J16: 7 buttons + 1 encoder; 1 LED line used as an input)</text>
 <text x="14.00" y="166.20" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="start" font-weight="400" >Press a key: that tile is outlined and the big ADJUST knob changes it. Default after START: HEAT.</text>
 <text x="14.00" y="171.40" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="start" font-weight="400" >MORE: press again to pick what tile 4 shows (convection, cooling fan, stirrer, light, eject, target offset).</text>
 <text x="14.00" y="176.60" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="start" font-weight="400" >Idle screen: the same keys become PROFILE / PREHEAT / MANUAL / MENU (soft keys).</text>

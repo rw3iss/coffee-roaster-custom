@@ -146,7 +146,7 @@
 <line x1="-5" y1="0" x2="-5" y2="127.0" stroke="#8a8f98" stroke-width="0.25" marker-start="url(#a)" marker-end="url(#a)"/>
 <text x="-6.50" y="63.50" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="middle" font-weight="400" transform="rotate(-90 -6.5 63.5)">127 mm (5")</text>
 </g>
-<text x="14.00" y="161.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#e8e6e3" text-anchor="start" font-weight="400" >G · Centered screen, ADJUST in the middle  (fits J16 as is: 7 buttons + 1 encoder)</text>
+<text x="14.00" y="161.00" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#e8e6e3" text-anchor="start" font-weight="400" >G · Centered screen, ADJUST in the middle  (fits J16: 7 buttons + 1 encoder; 1 LED line used as an input)</text>
 <text x="14.00" y="166.20" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="start" font-weight="400" >Same behavior as D. Left hand selects (2 x 2 block), right hand turns; START / MARK / STOP on the right.</text>
 <text x="14.00" y="171.40" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="start" font-weight="400" >Keys do not line up with the screen tiles, so the tiles get the same colors as the key rings.</text>
 <text x="14.00" y="176.60" font-family="Inter, DejaVu Sans, sans-serif" font-size="3" fill="#8a8f98" text-anchor="start" font-weight="400" >Uses the full 127 mm height; nothing in the bottom strip.</text></svg>
