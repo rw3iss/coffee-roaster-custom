@@ -134,6 +134,7 @@ always shown (status `bean1` / `bean2`, log columns `b1` / `b2`). With one bean 
 | Second bean probe | LITE L2: on the board (MCP9600 U6, probe on J18). Rev A: an MCP9600 board (I2C 0x60) on the Qwiic connector J6. It is found at start-up. Set `beanProbes` to 2 and pick `beanMode` (see "Bean probes"). |
 | Heater current (CT) | Clip the SCT-013-020 on one heater wire, plug it in (Rev A J19, LITE J8), set `currentSensor` to true. |
 | Second heater (LITE) | A second SSR on J11 pin 3, set `heaterCount` to 2. Heater 1 takes the first half of the demand, heater 2 the rest. |
+| Speaker (LITE L3) | MAX98357A I2S amplifier on the board; 8 Ω 3 W speaker on J22. Plays the alarm and beep tone (`hello.caps.speaker`). Rev A and LITE L2 use their buzzer. |
 | Convection fan | LITE L2: J19 (IO42). Rev A: PWM on the expansion header (IO48 = J7 pin 5) through a 12 V MOSFET module. Set the profile's `convection` curve. |
 | Drum / cooling stirrer speed | The relay outputs switch the stock AC motors on / off. LITE L2 also has 12 V DC motor PWM channels: J20 drum (IO48), J21 stirrer (IO46). Fit DC gear motors there for real speed control (`hello.caps.drumSpeed` / `coolMotorSpeed` = true). The drum relay output still switches, so the heater interlock works. |
 

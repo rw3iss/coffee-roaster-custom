@@ -40,6 +40,7 @@ void Board::begin() {
     pwmPin(kPins.light, kLightPwmHz);
     if (kPins.buzzerActive) outPin(kPins.buzzer);
     else pwmPin(kPins.buzzer, kBuzzerHz);
+    caps_.speaker = speaker_.begin(kPins.i2sBclk, kPins.i2sLrclk, kPins.i2sDout);
 
     caps_.heat2 = kPins.heat2 >= 0;
     caps_.master = kPins.master >= 0;
@@ -118,6 +119,7 @@ void Board::apply(const Outputs& o) {
     setPwm(kPins.light, o.light);
     if (o.buzzer != lastBuzzer_) {
         lastBuzzer_ = o.buzzer;
+        speaker_.set(o.buzzer);
         if (kPins.buzzerActive) setPin(kPins.buzzer, o.buzzer);
         else if (kPins.buzzer >= 0) ledcWriteTone(kPins.buzzer, o.buzzer ? kBuzzerHz : 0);
     }

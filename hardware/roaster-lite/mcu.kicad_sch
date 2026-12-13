@@ -7,278 +7,11 @@
 	(title_block
 		(title "Coffee Roaster Controller LITE")
 		(date "2026-12-12")
-		(rev "L2")
+		(rev "L3")
 		(company "Hottop KN-8828 retrofit")
 		(comment 1 "ESP32-S3 module, USB-C, reset/boot, UART")
 	)
 	(lib_symbols
-		(symbol "Connector:Conn_01x04_Pin"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x04_Pin"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x04, script generated"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x04_Pin_1_1"
-				(rectangle
-					(start 0.8636 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54)
-						(xy 0.8636 2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0)
-						(xy 0.8636 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -2.54)
-						(xy 0.8636 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -5.08)
-						(xy 0.8636 -5.08)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at 5.08 2.54 180)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -5.08 180)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
@@ -2857,7 +2590,7 @@
 	)
 	(rectangle
 		(start 12.7 15.24)
-		(end 129.54 110.49)
+		(end 129.54 113.03)
 		(stroke
 			(width 0)
 			(type dash)
@@ -2865,7 +2598,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "45d6e1d8-0b25-5b8e-ac83-301e42c00df2")
+		(uuid "90b40df4-4572-5164-8266-ab1d6467453d")
 	)
 	(text "ESP32-S3-WROOM-1-N16R8"
 		(exclude_from_sim no)
@@ -2879,7 +2612,7 @@
 		)
 		(uuid "234fdbc4-010c-5648-8c49-30361789fe4a")
 	)
-	(text "Antenna at the board edge, no copper under it.\nStraps: IO0 pull-up (boot button), IO45 and IO46 pulled low by their MOSFET gate resistors."
+	(text "Antenna at the board edge, no copper under it.\nStraps: IO0 pull-up (boot button), IO45 pulled low by R95, IO46 by its MOSFET gate resistor.\nIO43/IO44 (UART0) carry I2S audio; the console runs over USB."
 		(exclude_from_sim no)
 		(at 15.24 103.17 0)
 		(effects
@@ -3949,7 +3682,7 @@
 		)
 		(uuid "5bb27ad3-37c2-521e-94ed-ee1299678e3f")
 	)
-	(global_label "BUZZER"
+	(global_label "I2S_LRCLK"
 		(shape bidirectional)
 		(at 68.58 77.47 0)
 		(fields_autoplaced yes)
@@ -3959,7 +3692,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e8e0bd11-20db-5b38-8e50-fe6f85a4dc9f")
+		(uuid "fd4c1511-890d-50eb-bac2-8db78112ffc1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 68.58 77.47 0)
 			(effects
@@ -4167,15 +3900,26 @@
 		)
 		(uuid "cbababf6-e365-5301-8556-d57792243e43")
 	)
-	(label "U0RXD"
+	(global_label "I2S_BCLK"
+		(shape bidirectional)
 		(at 68.58 41.91 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "1b22a597-069c-5a06-b851-250295fdc782")
+		(uuid "2dc01ecb-da3e-5c12-8082-e9a10f759162")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -4187,15 +3931,26 @@
 		)
 		(uuid "82de1190-7a7a-588e-aebe-197e1e3d52a1")
 	)
-	(label "U0TXD"
+	(global_label "I2S_DIN"
+		(shape bidirectional)
 		(at 68.58 39.37 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "d460724e-23e6-5000-892c-d1f3c35afe35")
+		(uuid "e62de76c-95a7-5fe2-a10d-e013170387d4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5672,7 +5427,7 @@
 	)
 	(rectangle
 		(start 251.46 15.24)
-		(end 383.54 85.09)
+		(end 361.95 85.09)
 		(stroke
 			(width 0)
 			(type dash)
@@ -5680,7 +5435,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "f2de1086-66e8-5967-bb0c-9b285a87d2c3")
+		(uuid "fa36d780-f69f-5f2b-845e-d4f6ad4b5f3c")
 	)
 	(text "USB-C (power + native USB)"
 		(exclude_from_sim no)
@@ -6935,277 +6690,6 @@
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/a0bb9bf9-b2fe-5be2-bbc3-356a61c8f50e"
 					(reference "#PWR056")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x04_Pin")
-		(at 361.95 30.48 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "22413246-0a5b-5acf-bef9-d448dfe7ee3d")
-		(property "Reference" "J4"
-			(at 361.95 26.543 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "UART0"
-			(at 361.95 36.957 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-			(at 361.95 30.48 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 361.95 30.48 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Debug UART: GND, TX, RX, 3V3. Optional."
-			(at 361.95 30.48 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "55afd716-2a06-5bfe-b314-aa343a96db16")
-		)
-		(pin "2"
-			(uuid "0d483ef2-0516-570e-ae86-240cd87abfeb")
-		)
-		(pin "3"
-			(uuid "4a56dcfe-1736-5b42-a834-a9d33987ca4e")
-		)
-		(pin "4"
-			(uuid "516153b0-f16c-58d8-844e-01f40886c158")
-		)
-		(instances
-			(project "roaster-lite"
-				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/a0bb9bf9-b2fe-5be2-bbc3-356a61c8f50e"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 367.03 27.94) (xy 369.57 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2b2133f2-f3c4-53ff-896b-6025638a7f3c")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 369.57 27.94 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "51857f74-c8b9-5217-bc69-9c15caeef70c")
-		(property "Reference" "#PWR057"
-			(at 369.57 27.94 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 372.57 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 369.57 27.94 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 369.57 27.94 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 369.57 27.94 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2e918b5f-757b-5e03-b2a4-44ed898b533e")
-		)
-		(instances
-			(project "roaster-lite"
-				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/a0bb9bf9-b2fe-5be2-bbc3-356a61c8f50e"
-					(reference "#PWR057")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 367.03 30.48) (xy 369.57 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c160dcf-a00d-5128-b55a-66a60365acb0")
-	)
-	(label "U0TXD"
-		(at 369.57 30.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2a813521-b04b-584e-82e8-38a9a10a596e")
-	)
-	(wire
-		(pts
-			(xy 367.03 33.02) (xy 369.57 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7585377d-6fc8-54d6-8bd7-529ca01551ae")
-	)
-	(label "U0RXD"
-		(at 369.57 33.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5085a0d6-db77-5d35-b277-e8184c6a06da")
-	)
-	(wire
-		(pts
-			(xy 367.03 35.56) (xy 369.57 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ca63511-1087-51a8-811e-8766adaa811e")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 369.57 35.56 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "d475b3ab-dad4-5216-9baf-20c0f885118a")
-		(property "Reference" "#PWR058"
-			(at 369.57 35.56 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 372.57 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 369.57 35.56 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 369.57 35.56 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 369.57 35.56 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8a06505c-cec6-5a85-a92a-02f8d4ca570e")
-		)
-		(instances
-			(project "roaster-lite"
-				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/a0bb9bf9-b2fe-5be2-bbc3-356a61c8f50e"
-					(reference "#PWR058")
 					(unit 1)
 				)
 			)

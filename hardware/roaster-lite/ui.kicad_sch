@@ -7,7 +7,7 @@
 	(title_block
 		(title "Coffee Roaster Controller LITE")
 		(date "2026-12-12")
-		(rev "L2")
+		(rev "L3")
 		(company "Hottop KN-8828 retrofit")
 		(comment 1 "Display, front panel (TCA9555), encoder, chaff switch")
 	)
@@ -3214,8 +3214,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "d8ef7898-a213-566f-a2d6-cb76c41fb7d4")
-		(property "Reference" "#PWR141"
+		(uuid "b19ef4a4-0223-59d6-b5cb-9d42680df51c")
+		(property "Reference" "#PWR145"
 			(at 104.14 31.75 0)
 			(hide yes)
 			(effects
@@ -3260,12 +3260,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b964b4b-de3a-56ab-b3bc-f5b11dc4560b")
+			(uuid "179686cc-5838-5ce6-b74c-224f9e55fe01")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR141")
+					(reference "#PWR145")
 					(unit 1)
 				)
 			)
@@ -3291,8 +3291,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "945d30a6-fa3b-5f2f-9d03-f3f480538746")
-		(property "Reference" "#PWR142"
+		(uuid "5b4dd2d7-2b18-5bd3-a6c8-3a31a52607ce")
+		(property "Reference" "#PWR146"
 			(at 104.14 36.83 0)
 			(hide yes)
 			(effects
@@ -3338,12 +3338,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "296e0e65-36f7-5c31-b2eb-5d9db8979c21")
+			(uuid "3d19eb19-cd9d-56d1-a0b5-debead5894bb")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR142")
+					(reference "#PWR146")
 					(unit 1)
 				)
 			)
@@ -3745,8 +3745,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7d44c948-a62a-5a5d-8fa0-6af994895459")
-		(property "Reference" "#PWR143"
+		(uuid "f5f55352-1591-5c23-923b-927fe5f59bf8")
+		(property "Reference" "#PWR147"
 			(at 121.92 31.75 0)
 			(hide yes)
 			(effects
@@ -3791,12 +3791,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bb4ce565-7492-5f5a-b26e-b8e609d15e3d")
+			(uuid "188c3040-f7f2-5580-8fdc-75af51dece98")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR143")
+					(reference "#PWR147")
 					(unit 1)
 				)
 			)
@@ -3822,8 +3822,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f9f1d6e9-3fea-5dbb-8d77-c81cb80a02f2")
-		(property "Reference" "#PWR144"
+		(uuid "9e2c8570-f170-5236-945b-e0387407f961")
+		(property "Reference" "#PWR148"
 			(at 121.92 44.45 0)
 			(hide yes)
 			(effects
@@ -3868,12 +3868,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6f7ff80f-42ad-5884-9da2-dfd9ce7da4ad")
+			(uuid "14adb614-961b-5599-b12b-5dd8052a8b63")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR144")
+					(reference "#PWR148")
 					(unit 1)
 				)
 			)
@@ -3979,8 +3979,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0ecd92b0-7e43-518d-9bd0-3623602895be")
-		(property "Reference" "#PWR145"
+		(uuid "728b0fd2-1bc2-55d1-8e5b-77900df796fd")
+		(property "Reference" "#PWR149"
 			(at 137.16 31.75 0)
 			(hide yes)
 			(effects
@@ -4025,12 +4025,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "49b7842a-70e3-5404-a4ed-39112b16a39a")
+			(uuid "4786d7e1-507a-58a2-b4e3-74fa4a0f34a2")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR145")
+					(reference "#PWR149")
 					(unit 1)
 				)
 			)
@@ -4306,8 +4306,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "beacbacf-2bdc-5af5-a514-0589766e3d9c")
-		(property "Reference" "#PWR146"
+		(uuid "62ac5594-a370-59ae-9e69-fbb28e477532")
+		(property "Reference" "#PWR150"
 			(at 175.26 80.01 0)
 			(hide yes)
 			(effects
@@ -4353,12 +4353,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "818e1904-76c5-578f-9bf2-7b86703fef68")
+			(uuid "4675fbca-0ac7-5e21-86a5-8df82421d2b9")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR146")
+					(reference "#PWR150")
 					(unit 1)
 				)
 			)
@@ -4384,8 +4384,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f89a99e4-cd3e-558e-bbd6-38c9f66d6d4f")
-		(property "Reference" "#PWR147"
+		(uuid "fbf29d06-db51-55f9-aa79-a5ce5ce5f250")
+		(property "Reference" "#PWR151"
 			(at 175.26 77.47 0)
 			(hide yes)
 			(effects
@@ -4431,12 +4431,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bb808a24-2773-52dd-9aa8-ab3d7f766b5d")
+			(uuid "403c74fb-f5e9-5a8f-8fd0-35e97b2d5521")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR147")
+					(reference "#PWR151")
 					(unit 1)
 				)
 			)
@@ -4622,8 +4622,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "091cd4ed-212d-5a7a-b61e-15d63425c7b5")
-		(property "Reference" "#PWR148"
+		(uuid "9eaccf95-5286-5b2f-8db7-2180f0064e24")
+		(property "Reference" "#PWR152"
 			(at 195.58 92.71 0)
 			(hide yes)
 			(effects
@@ -4668,12 +4668,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "62a1a449-547c-5631-b282-edc436188a36")
+			(uuid "d09cba4f-458b-574a-97f9-59f573b778a0")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR148")
+					(reference "#PWR152")
 					(unit 1)
 				)
 			)
@@ -4880,8 +4880,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7daeb776-6771-5fde-9071-14d58c572f20")
-		(property "Reference" "#PWR149"
+		(uuid "b7e52c76-d536-5d07-81d3-b73bc49d83f8")
+		(property "Reference" "#PWR153"
 			(at 175.26 85.09 0)
 			(hide yes)
 			(effects
@@ -4926,12 +4926,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "932a1272-908f-527a-93be-f5600fd09297")
+			(uuid "7491579d-c796-517b-b9c1-7d03eb51ff84")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR149")
+					(reference "#PWR153")
 					(unit 1)
 				)
 			)
@@ -5019,8 +5019,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e8ec9a73-5959-59ce-baf7-c208cadc3370")
-		(property "Reference" "#PWR150"
+		(uuid "7ca0903e-919d-54ed-87ef-587825cb754b")
+		(property "Reference" "#PWR154"
 			(at 195.58 31.75 0)
 			(hide yes)
 			(effects
@@ -5065,12 +5065,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "93293639-bbc1-5edf-94ed-251db1d3ad50")
+			(uuid "eb633810-9efe-58ff-af0c-f0708ecacba8")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR150")
+					(reference "#PWR154")
 					(unit 1)
 				)
 			)
@@ -5176,8 +5176,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "df093af9-18a7-5bac-8bd1-d74250b28cf4")
-		(property "Reference" "#PWR151"
+		(uuid "5b525e9f-f19b-5229-8b7f-ff703499e03f")
+		(property "Reference" "#PWR155"
 			(at 234.95 31.75 0)
 			(hide yes)
 			(effects
@@ -5222,12 +5222,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6a425aba-0886-5c19-9141-c3124c29f46a")
+			(uuid "8c1f0b81-1392-5f65-bc38-6360899fca69")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR151")
+					(reference "#PWR155")
 					(unit 1)
 				)
 			)
@@ -5253,8 +5253,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8be5ad31-4e05-59fc-9aca-a522fc3c400a")
-		(property "Reference" "#PWR152"
+		(uuid "a16c36b1-d81a-5ccc-93be-4e837635ab13")
+		(property "Reference" "#PWR156"
 			(at 234.95 44.45 0)
 			(hide yes)
 			(effects
@@ -5299,12 +5299,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d33b1c28-2e23-51b7-b6ff-64b7424f3e63")
+			(uuid "553356e0-e1c8-521b-9c10-e007a5288d7c")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR152")
+					(reference "#PWR156")
 					(unit 1)
 				)
 			)
@@ -5410,8 +5410,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1336830f-e288-5097-af6a-e92c49e0dea0")
-		(property "Reference" "#PWR153"
+		(uuid "5d6fce3e-12e7-58ed-820c-3cf8eb3053c4")
+		(property "Reference" "#PWR157"
 			(at 251.46 31.75 0)
 			(hide yes)
 			(effects
@@ -5456,12 +5456,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b70b827f-8810-570a-93b2-17cdc6e5f466")
+			(uuid "a8b5d5fa-026d-5abe-9687-59cd3c5439ea")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR153")
+					(reference "#PWR157")
 					(unit 1)
 				)
 			)
@@ -5622,8 +5622,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6497bb64-d1ac-5eda-9415-7c51ec2a685b")
-		(property "Reference" "#PWR154"
+		(uuid "58647ef0-81b0-57b4-b2e7-1056b44e2c09")
+		(property "Reference" "#PWR158"
 			(at 279.4 31.75 0)
 			(hide yes)
 			(effects
@@ -5668,12 +5668,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "316b234e-e8c7-5476-a1a0-5197ebc1495e")
+			(uuid "d87ffc95-43ca-542f-b429-f611d1714a94")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR154")
+					(reference "#PWR158")
 					(unit 1)
 				)
 			)
@@ -5799,8 +5799,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4727433b-e9d6-5d73-adc2-e876d67f0a4f")
-		(property "Reference" "#PWR155"
+		(uuid "b52938e9-d8c3-5fbd-a5c7-ac1fa8d6511e")
+		(property "Reference" "#PWR159"
 			(at 292.1 31.75 0)
 			(hide yes)
 			(effects
@@ -5845,12 +5845,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "45cbeb67-e26f-56e5-86f8-0a842dd7c977")
+			(uuid "cd641e2b-e80d-5ec9-8bde-33fe1f21c213")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR155")
+					(reference "#PWR159")
 					(unit 1)
 				)
 			)
@@ -5976,8 +5976,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "272d82d7-3e33-5485-9e2e-8698be686a60")
-		(property "Reference" "#PWR156"
+		(uuid "5e1b12f8-08df-5dc3-acef-8fa764a544fb")
+		(property "Reference" "#PWR160"
 			(at 304.8 31.75 0)
 			(hide yes)
 			(effects
@@ -6022,12 +6022,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "93cf4a5d-94eb-501a-af04-437eed3c0daf")
+			(uuid "88be3cff-3fd0-5fa9-8424-2eb9238f8dd1")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR156")
+					(reference "#PWR160")
 					(unit 1)
 				)
 			)
@@ -6153,8 +6153,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c0fd5ae0-4448-5834-9957-225c70c79510")
-		(property "Reference" "#PWR157"
+		(uuid "7065bfde-d51f-58cf-b3d1-c6b78c13e6bc")
+		(property "Reference" "#PWR161"
 			(at 317.5 31.75 0)
 			(hide yes)
 			(effects
@@ -6199,12 +6199,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e6779fbc-1fb6-556d-86f6-dbb357a75085")
+			(uuid "d9aad453-6b41-54bf-84e3-0737123b5758")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR157")
+					(reference "#PWR161")
 					(unit 1)
 				)
 			)
@@ -6330,8 +6330,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7892d443-a0d6-545f-89fe-d8d42cd06f5f")
-		(property "Reference" "#PWR158"
+		(uuid "3a59e6ce-78cf-526f-af9e-c88b9c7d676f")
+		(property "Reference" "#PWR162"
 			(at 330.2 31.75 0)
 			(hide yes)
 			(effects
@@ -6376,12 +6376,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6109486d-354a-515e-b45a-53832af015c2")
+			(uuid "e2120341-be1b-550f-ba41-4c3597250b9a")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR158")
+					(reference "#PWR162")
 					(unit 1)
 				)
 			)
@@ -6507,8 +6507,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fc9ba120-350c-52c5-bfad-58650256e5dc")
-		(property "Reference" "#PWR159"
+		(uuid "8631a8a4-3d68-5d6d-ac68-7dfde38cfd04")
+		(property "Reference" "#PWR163"
 			(at 342.9 31.75 0)
 			(hide yes)
 			(effects
@@ -6553,12 +6553,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0c9720fd-4346-5a40-9df6-e8f85c7c1f65")
+			(uuid "e50dea0b-093c-59b2-be29-e66c911a09a9")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR159")
+					(reference "#PWR163")
 					(unit 1)
 				)
 			)
@@ -6684,8 +6684,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "afafa3bf-12dc-5cff-96ad-f6b6673b80f7")
-		(property "Reference" "#PWR160"
+		(uuid "77e094cd-fe65-529e-81f1-940dcf924a80")
+		(property "Reference" "#PWR164"
 			(at 356.87 31.75 0)
 			(hide yes)
 			(effects
@@ -6730,12 +6730,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "57c70eef-0d80-51d5-a1ee-ed3c2fe8e173")
+			(uuid "b9378716-f165-5e37-b3fa-f6a3c769d91c")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR160")
+					(reference "#PWR164")
 					(unit 1)
 				)
 			)
@@ -6861,8 +6861,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "08386411-9ad6-5c67-bb19-a06b64435ead")
-		(property "Reference" "#PWR161"
+		(uuid "343f75f4-4468-5ae7-8c05-baf1fce32e4e")
+		(property "Reference" "#PWR165"
 			(at 369.57 31.75 0)
 			(hide yes)
 			(effects
@@ -6907,12 +6907,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "49464ef4-d5fa-5a4f-8e5b-b67bb2733f81")
+			(uuid "09abb82c-6368-5ce6-9a3b-4a71f14791a6")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR161")
+					(reference "#PWR165")
 					(unit 1)
 				)
 			)
@@ -7912,8 +7912,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "91b0619f-581a-5c68-9556-f57f4d400058")
-		(property "Reference" "#PWR162"
+		(uuid "da557bf7-42b8-5f90-a8ad-9d50ddd30b1c")
+		(property "Reference" "#PWR166"
 			(at 311.15 124.46 0)
 			(hide yes)
 			(effects
@@ -7958,12 +7958,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bfc45d6e-c749-504b-a33b-a5c130e24eca")
+			(uuid "60204a5b-a52b-5136-9cdc-5aff7e715891")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR162")
+					(reference "#PWR166")
 					(unit 1)
 				)
 			)
@@ -8131,8 +8131,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9846a75a-20b8-5669-bb26-287e6c9e0d8e")
-		(property "Reference" "#PWR163"
+		(uuid "7fd3d6c0-967f-5c70-add8-fc48d1191303")
+		(property "Reference" "#PWR167"
 			(at 325.12 139.7 0)
 			(hide yes)
 			(effects
@@ -8177,12 +8177,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "31249ad7-a8fe-5e15-b842-43c40e973c42")
+			(uuid "36f351e5-a9b3-51ae-bb25-44a8d7700334")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR163")
+					(reference "#PWR167")
 					(unit 1)
 				)
 			)
@@ -8288,8 +8288,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "985fd7be-28c4-5269-8270-231967224ec2")
-		(property "Reference" "#PWR164"
+		(uuid "91e73c18-e652-5b2a-9539-f6d86af00ee5")
+		(property "Reference" "#PWR168"
 			(at 339.09 124.46 0)
 			(hide yes)
 			(effects
@@ -8334,12 +8334,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4077860d-479a-50fd-a841-e7597a016a29")
+			(uuid "18659691-e7ae-5069-b439-80ef70416251")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR164")
+					(reference "#PWR168")
 					(unit 1)
 				)
 			)
@@ -8507,8 +8507,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "445f0153-0565-542b-8c01-5e160d92b6ac")
-		(property "Reference" "#PWR165"
+		(uuid "c1959db3-2e9a-563d-a08b-a39bdda834eb")
+		(property "Reference" "#PWR169"
 			(at 353.06 139.7 0)
 			(hide yes)
 			(effects
@@ -8553,12 +8553,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b8abc3e-7edd-57dd-a760-0aadbf34dced")
+			(uuid "bcdf05a5-d85f-57b5-9bee-eddcddbc6804")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR165")
+					(reference "#PWR169")
 					(unit 1)
 				)
 			)
@@ -8741,8 +8741,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "842f5846-ba1b-5e48-a74a-fbe0685399aa")
-		(property "Reference" "#PWR166"
+		(uuid "2c3c3b8c-ff39-58c9-83e2-e36aaa5b9964")
+		(property "Reference" "#PWR170"
 			(at 29.21 171.45 0)
 			(hide yes)
 			(effects
@@ -8787,12 +8787,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3b1b74e-5c9d-5dce-b54b-24c7124d2556")
+			(uuid "5ccd9efa-70e8-5018-ac05-5512457b6c65")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR166")
+					(reference "#PWR170")
 					(unit 1)
 				)
 			)
@@ -8818,8 +8818,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4cf81c88-0109-5579-b3f3-39e8904f1558")
-		(property "Reference" "#PWR167"
+		(uuid "e2dc4dde-a204-57fa-a2fe-3af028f25e61")
+		(property "Reference" "#PWR171"
 			(at 46.99 173.99 0)
 			(hide yes)
 			(effects
@@ -8865,12 +8865,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9b59cc1a-5742-5676-92fa-e8418541a099")
+			(uuid "dc01d520-2c15-5aef-a42c-1a44b76d2977")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR167")
+					(reference "#PWR171")
 					(unit 1)
 				)
 			)
@@ -9098,8 +9098,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1d14894e-ce85-575b-8342-94fa2a0f7de9")
-		(property "Reference" "#PWR168"
+		(uuid "a19417da-fdd3-52ac-9637-99032bddb6eb")
+		(property "Reference" "#PWR172"
 			(at 46.99 186.69 0)
 			(hide yes)
 			(effects
@@ -9145,12 +9145,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8e1a8ae7-b6df-521d-b383-8dedfd6a0b1b")
+			(uuid "082d50c4-b79f-50cb-abe6-8af5ca6e0a3a")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR168")
+					(reference "#PWR172")
 					(unit 1)
 				)
 			)
@@ -9316,8 +9316,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0987ca30-c975-538a-b165-1b2b88ac9939")
-		(property "Reference" "#PWR169"
+		(uuid "f730353c-0b55-572f-b5c4-46b113166673")
+		(property "Reference" "#PWR173"
 			(at 46.99 196.85 0)
 			(hide yes)
 			(effects
@@ -9363,12 +9363,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "52ae38f3-50b1-5503-9d23-4d2b43a3d9b5")
+			(uuid "fcac6054-8b51-54fe-8644-9fe495a1fa82")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR169")
+					(reference "#PWR173")
 					(unit 1)
 				)
 			)
@@ -9493,8 +9493,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4655c317-6753-5c69-ae72-afbb147744eb")
-		(property "Reference" "#PWR170"
+		(uuid "7ef7448b-1099-5e2e-b533-2ca8336729a0")
+		(property "Reference" "#PWR174"
 			(at 76.2 172.72 0)
 			(hide yes)
 			(effects
@@ -9539,12 +9539,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7bf7d26e-ce42-55a4-b0a9-4c0ee6287ebe")
+			(uuid "2e532aec-0bd2-58a0-8d2f-f5bc372f3ea4")
 		)
 		(instances
 			(project "roaster-lite"
 				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e/cbc729e5-ed4a-5b8a-a331-8b1cd4feb12c"
-					(reference "#PWR170")
+					(reference "#PWR174")
 					(unit 1)
 				)
 			)

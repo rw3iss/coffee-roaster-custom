@@ -65,7 +65,7 @@ All return `{"ok": true}` or an error that says why the command does not fit now
 | `reboot` | | Only when idle, done or faulted |
 
 `caps`: `probes` [bean 1, bean 2, environment] fitted, `heat2`, `master`, `drumSpeed`, `coolMotorSpeed`
-(false: the output is a relay, any value > 0 = on), `convection`, `panel`, `touch`, `watchdog`.
+(false: the output is a relay, any value > 0 = on), `convection`, `panel`, `touch`, `watchdog`, `speaker` (I2S speaker instead of a buzzer).
 
 ### Profiles, settings, logs
 

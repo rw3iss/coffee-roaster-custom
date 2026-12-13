@@ -8,7 +8,7 @@ There are two board versions:
 | Version | Folder | Summary |
 |---|---|---|
 | Rev A (full) | `roaster-controller/` | Everything on one 4.75" × 4.5" board: mains PSU, 4 relays, heater triac. PCBWay, ~$300–400 for 2. |
-| LITE (rev L2) | [`roaster-lite/`](roaster-lite/README.md) | 100 × 90 mm, 12 V only. External 12 V supply, relay module, master relay, SSR(s), ADS1118 + MCP9600 (3 probes), heater 2 output, optional convection / DC drum / DC stirrer PWM. JLCPCB SMT, ~$70–100 for 2. |
+| LITE (rev L3, in progress) | [`roaster-lite/`](roaster-lite/README.md) | 100 × 90 mm, 12 V only. External 12 V supply, relay module, master relay, SSR(s), ADS1118 + MCP9600 (3 probes), heater 2 output, optional convection / DC drum / DC stirrer PWM, I2S speaker amplifier. JLCPCB SMT, ~$70–100 for 2. |
 | Front panel (mockups) | [`front-panel/`](front-panel/README.md) | 2D layout options for the 4.0" display, knobs and buttons. Board not designed yet. |
 
 This file documents Rev A. See `roaster-lite/README.md` for the LITE board.

@@ -84,7 +84,7 @@ def hdr(ref, value, pins, **k):
                 {str(i + 1): net for i, net in enumerate(pins)}, **k)
 
 
-d = Design("Coffee Roaster Controller LITE", "L2", "2026-12-12", "Hottop KN-8828 retrofit",
+d = Design("Coffee Roaster Controller LITE", "L3", "2026-12-12", "Hottop KN-8828 retrofit",
            project="roaster-lite")
 
 # =====================================================================================
@@ -142,12 +142,13 @@ mcu.block("ESP32-S3-WROOM-1-N16R8", [
         "USB_D-": "USB_DN", "USB_D+": "USB_DP", "IO21": "TFT_BL",
         "IO35": "NC", "IO36": "NC", "IO37": "NC",
         "IO38": "ENC_B", "IO39": "HEAT2_CMD", "IO40": "MASTER_CMD", "IO41": "TC_CS", "IO42": "CONV_PWM",
-        "RXD0": "U0RXD", "TXD0": "U0TXD", "IO45": "BUZZER", "IO46": "STIR_PWM", "IO47": "IOX_INT", "IO48": "DRUMDC_PWM",
+        "RXD0": "I2S_BCLK", "TXD0": "I2S_DIN", "IO45": "I2S_LRCLK", "IO46": "STIR_PWM", "IO47": "IOX_INT", "IO48": "DRUMDC_PWM",
     }, mpn="ESP32-S3-WROOM-1-N16R8", mfr="Espressif", LCSC="C2913202",
         desc="16 MB flash, 8 MB octal PSRAM (IO35-37 used internally)"),
     C("C11", "22uF", "+3V3", "GND", C0805), C("C12", "100nF", "+3V3", "GND"),
 ], note="Antenna at the board edge, no copper under it.\n"
-        "Straps: IO0 pull-up (boot button), IO45 and IO46 pulled low by their MOSFET gate resistors.")
+        "Straps: IO0 pull-up (boot button), IO45 pulled low by R95, IO46 by its MOSFET gate resistor.\n"
+        "IO43/IO44 (UART0) carry I2S audio; the console runs over USB.")
 
 mcu.block("Reset + boot", [
     R("R2", "10k", "+3V3", "ESP_EN"), C("C13", "1uF", "ESP_EN", "GND"),
@@ -167,7 +168,6 @@ mcu.block("USB-C (power + native USB)", [
     R("R4", "5.1k", "USB_CC1", "GND"), R("R5", "5.1k", "USB_CC2", "GND"),
     C("C14", "4.7uF", "VBUS", "GND"),
     FLAG("#FLG04", "VBUS"),
-    hdr("J4", "UART0", ["GND", "U0TXD", "U0RXD", "+3V3"], desc="Debug UART: GND, TX, RX, 3V3. Optional."),
 ])
 
 # =====================================================================================
@@ -273,7 +273,7 @@ for n, (tag, pwm, j) in enumerate((("EXH", "FAN_EXH_PWM", "J12"), ("COOL", "FAN_
            NFET(f"Q{q}", f"{tag}_G", f"{tag}_N"), SS34(f"D{dd}", f"{tag}_N", "+12V"),
            Part(j, "Connector:Conn_01x02_Pin", tag, XH2, {"1": "+12V", "2": f"{tag}_N"}, desc="Hand-solder.")]
     r, q, dd = r + 2, q + 1, dd + 1
-dcs = d.sheet("DC Outputs", "outputs_dc.kicad_sch", "12 V PWM outputs (fans, light) and buzzer")
+dcs = d.sheet("DC Outputs", "outputs_dc.kicad_sch", "12 V PWM outputs (fans, light, motors) and speaker")
 dcs.block("12 V PWM outputs: exhaust fan, cooling fan, light", dc)
 
 ext = []
@@ -287,12 +287,19 @@ dcs.block("Optional 12 V PWM outputs: convection fan, DC drum motor, DC cooling-
           note="For 12 V DC motors / fans up to ~2 A each (check the 12 V supply budget).\n"
                "Firmware runs DRUM_CMD with DRUMDC so the heater interlock still works with a DC drum motor.")
 
-dcs.block("Buzzer (12 V active, through-hole)", [
-    R(f"R{r}", "100R", "BUZZER", "BUZ_G"), R(f"R{r + 1}", "100k", "BUZ_G", "GND", desc="Also holds IO45 low at reset"),
-    NFET(f"Q{q}", "BUZ_G", "BUZ_N"), D4148(f"D{dd}", "BUZ_N", "+12V"),
-    Part("BZ1", "Device:Buzzer", "12V active", "Buzzer_Beeper:Buzzer_12x9.5RM7.6", {"+": "+12V", "-": "BUZ_N"},
-         desc="12 mm 12 V active buzzer, 7.6 mm pitch. Hand-solder."),
-])
+dcs.block("Speaker: I2S class-D amplifier (MAX98357A), 8 ohm 3 W speaker", [
+    Part("U7", "Audio:MAX98357A", "MAX98357AETE+T", "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm", {
+        "DIN": "I2S_DIN", "BCLK": "I2S_BCLK", "LRCLK": "I2S_LRCLK", "GAIN_SLOT": "GND", "~{SD_MODE}": "AMP_SD",
+        "VDD": "+5V", "GND": "GND", "PAD": "GND", "OUTP": "SPK_P", "OUTN": "SPK_N", "NC": "NC"},
+        mpn="MAX98357AETE+T", mfr="Analog Devices", LCSC="C910544",
+        desc="I2S in, filterless class D, ~1.8 W into 8 ohm at 5 V. Gain 12 dB (GAIN to GND)."),
+    R("R96", "1M", "+5V", "AMP_SD", desc="SD_MODE: (L+R)/2 mono mix with the internal 100k"),
+    C("C26", "10uF", "+5V", "GND", C0805), C("C27", "100nF", "+5V", "GND"),
+    R("R95", "100k", "I2S_LRCLK", "GND", desc="Holds the IO45 strap low at reset"),
+    Part("J22", "Connector:Conn_01x02_Pin", "SPEAKER", XH2, {"1": "SPK_P", "2": "SPK_N"},
+         desc="8 ohm speaker, 3 W. Both wires float (bridge-tied load): never connect either to GND. Hand-solder."),
+], note="Replaces the L2 buzzer. Beeps, alarms and short sounds come from the firmware over I2S.\n"
+        "Speaker leads < 30 cm; twist them.")
 r, q, dd = r + 2, q + 1, dd + 1
 
 # =====================================================================================
@@ -351,7 +358,8 @@ d.root_notes += [
      "             + 30 A heater master relay module (J10) + 1-2 DC-input SSRs for the heater(s) (J11).\n"
      "Heater SSR drivers are interlocked in hardware with DRUM_CMD. CT clamp on J8 detects a stuck SSR / open element.\n"
      "Thermocouples: ADS1118 reads bean 1 + env (ungrounded K-type); optional MCP9600 (I2C) reads bean 2.\n"
-     "DC loads: exhaust fan, cooling fan, light, + optional convection fan, DC drum, DC stirrer (12 V PWM). Buzzer.\n"
+     "DC loads: exhaust fan, cooling fan, light, + optional convection fan, DC drum, DC stirrer (12 V PWM).\n"
+     "Sound: MAX98357A I2S amplifier -> 8 ohm 3 W speaker (J22).\n"
      "UI: ST7796S SPI TFT + FT6336U touch (J15); TCA9555 front panel (J16, Rev A pinout).", 1.27),
     (20.32, 135, "GPIO MAP (ESP32-S3)", 2.5),
     (20.32, 141,
@@ -359,8 +367,8 @@ d.root_notes += [
      "IO1  I2C_SDA             IO13 SPI_MISO (ADC only)   IO40 MASTER_CMD\n"
      "IO2  I2C_SCL             IO14 TFT_RST / CTP_RST     IO41 TC_CS (ADS1118)\n"
      "IO3  HEAT_ISENSE (CT)    IO15 FAN_EXH_PWM           IO42 CONV_PWM        \n"
-     "IO4  HEAT1_CMD           IO16 FAN_COOL_PWM          IO43/44 UART0\n"
-     "IO5  DRUM_CMD            IO17 LIGHT_PWM             IO45 BUZZER\n"
+     "IO4  HEAT1_CMD           IO16 FAN_COOL_PWM          IO43 I2S_DIN  IO44 I2S_BCLK\n"
+     "IO5  DRUM_CMD            IO17 LIGHT_PWM             IO45 I2S_LRCLK\n"
      "IO6  COOLM_CMD           IO18 ENC_A                 IO46 STIR_PWM (strap)\n"
      "IO7  EJECT_CMD           IO19/20 USB D-/D+          IO47 IOX_INT\n"
      "IO8  CTP_INT             IO21 TFT_BL                IO48 DRUMDC_PWM      \n"

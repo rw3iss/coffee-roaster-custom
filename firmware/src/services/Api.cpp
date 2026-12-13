@@ -42,6 +42,7 @@ void writeHello(JsonObject o) {
     caps["panel"] = c.panel;
     caps["touch"] = c.touch;
     caps["watchdog"] = c.watchdog;
+    caps["speaker"] = c.speaker;
     o["storageUsed"] = app.storage().usedBytes();
     o["storageTotal"] = app.storage().totalBytes();
 }

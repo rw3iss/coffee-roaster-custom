@@ -1,4 +1,4 @@
-ERC report (2026-12-12T14:38:56, Encoding UTF8)
+ERC report (2026-12-12T20:47:30, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -12,10 +12,14 @@ Report includes: Errors, Warnings, Exclusions
 ***** Sheet /Outputs/
 
 ***** Sheet /DC Outputs/
+[pin_to_pin]: Pins of type Unspecified and Power input are connected
+    ; warning
+    @(48.26 mm, 201.93 mm): Symbol U7 Pin 17 [PAD, Unspecified, Line]
+    @(48.26 mm, 204.47 mm): Symbol #PWR138 Pin 1 [Power input, Line]
 
 ***** Sheet /User Interface/
 
- ** ERC messages: 0  Errors 0  Warnings 0
+ ** ERC messages: 1  Errors 0  Warnings 1
 
  ** Ignored checks:
     - Global label only appears once in the schematic

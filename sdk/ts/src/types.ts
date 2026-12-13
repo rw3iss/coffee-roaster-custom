@@ -115,6 +115,8 @@ export interface Caps {
   panel: boolean;
   touch: boolean;
   watchdog: boolean;
+  /** I2S speaker amplifier fitted (LITE rev L3); otherwise a buzzer. */
+  speaker: boolean;
 }
 
 export interface Hello {

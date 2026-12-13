@@ -1,4 +1,8 @@
-# Roaster Controller LITE (rev L2)
+# Roaster Controller LITE (rev L3, in progress)
+
+> **Rev L3 status:** the schematic (`roaster-lite.pdf`) has the I2S speaker amplifier in place of the
+> buzzer, and no UART header. The board file, fab files and images below still show **rev L2**; they are
+> rebuilt when the L3 changes are complete. Do not order from `fab/` until then.
 
 Low-cost version of the Hottop KN-8828 controller. **No mains voltage on this
 board.** It runs from an external 12 V supply and switches the mains loads
@@ -24,7 +28,7 @@ SMD only); you hand-solder the through-hole connectors.
 |---|---|---|
 | 12 V input | J1 (5.08 mm terminal) or J2 (5.5×2.1 jack, center +), D1 reverse protection, C1 220 µF | Use one input only. |
 | 5 V / 3.3 V | AP63205 buck → 5 V; AMS1117-3.3 → 3.3 V; USB VBUS OR'd in by D3 | USB-C powers the logic for flashing. |
-| MCU | ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB PSRAM), USB-C, RESET/BOOT buttons, UART header J4 | |
+| MCU | ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB PSRAM), USB-C, RESET/BOOT buttons | Console and flashing over USB. IO43/IO44 (UART0) carry I2S audio. |
 | Thermocouples | ADS1118 (U4), J5 = bean 1, J6 = env (ET), 100 Ω + 10 nF filter, 1 MΩ open-probe bias | Ungrounded K-type probes only. Cold junction = ADS1118 internal sensor. |
 | Bean probe 2 (optional) | MCP9600 (U6, I2C 0x60), J18, 100 Ω + 100 nF filter, 1 MΩ open-probe bias | Firmware finds it at boot. Average both bean probes, or use one; both always show. Mark U6 DNP to save ~$9. |
 | Heater current | J8 (clip-on CT, SCT-013-020) → IO3 | Detects a stuck SSR or a broken element. |
@@ -33,7 +37,7 @@ SMD only); you hand-solder the through-hole connectors.
 | SSR outputs | J11: 1 = +12V (both SSR +), 2 = SSR1 −, 3 = SSR2 − | Hardware interlock: heat only while DRUM_CMD is on. LEDs D11/D13 show each heater. |
 | 12 V PWM | J12 exhaust fan, J13 cooling fan, J14 light (XH: 1 = +12V, 2 = switched −) | AO3400A low side + SS34 flyback. |
 | Optional 12 V PWM | J19 convection fan (IO42), J20 DC drum motor (IO48), J21 DC cooling-tray stirrer (IO46) | Same circuit, ~2 A each. Add their current to the 12 V supply budget. |
-| Buzzer | BZ1, 12 V active, 12 mm | |
+| Speaker | MAX98357A I2S class-D amplifier (U7, 5 V, gain 12 dB) → J22, 8 Ω 3 W speaker | ~1.8 W. I2S on IO44 (BCLK), IO45 (LRCLK), IO43 (DIN). Speaker wires float: never connect either to GND. |
 | UI | J15 display (MSP3521/MSP4031 order), J16 front panel (Rev A pinout), J17 chaff switch | TCA9555 at 0x20. |
 | I2C expansion | J7: +5V, +3V3, GND, SDA, SCL, GND | E.g. a third MCP9600 breakout at 0x61–0x67. |
 
@@ -82,6 +86,7 @@ CT clamp: around the wire after the master relay (both heater wires through it, 
 | SSR-40DA (DC 3–32 V in, 24–380 VAC out, zero-cross) + heatsink + thermal paste | 1 (2 for heater 2) | |
 | YHDC SCT-013-020 clip-on CT (20 A : 1 V) | 1 | Cut the 3.5 mm plug, crimp a JST XH 2-pin housing. |
 | Display: LCDwiki MSP3521 (3.5") or MSP4031 (4.0"), ST7796S + FT6336U | 1 | 14 female-female Dupont wires. |
+| 8 Ω 3 W speaker | 1 | You have one. 2-pin JST XH housing on the leads. |
 | K-type **ungrounded** probes | 2 (3 with bean probe 2) | Bean: 1.5–3 mm sheath; env: any ungrounded. |
 | 12 V DC motors / fan (optional) | | Convection fan, DC drum gearmotor, DC stirrer. Only if you use J19–J21. |
 | 5 A inline fuse holder + fuse | 1 | Relay-module COM feed. |
@@ -96,14 +101,13 @@ Through-hole parts per board (LCSC or Amazon, generic is fine):
 | J5, J6, J18 | 2-pin 3.5 mm screw terminal (KF350-2P / DG350) |
 | J11 | 3-pin 3.5 mm screw terminal |
 | J8, J12, J13, J14, J17, J19, J20, J21 | JST XH 2.54 mm 2-pin vertical header (B2B-XH-A) + housings/crimps |
-| J4 | 1×4 2.54 mm pin header (optional) |
 | J7 | 1×6 2.54 mm pin header (optional) |
 | J9 | 1×6 2.54 mm pin header |
 | J10 | 1×3 2.54 mm pin header |
 | J15 | 1×14 2.54 mm pin header |
 | J16 | 2×10 2.54 mm shrouded IDC box header |
 | C1 | 220 µF 25 V electrolytic, 8 mm, 3.5 mm pitch |
-| BZ1 | 12 V active buzzer, 12 mm, 7.6 mm pitch |
+| J22 | JST XH 2.54 mm 2-pin vertical header (speaker) |
 | — | 4× M3 standoffs + screws |
 
 ## Board results
@@ -124,7 +128,7 @@ Through-hole parts per board (LCSC or Amazon, generic is fine):
 - ADS1118: SPI mode 1, ≤ 4 MHz, ±0.256 V range, 128 SPS. Read AIN0–AIN1 (BT), AIN2–AIN3 (ET), and the internal
   temperature (TS_MODE) for the cold junction. Full-scale reading = open probe.
 - Enable the ESP32 task and RTC watchdogs (this board has no external watchdog).
-- IO45 (buzzer) and IO46 (stirrer) are strapping pins, held low by R52 and R50; do not drive them during reset.
+- IO45 (I2S LRCLK) and IO46 (stirrer) are strapping pins, held low by R95 and R50; do not drive them during reset.
 - DC drum (J20): the firmware also drives DRUM_CMD with it, so the heater interlock still works.
 
 ## Regenerating

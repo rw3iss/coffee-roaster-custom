@@ -81,7 +81,7 @@ export class SimTransport implements Transport {
       case 'hello':
         return ok({ device: 'coffee-roaster', firmware: 'sim', protocol: 1, board: 'sim', name: 'Simulator',
           caps: { probes: [true, true, true], heat2: true, master: true, drumSpeed: false, coolMotorSpeed: false,
-            convection: true, panel: false, touch: false, watchdog: false }, storageUsed: 12000, storageTotal: 1900000 });
+            convection: true, panel: false, touch: false, watchdog: false, speaker: true }, storageUsed: 12000, storageTotal: 1900000 });
       case 'status':
         return ok(this.status());
       case 'subscribe':

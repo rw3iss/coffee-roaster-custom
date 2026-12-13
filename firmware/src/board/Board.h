@@ -3,6 +3,7 @@
 #pragma once
 #include "Drivers.h"
 #include "Pins.h"
+#include "Speaker.h"
 #include "roaster/Settings.h"
 #include "roaster/Types.h"
 
@@ -13,7 +14,7 @@ struct Caps {
     bool heat2 = false, master = false;
     bool drumSpeed = false, coolMotorSpeed = false;  // DC motor PWM channels (LITE); otherwise relays, on / off
     bool convection = false;                         // LITE: own channel; Rev A: expansion header + MOSFET module
-    bool panel = false, touch = false, watchdog = false;
+    bool panel = false, touch = false, watchdog = false, speaker = false;
 };
 
 class Board {
@@ -42,6 +43,7 @@ private:
     Mcp9600 mcp_;
     Tca9555 iox_;
     Ft6336 touch_;
+    Speaker speaker_;
     uint8_t ledMask_ = 0;
     bool aux_ = false;
     bool wdiLevel_ = false;
