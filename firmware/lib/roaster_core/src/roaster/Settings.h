@@ -2,6 +2,7 @@
 #pragma once
 #include <cstdint>
 #include <string>
+#include "Types.h"
 
 namespace roaster {
 
@@ -15,6 +16,40 @@ struct PidGains {
 enum class BeanMode : uint8_t { Average, Bean1, Bean2 };
 const char* beanModeName(BeanMode m);
 bool beanModeFromName(const char* s, BeanMode& out);
+
+// Speaker / buzzer sounds. Faults and e-stop always sound.
+struct SoundSettings {
+    bool enabled = true;
+    int volume = 70;           // 0..100
+    bool voice = true;         // play an uploaded clip (/sounds/<event>.wav) when one exists, else a tone
+    bool roastEnd = true;      // cooling finished
+    bool dropReady = true;     // drop temperature / time reached
+    bool preheatDone = true;   // ready for the beans
+    bool coolDone = false;     // alias of roastEnd for now
+    bool stopResume = true;    // stop / resume confirmations
+    // Fires once per roast when the probe rises through temp while roasting.
+    struct TempAlert {
+        bool enabled = false;
+        float temp = 0;
+        Probe probe = Probe::Bt;
+    } alerts[3];
+};
+
+// Bottom tiles on the screen: percent, or a value (heat: setpoint; air / drum / conv: rpm from the calibration).
+enum class TileMode : uint8_t { Percent, Value };
+const char* tileModeName(TileMode m);
+bool tileModeFromName(const char* s, TileMode& out);
+
+struct DisplaySettings {
+    TileMode heat = TileMode::Percent, air = TileMode::Percent, drum = TileMode::Percent, conv = TileMode::Percent;
+    float airMaxRpm = 0, drumMaxRpm = 0, convMaxRpm = 0;  // rpm at 100 %; 0 = unknown ("--" in value mode)
+    int refreshMs = 250;      // screen + status push: 100, 250, 500 or 1000
+    int fontScale = 1;        // 0 small, 1 normal, 2 large
+    int brightness = 100;     // 10..100 %
+    int chartMinutes = 15;    // 10, 15 or 20
+    int dimAfterMin = 0;      // 0 = never; else dim to 20 % after N idle minutes (not while roasting)
+    int tempDecimals = 1;     // 0 or 1
+};
 
 struct Settings {
     std::string deviceName = "Roaster";  // Bluetooth name
@@ -39,6 +74,10 @@ struct Settings {
 
     // Probe calibration (added to the reading, C)
     float offset[3] = {0, 0, 0};         // bean 1, bean 2, environment
+
+    SoundSettings sound;
+    DisplaySettings display;
+    int resumeLimitSec = 120;            // after Stop / E-stop: 0 = no limit, else 60..300 s
 
     std::string validate() const;
 };

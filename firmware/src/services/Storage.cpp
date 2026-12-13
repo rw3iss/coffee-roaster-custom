@@ -3,6 +3,7 @@
 #include <ArduinoJson.h>
 #include <LittleFS.h>
 #include <algorithm>
+#include "roaster/Clip.h"
 #include "roaster/Json.h"
 
 namespace services {
@@ -51,6 +52,7 @@ bool Storage::begin() {
     if (!LittleFS.begin(true)) return false;
     LittleFS.mkdir("/profiles");
     LittleFS.mkdir("/logs");
+    LittleFS.mkdir("/sounds");
     if (listProfiles().empty()) {
         std::string err;
         for (const Profile& p : Profile::builtins()) saveProfile(p, err);
@@ -150,6 +152,73 @@ bool Storage::readFile(const std::string& path, std::string& out) {
     f.close();
     return true;
 }
+
+std::string Storage::soundPath(SoundEvent e) { return std::string("/sounds/") + soundName(e) + ".wav"; }
+
+std::vector<SoundInfo> Storage::listSounds() {
+    std::vector<SoundInfo> out;
+    for (int i = int(SoundEvent::PreheatDone); i <= int(SoundEvent::Beep); ++i) {
+        const SoundEvent e = SoundEvent(i);
+        File f = LittleFS.open(soundPath(e).c_str(), "r");
+        if (!f) continue;
+        out.push_back({e, f.size()});
+        f.close();
+    }
+    return out;
+}
+
+bool Storage::writeSoundChunk(SoundEvent e, size_t offset, const uint8_t* data, size_t len, bool final, std::string& err) {
+    const std::string tmp = std::string("/sounds/") + soundName(e) + ".tmp";
+    if (offset == 0) LittleFS.remove(tmp.c_str());
+    size_t have = 0;
+    if (offset > 0) {
+        File f = LittleFS.open(tmp.c_str(), "r");
+        if (f) {
+            have = f.size();
+            f.close();
+        }
+        if (have != offset) {
+            err = "offset " + std::to_string(offset) + " does not match the " + std::to_string(have) + " bytes received";
+            return false;
+        }
+    }
+    if (offset + len > clip::kMaxBytes) {
+        LittleFS.remove(tmp.c_str());
+        err = "clip too large (max 256 KB)";
+        return false;
+    }
+    if (len) {
+        File f = LittleFS.open(tmp.c_str(), offset == 0 ? "w" : "a", true);
+        if (!f || f.write(data, len) != len) {
+            if (f) f.close();
+            LittleFS.remove(tmp.c_str());
+            err = "write failed (flash full?)";
+            return false;
+        }
+        f.close();
+    }
+    if (!final) return true;
+    uint8_t head[512];
+    size_t n = 0;
+    if (File f = LittleFS.open(tmp.c_str(), "r")) {
+        n = f.read(head, sizeof head);
+        f.close();
+    }
+    clip::WavInfo info;
+    if (!clip::checkWav(head, n, info, err)) {
+        LittleFS.remove(tmp.c_str());
+        return false;
+    }
+    const std::string path = soundPath(e);
+    LittleFS.remove(path.c_str());
+    if (!LittleFS.rename(tmp.c_str(), path.c_str())) {
+        err = "rename failed";
+        return false;
+    }
+    return true;
+}
+
+bool Storage::deleteSound(SoundEvent e) { return LittleFS.remove(soundPath(e).c_str()); }
 
 size_t Storage::usedBytes() { return LittleFS.usedBytes(); }
 size_t Storage::totalBytes() { return LittleFS.totalBytes(); }

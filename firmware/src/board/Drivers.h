@@ -39,13 +39,13 @@ private:
     bool present_ = false;
 };
 
-// TCA9555 16-bit I/O expander: port 0 inputs, port 1 outputs.
+// TCA9555 16-bit I/O expander. Bit n = line n (0..7 = P00..P07, 8..15 = P10..P17).
 class Tca9555 {
 public:
-    bool begin(uint8_t addr, uint8_t outputs1);
+    bool begin(uint8_t addr, uint16_t inputMask, uint16_t outputs);
     bool present() const { return present_; }
-    bool readInputs(uint8_t& port0);
-    bool writeOutputs(uint8_t port1);
+    bool readInputs(uint16_t& lines);  // both ports in one transfer (also clears INT)
+    bool writeOutputs(uint16_t lines);
 
 private:
     bool write(uint8_t reg, uint8_t v);

@@ -11,6 +11,8 @@ class Pid {
 public:
     void setGains(const PidGains& g) { g_ = g; }
     void reset() { integral_ = 0; havePrev_ = false; }
+    // Bumpless start: the next update returns about `output` for this error.
+    void preset(float setpoint, float measured, float output, float maxOut = 100);
     // Returns 0..maxOut (%).
     float update(float setpoint, float measured, float dt, float maxOut = 100);
 

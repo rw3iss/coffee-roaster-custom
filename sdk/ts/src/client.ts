@@ -1,4 +1,5 @@
 // RoasterClient: requests with replies, status events, typed helpers. Works over any Transport.
+import { CLIP_CHUNK_BYTES, checkWav, toBase64 } from './sound';
 import type { Transport } from './transports/transport';
 import type {
   ControlCommand,
@@ -8,6 +9,9 @@ import type {
   Response,
   RoastLog,
   Settings,
+  SettingsPatch,
+  SoundClip,
+  SoundEventName,
   Status,
 } from './types';
 
@@ -99,9 +103,49 @@ export class RoasterClient {
   getSettings() {
     return this.request<Settings>('settings.get');
   }
-  saveSettings(settings: Partial<Settings>) {
+  saveSettings(settings: SettingsPatch) {
     return this.request('settings.put', { settings });
   }
+  /** Stopped / e-stop -> roasting (within settings.resumeLimitSec). */
+  resume() {
+    return this.request('resume');
+  }
+  /** Preheat / roast: heater by hand (`true`, then `control({cmd: 'heat', value})`) or back to the PID (`false`). */
+  setHeatMode(manual: boolean) {
+    return this.request('heat_mode', { value: manual });
+  }
+  /** Drop every live override (heat mode, fan, drum, ...): the profile drives again. */
+  followProfile() {
+    return this.request('follow');
+  }
+  /** Emergency stop: every output off. */
+  estop() {
+    return this.request('estop');
+  }
+
+  listSounds() {
+    return this.request<SoundClip[]>('sound.list');
+  }
+  deleteSound(event: SoundEventName) {
+    return this.request('sound.delete', { event });
+  }
+  /** Plays the event's clip (or tone) on the roaster's speaker. */
+  testSound(event: SoundEventName) {
+    return this.request('sound.test', { event });
+  }
+  /** Uploads a WAV clip (16-bit PCM mono, 8..22.05 kHz, max 256 KB) in 2 KB chunks. */
+  async uploadSound(event: SoundEventName, wav: ArrayBuffer, onProgress?: (sent: number, total: number) => void) {
+    const err = checkWav(wav);
+    if (err) throw new RoasterError(err);
+    const bytes = new Uint8Array(wav);
+    for (let offset = 0; offset < bytes.length; offset += CLIP_CHUNK_BYTES) {
+      const chunk = bytes.subarray(offset, offset + CLIP_CHUNK_BYTES);
+      const final = offset + chunk.length >= bytes.length;
+      await this.request('sound.put', { event, offset, data: toBase64(chunk), final });
+      onProgress?.(offset + chunk.length, bytes.length);
+    }
+  }
+
   currentLog() {
     return this.request<RoastLog>('log.current');
   }

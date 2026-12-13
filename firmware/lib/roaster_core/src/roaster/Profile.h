@@ -27,6 +27,7 @@ struct Profile {
     std::string name;
     std::string notes;
     Probe controlProbe = Probe::Bt;  // the probe the temperature curve is compared with
+    float fcTemp = 0;                // expected first-crack bean temperature, C (0 = no first-crack estimate)
 
     struct Preheat {
         float temp = 200;     // C: charge temperature

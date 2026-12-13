@@ -15,6 +15,7 @@ void setup() {
     app.addLink(&usb);
     app.addLink(&ble);
     app.begin();
+    if (app.board().caps().speaker) app.setSoundSink(&app.board().speaker());  // else: the buzzer (Outputs::buzzer)
     ui::start();
 }
 

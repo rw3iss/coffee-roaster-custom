@@ -29,6 +29,7 @@
     "name": { "type": "string", "minLength": 1 },
     "notes": { "type": "string" },
     "controlProbe": { "$ref": "#/$defs/probe", "default": "bt" },
+    "fcTemp": { "type": "number", "minimum": 0, "maximum": 260, "description": "Expected first-crack bean temperature, C; 0 or absent = no first-crack estimate" },
     "preheat": {
       "type": "object",
       "additionalProperties": false,

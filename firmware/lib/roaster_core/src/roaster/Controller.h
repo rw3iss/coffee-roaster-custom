@@ -11,6 +11,10 @@
 
 namespace roaster {
 
+// Outputs the user can take over during preheat / roast (Snapshot::overrides bits).
+enum Override : uint8_t { OvFan, OvDrum, OvConvection, OvCoolFan, OvCoolMotor, OvCount };
+const char* overrideName(Override o);  // "fan", "drum", "convection", "coolFan", "coolMotor"
+
 // What the screen and the apps show (copied out of the control task).
 struct Snapshot {
     Phase phase = Phase::Idle;
@@ -29,6 +33,11 @@ struct Snapshot {
     bool beanSplit = false; // the two bean probes disagree by more than Settings::beanMismatch
     int beanProbes = 1;     // Settings::beanProbes (bean 2 is shown only when 2)
     BeanMode beanMode = BeanMode::Average;
+    float stoppedSec = 0;     // Stopped / EStop: since the stop (0 otherwise)
+    float resumeLeftSec = 0;  // -1 = no limit, 0 = cannot resume, else seconds left to Resume
+    bool canResume = false;
+    bool heatManual = false;  // HeatMode 1: the heater % comes from SetHeat, not the PID
+    uint8_t overrides = 0;    // bit per Override: outputs the user set during the roast (instead of the profile)
     Snapshot() {
         for (float& m : marks) m = -1;
     }
@@ -49,13 +58,21 @@ public:
 
     const Outputs& outputs() const { return out_; }
     Phase phase() const { return phase_; }
+    bool alarming() const { return alarm_; }  // a persistent alarm sounds until Silence or it clears
     void snapshot(Snapshot& s) const;
     const RoastLog& log() const { return log_; }
+    // Oldest queued sound (None when empty). Filtered by Settings::sound; faults and e-stop always queue.
+    SoundEvent takeSound();
 
 private:
     void enter(Phase p, Millis now, const char* notice = nullptr);
     void fault(Fault f, Millis now);
     void beep(int count, bool alarm = false);
+    void sound(SoundEvent e);
+    void logEvent(LogEventKind k);
+    void checkAlerts();
+    bool canResume() const;
+    float resumeLeftSec() const;
     float controlTemp() const;
     void deriveTemps();
     float heatToward(float setpoint, float measured, float dt);
@@ -85,6 +102,12 @@ private:
         float heat = 0, fan = 0, coolFan = 0, drum = 0, coolMotor = 0, convection = 0;
         bool eject = false;
     } manual_;
+    // Live overrides outside Manual (< 0 = follow the profile); cleared when the phase changes.
+    float override_[OvCount] = {-1, -1, -1, -1, -1};
+    bool heatManual_ = false;
+    float heatManualPct_ = 0;
+    void clearOverrides();
+    uint8_t ov(Override k, uint8_t profileValue) const;
     bool aux_ = false;
     float light_ = -1;        // window light %: < 0 = automatic (on while roasting)
     bool beanSplit_ = false;  // two bean probes disagree
@@ -94,6 +117,20 @@ private:
     int beepsLeft_ = 0;
     bool alarm_ = false;
     Millis beepAt_ = 0;
+
+    // Stop / e-stop
+    Millis stopAt_ = 0;
+    bool resumable_ = false;  // stopped out of a roast (Roasting) with the beans in
+    uint8_t stopDrum_ = 0;    // drum % at the stop (kept while Stopped)
+
+    // Temperature alerts (Settings::sound.alerts): last reading per alert, fired this roast
+    float alertPrev_[3] = {0, 0, 0};
+    bool alertHavePrev_[3] = {false, false, false};
+    bool alertFired_[3] = {false, false, false};
+
+    static constexpr int kSoundQueue = 8;
+    SoundEvent sounds_[kSoundQueue] = {};
+    int soundHead_ = 0, soundCount_ = 0;
 };
 
 }  // namespace roaster

@@ -5,7 +5,10 @@ import {
   SimTransport,
   WebBluetoothTransport,
   WebSerialTransport,
+  normalizeSettings,
   type Hello,
+  type Settings,
+  type SettingsPatch,
   type Status,
   type Transport,
 } from '@roaster/sdk';
@@ -16,6 +19,7 @@ class Connection {
   client?: RoasterClient;
   hello?: Hello;
   status?: Status;
+  settings?: Settings;
   error = '';
   private listeners = new Set<Listener>();
 
@@ -36,9 +40,18 @@ class Connection {
       });
       this.hello = await client.open(500);
       this.client = client;
+      this.settings = normalizeSettings(await client.getSettings());
     } catch (e) {
       this.error = e instanceof Error ? e.message : String(e);
     }
+    this.emit();
+  }
+
+  /** settings.put, then re-reads the settings (throws the roaster's reason). */
+  async saveSettings(patch: SettingsPatch) {
+    if (!this.client) return;
+    await this.client.saveSettings(patch);
+    this.settings = normalizeSettings(await this.client.getSettings());
     this.emit();
   }
 

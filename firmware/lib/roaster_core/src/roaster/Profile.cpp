@@ -26,6 +26,7 @@ Profile Profile::defaults() {
     p.id = "medium";
     p.name = "Medium (City+)";
     p.notes = "General purpose 12 minute roast. Tune the curve for your beans and batch size.";
+    p.fcTemp = 196;
     p.preheat.temp = 190;
     p.temp.points = {{0, 190}, {60, 150}, {240, 165}, {420, 185}, {600, 205}, {720, 216}};
     p.fan.points = {{0, 20}, {300, 30}, {540, 45}, {720, 60}};
@@ -68,6 +69,7 @@ std::string Profile::validate() const {
     if (name.empty()) return "name is empty";
     if (preheat.temp < 50 || preheat.temp > 260) return "preheat.temp: 50..260 C";
     if (temp.empty()) return "temp curve has no points";
+    if (fcTemp < 0 || fcTemp > 260) return "fcTemp: 0..260 C (0 = none)";
     for (const Curve* c : {&temp, &fan, &drum, &convection})
         for (size_t i = 0; i < c->points.size(); ++i) {
             if (c->points[i].t < 0 || c->points[i].t > 3600) return "curve time: 0..3600 s";

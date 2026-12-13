@@ -1,5 +1,6 @@
-// The on-board screen (LVGL): Roast, Profiles, Manual and Settings tabs, plus the front-panel buttons and LEDs.
-// Runs in its own task; reads the roast through App (snapshots) and sends the same Commands the apps send.
+// The on-board screen (LVGL) and the front panel: the main screen (ui/MainScreen) with its four knob tiles, and the
+// settings menu (ui/Menu). Runs in its own task; reads the roast through App (snapshots) and sends the same
+// Commands the apps send.
 #pragma once
 
 namespace ui {

@@ -129,23 +129,33 @@ bool Tca9555::write(uint8_t reg, uint8_t v) {
     return Wire.endTransmission() == 0;
 }
 
-bool Tca9555::begin(uint8_t addr, uint8_t outputs1) {
+bool Tca9555::begin(uint8_t addr, uint16_t inputMask, uint16_t outputs) {
     addr_ = addr;
-    present_ = write(3, outputs1) && write(6, 0xFF) && write(7, 0x00);  // port 0 in, port 1 out
+    present_ = write(2, uint8_t(outputs)) && write(3, uint8_t(outputs >> 8)) && write(6, uint8_t(inputMask)) &&
+               write(7, uint8_t(inputMask >> 8));
     return present_;
 }
 
-bool Tca9555::readInputs(uint8_t& port0) {
+bool Tca9555::readInputs(uint16_t& lines) {
     if (!present_) return false;
     BusLock lock(i2cMutex());
     Wire.beginTransmission(addr_);
     Wire.write(0);
-    if (Wire.endTransmission(false) != 0 || Wire.requestFrom(int(addr_), 1) != 1) return false;
-    port0 = uint8_t(Wire.read());
+    if (Wire.endTransmission(false) != 0 || Wire.requestFrom(int(addr_), 2) != 2) return false;
+    const uint8_t p0 = uint8_t(Wire.read());
+    lines = uint16_t(p0 | (Wire.read() << 8));
     return true;
 }
 
-bool Tca9555::writeOutputs(uint8_t port1) { return present_ && write(3, port1); }
+bool Tca9555::writeOutputs(uint16_t lines) {
+    if (!present_) return false;
+    BusLock lock(i2cMutex());
+    Wire.beginTransmission(addr_);
+    Wire.write(2);  // output port 0, auto-increments to port 1
+    Wire.write(uint8_t(lines));
+    Wire.write(uint8_t(lines >> 8));
+    return Wire.endTransmission() == 0;
+}
 
 // ---------------------------------------------------------------- FT6336
 bool Ft6336::begin(uint8_t addr) {

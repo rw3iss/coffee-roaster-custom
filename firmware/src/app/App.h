@@ -10,6 +10,7 @@
 #include <functional>
 #include <string>
 #include <vector>
+#include "app/SoundSink.h"
 #include "board/Board.h"
 #include "roaster/Controller.h"
 #include "services/Link.h"
@@ -31,6 +32,11 @@ public:
     void profileSaved(const roaster::Profile& p);    // re-loads it when it is the active one
     roaster::Settings settings();
     bool updateSettings(const roaster::Settings& s, std::string& why);
+
+    // Sounds: the controller's events are played through the sink (none: buzzer only).
+    void setSoundSink(SoundSink* s) { sound_ = s; }
+    SoundSink* soundSink() const { return sound_; }
+    void playSound(roaster::SoundEvent e);  // plays now with the current sound settings (sound.test, UI)
 
     services::Storage& storage() { return storage_; }
     board::Board& board() { return board_; }
@@ -56,4 +62,7 @@ private:
     roaster::Phase lastPhase_ = roaster::Phase::Idle;
     std::atomic<uint32_t> profilesVersion_{1};
     std::string lastLog_;
+    SoundSink* sound_ = nullptr;
+    roaster::SoundEvent alarmSound_ = roaster::SoundEvent::None;  // repeats while the controller alarms
+    uint32_t alarmAt_ = 0;
 };

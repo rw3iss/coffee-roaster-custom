@@ -3,12 +3,13 @@ import { useState } from 'preact/hooks';
 import { WebBluetoothTransport, WebSerialTransport } from '@roaster/sdk';
 import { Dashboard } from './pages/Dashboard';
 import { Profiles } from './pages/Profiles';
+import { Settings } from './pages/Settings';
 import { connection, useConnection } from './state';
 import './styles/app.scss';
 
 function App() {
   const conn = useConnection();
-  const [page, setPage] = useState<'roast' | 'profiles'>('roast');
+  const [page, setPage] = useState<'roast' | 'profiles' | 'settings'>('roast');
 
   if (!conn.client) {
     return (
@@ -30,13 +31,14 @@ function App() {
       <nav class="row">
         <button class={page === 'roast' ? 'tab on' : 'tab'} onClick={() => setPage('roast')}>Roast</button>
         <button class={page === 'profiles' ? 'tab on' : 'tab'} onClick={() => setPage('profiles')}>Profiles</button>
+        <button class={page === 'settings' ? 'tab on' : 'tab'} onClick={() => setPage('settings')}>Settings</button>
         <span class="grow" />
         <span class="muted">
           {conn.hello?.name} · {conn.client.transport.kind} · fw {conn.hello?.firmware}
         </span>
         <button onClick={() => connection.disconnect()}>Disconnect</button>
       </nav>
-      {page === 'roast' ? <Dashboard /> : <Profiles />}
+      {page === 'roast' ? <Dashboard /> : page === 'profiles' ? <Profiles /> : <Settings />}
     </main>
   );
 }

@@ -2,7 +2,11 @@
 
 Stub of the roaster's app: connect over USB or Bluetooth (or the built-in simulator), watch a roast live, start /
 charge / drop / mark, pick a profile. With two bean probes the Roast page shows Bean 1 / Bean 2 (readings and
-dim chart lines); its **Settings** section picks what BT is (average, bean 1, bean 2). The full design (profile timeline editor, history, desktop shell) is in
+dim chart lines). Stop asks for a second press; a stopped roast shows **Resume** with the time left; **E-STOP**
+turns every output off. The **Settings** page edits sound (volume, events, three temperature alerts, a clip per
+event: any audio file is converted in the browser to 16 kHz mono WAV and uploaded, with a Test button), display
+(tile percent / value, rpm calibration, refresh, font, brightness, chart, dim, decimals, units) and roast (resume
+limit, BT source). The full design (profile timeline editor, history, desktop shell) is in
 [DESIGN.md](DESIGN.md).
 
 ```bash

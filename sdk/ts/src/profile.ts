@@ -54,8 +54,8 @@ export function normalizeCurve(points: CurvePoint[], min: number, max: number): 
 }
 
 export const toFahrenheit = (c: number) => (c * 9) / 5 + 32;
-export const formatTemp = (c: number | undefined, fahrenheit = false) =>
-  c === undefined ? '--' : `${Math.round(fahrenheit ? toFahrenheit(c) : c)}°`;
+export const formatTemp = (c: number | undefined, fahrenheit = false, decimals = 0) =>
+  c === undefined ? '--' : `${(fahrenheit ? toFahrenheit(c) : c).toFixed(decimals)}°`;
 export const formatClock = (sec: number) => {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

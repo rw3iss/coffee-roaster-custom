@@ -63,6 +63,7 @@ void write(const Profile& p, JsonObject o) {
     o["name"] = p.name;
     o["notes"] = p.notes;
     o["controlProbe"] = probeName(p.controlProbe);
+    if (p.fcTemp > 0) o["fcTemp"] = p.fcTemp;
     JsonObject ph = o["preheat"].to<JsonObject>();
     ph["temp"] = p.preheat.temp;
     ph["probe"] = probeName(p.preheat.probe);
@@ -90,6 +91,7 @@ bool read(JsonObjectConst o, Profile& p, std::string& err) {
     readStr(o, "id", p.id);
     readStr(o, "name", p.name);
     readStr(o, "notes", p.notes);
+    readNum(o, "fcTemp", p.fcTemp);
     if (!readProbe(o["controlProbe"], p.controlProbe)) {
         err = "controlProbe: \"bt\" or \"et\"";
         return false;
@@ -148,6 +150,38 @@ void write(const Settings& s, JsonObject o) {
     o["noEffectBelow"] = s.noEffectBelow;
     JsonArray off = o["offset"].to<JsonArray>();
     for (float v : s.offset) off.add(v);
+    JsonObject so = o["sound"].to<JsonObject>();
+    so["enabled"] = s.sound.enabled;
+    so["volume"] = s.sound.volume;
+    so["voice"] = s.sound.voice;
+    so["roastEnd"] = s.sound.roastEnd;
+    so["dropReady"] = s.sound.dropReady;
+    so["preheatDone"] = s.sound.preheatDone;
+    so["coolDone"] = s.sound.coolDone;
+    so["stopResume"] = s.sound.stopResume;
+    JsonArray alerts = so["alerts"].to<JsonArray>();
+    for (const SoundSettings::TempAlert& a : s.sound.alerts) {
+        JsonObject ao = alerts.add<JsonObject>();
+        ao["enabled"] = a.enabled;
+        ao["temp"] = a.temp;
+        ao["probe"] = probeName(a.probe);
+    }
+    const DisplaySettings& d = s.display;
+    JsonObject dd = o["display"].to<JsonObject>();
+    dd["heat"] = tileModeName(d.heat);
+    dd["air"] = tileModeName(d.air);
+    dd["drum"] = tileModeName(d.drum);
+    dd["conv"] = tileModeName(d.conv);
+    dd["airMaxRpm"] = d.airMaxRpm;
+    dd["drumMaxRpm"] = d.drumMaxRpm;
+    dd["convMaxRpm"] = d.convMaxRpm;
+    dd["refreshMs"] = d.refreshMs;
+    dd["fontScale"] = d.fontScale;
+    dd["brightness"] = d.brightness;
+    dd["chartMinutes"] = d.chartMinutes;
+    dd["dimAfterMin"] = d.dimAfterMin;
+    dd["tempDecimals"] = d.tempDecimals;
+    o["resumeLimitSec"] = s.resumeLimitSec;
 }
 
 bool read(JsonObjectConst o, Settings& s, std::string& err) {
@@ -179,6 +213,49 @@ bool read(JsonObjectConst o, Settings& s, std::string& err) {
     readNum(o, "noEffectBelow", n.noEffectBelow);
     if (JsonArrayConst off = o["offset"]; !off.isNull())
         for (size_t i = 0; i < 3 && i < off.size(); ++i) n.offset[i] = off[i].as<float>();
+    if (JsonObjectConst so = o["sound"]; !so.isNull()) {
+        readBool(so, "enabled", n.sound.enabled);
+        readNum(so, "volume", n.sound.volume);
+        readBool(so, "voice", n.sound.voice);
+        readBool(so, "roastEnd", n.sound.roastEnd);
+        readBool(so, "dropReady", n.sound.dropReady);
+        readBool(so, "preheatDone", n.sound.preheatDone);
+        readBool(so, "coolDone", n.sound.coolDone);
+        readBool(so, "stopResume", n.sound.stopResume);
+        if (JsonArrayConst alerts = so["alerts"]; !alerts.isNull())
+            for (size_t i = 0; i < 3 && i < alerts.size(); ++i) {
+                JsonObjectConst ao = alerts[i];
+                SoundSettings::TempAlert& a = n.sound.alerts[i];
+                readBool(ao, "enabled", a.enabled);
+                readNum(ao, "temp", a.temp);
+                if (!readProbe(ao["probe"], a.probe)) {
+                    err = "sound.alerts: probe \"bt\" or \"et\"";
+                    return false;
+                }
+            }
+    }
+    if (JsonObjectConst d = o["display"]; !d.isNull()) {
+        DisplaySettings& nd = n.display;
+        struct {
+            const char* key;
+            TileMode* mode;
+        } tiles[] = {{"heat", &nd.heat}, {"air", &nd.air}, {"drum", &nd.drum}, {"conv", &nd.conv}};
+        for (auto& t : tiles)
+            if (JsonVariantConst v = d[t.key]; !v.isNull() && !tileModeFromName(v.as<const char*>(), *t.mode)) {
+                err = std::string("display.") + t.key + ": \"percent\" or \"value\"";
+                return false;
+            }
+        readNum(d, "airMaxRpm", nd.airMaxRpm);
+        readNum(d, "drumMaxRpm", nd.drumMaxRpm);
+        readNum(d, "convMaxRpm", nd.convMaxRpm);
+        readNum(d, "refreshMs", nd.refreshMs);
+        readNum(d, "fontScale", nd.fontScale);
+        readNum(d, "brightness", nd.brightness);
+        readNum(d, "chartMinutes", nd.chartMinutes);
+        readNum(d, "dimAfterMin", nd.dimAfterMin);
+        readNum(d, "tempDecimals", nd.tempDecimals);
+    }
+    readNum(o, "resumeLimitSec", n.resumeLimitSec);
     err = n.validate();
     if (!err.empty()) return false;
     s = n;
@@ -226,6 +303,17 @@ void write(const Snapshot& s, JsonObject o) {
         if (s.marks[i] >= 0) marks[markName(Mark(i))] = round1(s.marks[i]);
     if (s.alarm) o["alarm"] = true;
     if (s.beanSplit) o["beanSplit"] = true;
+    o["canResume"] = s.canResume;
+    o["heatManual"] = s.heatManual;
+    if (s.overrides) {
+        JsonArray ov = o["overrides"].to<JsonArray>();
+        for (int i = 0; i < OvCount; ++i)
+            if (s.overrides & (1u << i)) ov.add(overrideName(Override(i)));
+    }
+    if (s.phase == Phase::Stopped || s.phase == Phase::EStop) {
+        o["stoppedSec"] = round1(s.stoppedSec);
+        o["resumeLeftSec"] = round1(s.resumeLeftSec);
+    }
     if (!s.notice.empty()) o["notice"] = s.notice;
 }
 
@@ -236,6 +324,12 @@ void write(const RoastLog& l, JsonObject o) {
     JsonObject marks = o["marks"].to<JsonObject>();
     for (size_t i = 0; i < size_t(Mark::Count); ++i)
         if (l.marks[i] >= 0) marks[markName(Mark(i))] = round1(l.marks[i]);
+    JsonArray events = o["events"].to<JsonArray>();
+    for (const LogEvent& e : l.events) {
+        JsonArray r = events.add<JsonArray>();
+        r.add(round1(e.t));
+        r.add(logEventName(e.kind));
+    }
     o["columns"] = "t,bt,et,sp,heat,fan,b1,b2";
     JsonArray rows = o["samples"].to<JsonArray>();
     for (const LogSample& s : l.samples) {
@@ -267,7 +361,9 @@ Parse command(const char* name, JsonObjectConst args, Command& c, std::string& e
         {"cool_motor", CommandType::SetCoolMotor, true},{"eject", CommandType::SetEject, true},
         {"light", CommandType::SetLight, true},         {"convection", CommandType::SetConvection, true},
         {"aux", CommandType::SetAux, true},             {"adjust", CommandType::AdjustSetpoint, true},
-        {"silence", CommandType::Silence, false},
+        {"silence", CommandType::Silence, false},       {"estop", CommandType::EStop, false},
+        {"resume", CommandType::Resume, false},         {"heat_mode", CommandType::HeatMode, true},
+        {"follow", CommandType::FollowProfile, false},
     };
     if (!name) return Parse::NotControl;
     for (const Entry& e : kTable) {

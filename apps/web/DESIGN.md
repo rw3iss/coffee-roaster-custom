@@ -41,7 +41,8 @@ apps/web/src/
   main.tsx          routing between pages
   state.ts          the one RoasterClient and its status (hook: useConnection)
   components/       CurveChart (SVG; becomes the editor's canvas)
-  pages/            Dashboard, Profiles (History, Settings, Editor next)
+  pages/            Dashboard, Profiles, Settings (History, Editor next)
+  lib/audio.ts      clip conversion (WebAudio OfflineAudioContext -> 16 kHz mono WAV)
   styles/app.scss   palette shared with the firmware's Theme.h
 ```
 

@@ -17,6 +17,12 @@ float Pid::update(float setpoint, float measured, float dt, float maxOut) {
     return std::clamp(p + integral_, 0.0f, maxOut);
 }
 
+void Pid::preset(float setpoint, float measured, float output, float maxOut) {
+    integral_ = std::clamp(output - g_.kp * (setpoint - measured), -maxOut, maxOut);
+    prev_ = measured;
+    havePrev_ = true;
+}
+
 bool TimeProportional::update(float pct, uint32_t now, float windowSec) {
     const uint32_t window = uint32_t(windowSec * 1000);
     if (!started_ || now - start_ >= window) {

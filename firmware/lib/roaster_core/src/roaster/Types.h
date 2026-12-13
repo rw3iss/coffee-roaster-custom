@@ -17,6 +17,8 @@ enum class Phase : uint8_t {
     Done,      // roast finished; log kept until the next start
     Manual,    // direct control of every output (safety still applies)
     Fault,     // heater locked off until reset
+    Stopped,   // roast paused: heater off, drum + exhaust keep running, clock runs; Resume within the limit
+    EStop,     // emergency stop: every output off; Resume within the limit
 };
 
 enum class Fault : uint8_t {
@@ -35,6 +37,9 @@ enum class Probe : uint8_t { Bt, Et };
 
 // Roast events marked by the user (or detected).
 enum class Mark : uint8_t { Charge, DryEnd, FirstCrack, FirstCrackEnd, SecondCrack, Drop, Count };
+
+// Sounds the controller asks for (App plays them on a speaker; boards with a buzzer use Outputs::buzzer).
+enum class SoundEvent : uint8_t { None, PreheatDone, DropReady, RoastEnd, Alert1, Alert2, Alert3, Stopped, Resumed, EStop, Fault, Beep };
 
 // Thermocouple channels. A board reads up to three; Settings::beanProbes says whether bean 2 is fitted.
 enum ProbeIndex : uint8_t { kBean1 = 0, kBean2 = 1, kEnv = 2, kProbeCount = 3 };
@@ -68,7 +73,9 @@ struct Outputs {
 const char* phaseName(Phase p);
 const char* faultName(Fault f);
 const char* markName(Mark m);
+const char* soundName(SoundEvent e);  // "preheatDone", ... ("" for None)
 bool phaseFromName(const char* s, Phase& out);
 bool markFromName(const char* s, Mark& out);
+bool soundFromName(const char* s, SoundEvent& out);
 
 }  // namespace roaster

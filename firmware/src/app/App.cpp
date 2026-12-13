@@ -69,6 +69,10 @@ void App::controlStep() {
     board_.feedWatchdog();
 }
 
+namespace {
+constexpr uint32_t kAlarmRepeatMs = 5000;
+}  // namespace
+
 void App::loop() {
     for (services::Link* l : links_) l->poll();
     // Status pushes to subscribed links.
@@ -78,6 +82,33 @@ void App::loop() {
         l->lastStatusMs = now;
         l->send(services::Api::statusEvent());
     }
+    // Sounds queued by the controller.
+    for (;;) {
+        SoundEvent e;
+        {
+            Locked l(lock_);
+            e = ctl_.takeSound();
+        }
+        if (e == SoundEvent::None) break;
+        playSound(e);
+        if (e == SoundEvent::Fault || e == SoundEvent::EStop || e == SoundEvent::DropReady) {
+            alarmSound_ = e;
+            alarmAt_ = now;
+        }
+    }
+    // Alarms repeat on the speaker (like the buzzer) until Silence or the alarm clears.
+    if (alarmSound_ != SoundEvent::None) {
+        bool alarming;
+        {
+            Locked l(lock_);
+            alarming = ctl_.alarming();
+        }
+        if (!alarming) alarmSound_ = SoundEvent::None;
+        else if (now - alarmAt_ >= kAlarmRepeatMs) {
+            alarmAt_ = now;
+            playSound(alarmSound_);
+        }
+    }
     if (saveLog_) {
         saveLog_ = false;
         RoastLog copy;
@@ -85,6 +116,11 @@ void App::loop() {
         std::string name;
         if (!copy.samples.empty() && storage_.saveLog(copy, name)) lastLog_ = name;
     }
+}
+
+void App::playSound(SoundEvent e) {
+    if (!sound_ || e == SoundEvent::None) return;
+    sound_->play(e, settings().sound);
 }
 
 bool App::command(const Command& c, std::string& why) {

@@ -4,6 +4,7 @@
 #include <cstring>
 #include "app/App.h"
 #include "board/Pins.h"
+#include "roaster/Clip.h"
 #include "roaster/Json.h"
 
 namespace services {
@@ -134,6 +135,35 @@ std::string Api::handle(const std::string& line, Link& from) {
         if (!name || strchr(name, '/') || !app.storage().readFile(std::string("/logs/") + name + ".json", text))
             return reply(id, false, "no such log", nullptr);
         if (deserializeJson(data, text)) return reply(id, false, "log unreadable", nullptr);
+    } else if (!strncmp(cmd, "sound.", 6)) {
+        const char* sub = cmd + 6;
+        if (!strcmp(sub, "list")) {
+            JsonArray a = data.to<JsonArray>();
+            for (const SoundInfo& si : app.storage().listSounds()) {
+                JsonObject o = a.add<JsonObject>();
+                o["event"] = soundName(si.event);
+                o["bytes"] = si.bytes;
+            }
+        } else {
+            SoundEvent ev;
+            if (!soundFromName(req["event"].as<const char*>(), ev)) return reply(id, false, "unknown sound event", nullptr);
+            if (!strcmp(sub, "delete")) {
+                if (!app.storage().deleteSound(ev)) return reply(id, false, "no clip for that event", nullptr);
+            } else if (!strcmp(sub, "test")) {
+                if (!app.soundSink()) return reply(id, false, "this board has no speaker", nullptr);
+                app.playSound(ev);
+            } else if (!strcmp(sub, "put")) {
+                std::vector<uint8_t> bytes;
+                if (!clip::base64Decode(req["data"] | "", bytes)) return reply(id, false, "data: bad base64", nullptr);
+                if (bytes.size() > clip::kMaxChunk) return reply(id, false, "chunk too large (max 2048 bytes)", nullptr);
+                const size_t offset = req["offset"] | 0;
+                if (!app.storage().writeSoundChunk(ev, offset, bytes.data(), bytes.size(), req["final"] | false, why))
+                    return reply(id, false, why.c_str(), nullptr);
+                data["received"] = offset + bytes.size();
+            } else {
+                return reply(id, false, "unknown command", nullptr);
+            }
+        }
     } else if (!strcmp(cmd, "reboot")) {
         Snapshot s;
         app.snapshot(s);

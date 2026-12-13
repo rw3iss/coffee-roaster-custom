@@ -17,7 +17,9 @@ setpointAt(profile, 300);                                      // the same math 
 |---|---|
 | `types.ts` | Status, Profile, Settings, Hello, RoastLog, commands |
 | `profile.ts` | `curveAt`, `setpointAt`, `fanAt`, `validateProfile` (same rules as the board), formatting |
-| `client.ts` | `RoasterClient`: requests with replies, status events, helpers |
+| `client.ts` | `RoasterClient`: requests with replies, status events, helpers (`resume`, `estop`, `listSounds`, `uploadSound`, `deleteSound`, `testSound`) |
+| `settings.ts` | `validateSettings` (same rules as the board), defaults, `mergeSettings`, `normalizeSettings` (older firmware), `tileValue` |
+| `sound.ts` | `encodeWav` (16-bit PCM mono), `checkWav` (the board's upload check), base64 |
 | `transports/` | `WebSerialTransport` (USB), `WebBluetoothTransport`, `SimTransport` (demo roaster), `Transport` interface for native shells |
 
 Two bean probes: `Status.bean1` / `bean2` / `env` give each reading, `Settings.beanMode` (`'average' | 'bean1' |
@@ -25,4 +27,14 @@ Two bean probes: `Status.bean1` / `bean2` / `env` give each reading, `Settings.b
 simulator has two bean probes (slightly different) and honors `beanMode`; set `sim.beanOk = [false, true]` to
 demo a lost probe.
 
-`npm test` (vitest) checks the profile math, the client against the simulator and the bean modes.
+Stop / resume / e-stop: `stop` during a roast pauses it (phase `stopped`); `estop()` turns every output off; `resume()`
+works within `settings.resumeLimitSec` (`Status.canResume`, `resumeLeftSec`). Sounds: `uploadSound(event, wav)`
+sends a 16-bit mono WAV in 2 KB `sound.put` chunks. The simulator supports all of it (`sim.clips`, `sim.played`).
+
+Live overrides: during preheat / roast / stopped, `control({cmd: 'fan' | 'drum' | 'convection' | 'cool_fan' |
+'cool_motor', value})` replaces the profile value until the next phase (`Status.overrides`). `setHeatMode(true)`
+then `control({cmd: 'heat', value})` sets the heater by hand (`Status.heatManual`); `setHeatMode(false)` returns to
+the PID without a jump. `followProfile()` drops all of them.
+
+`npm test` (vitest) checks the profile math, the client against the simulator, the bean modes, stop / resume /
+e-stop, live overrides, settings and sound upload.
