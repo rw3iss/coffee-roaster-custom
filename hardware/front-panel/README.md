@@ -20,11 +20,19 @@ The chart is wider (352 px) and a phase strip shows drying / Maillard / developm
 | D | 4 select keys | ADJUST knob, START, MARK, STOP | 7 buttons + 1 encoder | Yes (one LED line used as an input) |
 | E | 4 encoders (direct) | START, MARK, STOP | 4 encoders + 3 buttons = 15 | Only if the 7 LED lines become inputs |
 | F | 4 encoders (coarse; push selects) | ADJUST (fine / menu), START, MARK, STOP | 18 | No: panel gets its own TCA9555 on the J7 I2C cable |
+| E2 | 4 encoders, 26 mm pitch; screen 10 mm right; HEAT/ALARM LEDs + USB-C in a left column | START, MARK, STOP | 15 | As E |
+| E3 | 4 encoders, 25.5 mm pitch; HEAT/ALARM LEDs + USB-C between the knobs and STOP | START, MARK, STOP | 15 | As E |
 | G | 2 × 2 select keys left, ADJUST center | START, MARK, STOP | 7 buttons + 1 encoder | Yes (one LED line used as an input) |
 
 ![D](mockups/v2-panel-d-select-adjust.png)
 
 ![E](mockups/v2-panel-e-four-encoders.png)
+
+![E2](mockups/v2-panel-e2-status-left.png)
+
+![E3](mockups/v2-panel-e3-status-right.png)
+
+E2 and E3 have no bottom strip: the panel is 152.4 × 102 mm.
 
 ![F](mockups/v2-panel-f-encoders-adjust.png)
 

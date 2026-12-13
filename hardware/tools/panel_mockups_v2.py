@@ -226,6 +226,89 @@ def panel_g():
     return sheet("G - centered screen, ADJUST below", "6\" x 5\" envelope. 4.0\" MSP4031, 1:1 mm.", parts, notes)
 
 
+# ------------------------------------------------------------------ E2 / E3: compact encoder panels (no bottom strip)
+E_KNOBS = [("HEAT", "auto/man", HEAT), ("AIR", "↔ conv", AIR), ("DRUM", "↔ stir", DIM), ("MORE", "next", PURPLE)]
+
+
+def flame(cx, cy, col, s=1.0):
+    return (f'<path transform="translate({cx},{cy}) scale({s})" d="M0,-2.6 C1.6,-1 2,0.2 1.4,1.4 C1,2.3 -1,2.3 -1.4,1.4 '
+            f'C-1.9,0.4 -1.2,-0.4 -0.6,-1 C-0.5,-0.2 0,0.1 0.3,-0.2 C0.6,-0.8 0.3,-1.6 0,-2.6 Z" fill="{col}"/>')
+
+
+def bell(cx, cy, col, s=1.0):
+    return (f'<g transform="translate({cx},{cy}) scale({s})"><path d="M-1.7,1.2 L-1.7,-0.3 C-1.7,-1.6 -0.9,-2.3 0,-2.3 '
+            f'C0.9,-2.3 1.7,-1.6 1.7,-0.3 L1.7,1.2 L2.3,1.8 L-2.3,1.8 Z" fill="{col}"/>'
+            f'<circle cx="0" cy="2.4" r="0.55" fill="{col}"/></g>')
+
+
+def usb_icon(cx, cy, col, s=1.0):
+    return (f'<g transform="translate({cx},{cy}) scale({s})" stroke="{col}" stroke-width="0.35" fill="none">'
+            f'<line x1="0" y1="2.2" x2="0" y2="-2"/><path d="M-0.7,-1.3 L0,-2.3 L0.7,-1.3"/>'
+            f'<path d="M0,0.8 L-1.2,-0.2 L-1.2,-0.8"/><path d="M0,0.2 L1.2,-0.6 L1.2,-1.1"/></g>')
+
+
+def icon_led(cx, cy, col, icon, side=False):
+    ix, iy = (cx + 5.5, cy) if side else (cx, cy + 6)
+    return (f'<circle cx="{cx}" cy="{cy}" r="1.6" fill="{col}"/><circle cx="{cx}" cy="{cy}" r="2.8" fill="{col}" opacity="0.18"/>'
+            + icon(ix, iy, DIM))
+
+
+def usb_port_v(cx, cy, side=False):
+    """USB-C receptacle turned 90 degrees (panel-mount extension to the board's J3)."""
+    ix, iy = (cx + 5.5, cy) if side else (cx, cy + 8)
+    return rect(cx - 1.75, cy - 4.5, 3.5, 9, "#0b0c0e", 1.7, "#555b65", 0.4) + usb_icon(ix, iy, DIM)
+
+
+def spread_knobs(center, pitch, y, d=13):
+    return [knob(center + (k - 1.5) * pitch, y, lab, sub, col, d=d) for k, (lab, sub, col) in enumerate(E_KNOBS)]
+
+
+def panel_e2():
+    ph = 102
+    mx = 16.0                                       # screen moved right; left column holds LEDs + USB
+    ky = MY + MOD_H + 12
+    center = mx + ACT_DX + ACT_W / 2
+    col_x = (mx + MOD_W + ENV_W) / 2
+    parts = [display(mx, MY, roast_v2(sel=-1)),
+             icon_led(7.5, 12, HEAT, flame), icon_led(7.5, 30, RED, bell),
+             usb_port_v(7.5, ky),
+             *spread_knobs(center, 26.0, ky),
+             button(col_x, 20, "START", "next step", GREEN, d=14, led=True),
+             button(col_x, 46, "MARK", "event", BLUE, d=14),
+             button(col_x, ky, "STOP", "hold: e-stop", RED, d=18)]
+    notes = ["E2 · Four encoders, status column on the left",
+             "Screen moved 10 mm right. HEAT (flame) and ALARM (bell) LEDs stacked on the left;",
+             "USB-C turned 90 degrees below them, level with the encoder row.",
+             "Encoders on a 26 mm pitch, centered on the screen. No bottom strip: panel 152 x 102 mm.",
+             "Encoders no longer sit exactly under the 4 screen tiles (20.9 mm pitch); the tile colors match the knob rings.",
+             "Inputs as E: 15 (needs the J16 LED lines as inputs, or a small panel I/O board). The 2 LEDs use 2 of those lines."]
+    return sheet("E2 - four encoders, status column left", "6\" x 5\" envelope (dashed gold); panel 152.4 x 102 mm. 4.0\" MSP4031, 1:1 mm.",
+                 parts, notes, ph=ph)
+
+
+def panel_e3():
+    ph = 102
+    mx = 8.0
+    ky = MY + MOD_H + 12
+    col_x = (mx + MOD_W + ENV_W) / 2
+    center = mx + ACT_DX + ACT_W / 2 + 2
+    sx = center + 1.5 * 25.5 + 13.5                 # status column between the encoders and the right column
+    parts = [display(mx, MY, roast_v2(sel=-1)),
+             *spread_knobs(center, 25.5, ky),
+             icon_led(sx, ky - 6, HEAT, flame, side=True), icon_led(sx, ky + 3, RED, bell, side=True),
+             usb_port_v(sx, ky + 15, side=True),
+             button(col_x, 20, "START", "next step", GREEN, d=14, led=True),
+             button(col_x, 46, "MARK", "event", BLUE, d=14),
+             button(col_x, ky, "STOP", "hold: e-stop", RED, d=18)]
+    notes = ["E3 · Four encoders, status column between the knobs and STOP",
+             "HEAT and ALARM LEDs and the USB-C port stacked in the gap right of the encoders (icons beside them).",
+             "The screen moves 2 mm right only.",
+             "Encoders on a 25.5 mm pitch. No bottom strip: panel 152 x 102 mm.",
+             "Inputs as E: 15 (needs the J16 LED lines as inputs, or a small panel I/O board)."]
+    return sheet("E3 - four encoders, status column right", "6\" x 5\" envelope (dashed gold); panel 152.4 x 102 mm. 4.0\" MSP4031, 1:1 mm.",
+                 parts, notes, ph=ph)
+
+
 def screens_v2():
     s = 0.62
     w = 480 * s
@@ -244,6 +327,7 @@ def screens_v2():
 def main():
     os.makedirs(OUT, exist_ok=True)
     files = {"v2-panel-d-select-adjust": panel_d(), "v2-panel-e-four-encoders": panel_e(),
+             "v2-panel-e2-status-left": panel_e2(), "v2-panel-e3-status-right": panel_e3(),
              "v2-panel-f-encoders-adjust": panel_f(), "v2-panel-g-centered": panel_g(), "v2-screens": screens_v2()}
     for name, svg in files.items():
         p = os.path.join(OUT, name + ".svg")
