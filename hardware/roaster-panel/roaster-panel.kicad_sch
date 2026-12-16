@@ -1,0 +1,98 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e")
+	(paper "A3")
+	(title_block
+		(title "Roaster Front Panel (E2)")
+		(date "2026-12-12")
+		(rev "P1")
+		(company "Hottop KN-8828 retrofit")
+		(comment 1 "Top level / overview")
+	)
+	(lib_symbols
+	)
+	(sheet
+		(at 20.32 30.48)
+		(size 119.38 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "43c7c551-03d1-5ff7-b953-a30c89049fa0")
+		(property "Sheetname" "Panel"
+			(at 20.32 29.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "panel.kicad_sch"
+			(at 20.32 48.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "roaster-panel"
+				(path "/ca0d44b0-1e5c-5494-ab7a-16f5ca39b81e"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "Knobs, buttons, LEDs, connector to the LITE board (J16)"
+		(exclude_from_sim no)
+		(at 21.82 32.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8357c33c-a5e9-536d-b868-abe384e73c66")
+	)
+	(text "FRONT PANEL E2"
+		(exclude_from_sim no)
+		(at 20.32 100 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+			)
+			(justify left top)
+		)
+		(uuid "d5804fff-ba58-5c6a-ae6a-330e409eb45b")
+	)
+	(text "Sits behind the roaster's faceplate. The display module (LCDwiki MSP4031, 108 x 60.9 mm) sits in the board's window\nand keeps its own 14-wire cable to LITE J15. USB-C: a panel-mount USB-C extension through the slot, to LITE J3.\nJ1 (back) -> 2x10 ribbon -> LITE J16. All parts hand-soldered; no assembly needed.\nFaceplate cut-outs: roaster-panel/faceplate-template.svg (1:1)."
+		(exclude_from_sim no)
+		(at 20.32 106 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "558b087c-774d-5a74-8753-87249012003d")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

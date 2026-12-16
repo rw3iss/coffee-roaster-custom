@@ -9,7 +9,8 @@ There are two board versions:
 |---|---|---|
 | Rev A (full) | `roaster-controller/` | Everything on one 4.75" × 4.5" board: mains PSU, 4 relays, heater triac. PCBWay, ~$300–400 for 2. |
 | LITE (rev L3) | [`roaster-lite/`](roaster-lite/README.md) | 100 × 90 mm, 12 V only. External 12 V supply, relay module, master relay, SSR(s), ADS1118 + MCP9600 (3 probes), heater 2 output, optional convection / DC drum / DC stirrer PWM, I2S speaker amplifier, 4-knob panel bus (E2), 5 V or 12 V relay module (JP1). JLCPCB SMT, ~$70–100 for 2. |
-| Front panel (mockups) | [`front-panel/`](front-panel/README.md) | 2D layout options for the 4.0" display, knobs and buttons. Board not designed yet. |
+| Front panel board E2 (rev P1) | [`roaster-panel/`](roaster-panel/README.md) | Bare 2-layer board, hand-soldered: 4 knobs, 3 buttons, 2 LEDs, display window, USB-C slot; ribbon to LITE J16. Faceplate template included. |
+| Front panel mockups | [`front-panel/`](front-panel/README.md) | 2D layout options; E2 chosen. |
 
 This file documents Rev A. See `roaster-lite/README.md` for the LITE board.
 
