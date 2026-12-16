@@ -19,3 +19,8 @@ dist/
 
 # OS / editors
 .DS_Store
+
+# Simulators
+sim/lvgl/.pio/
+sim/lvgl/.vscode/
+sim-settings.json

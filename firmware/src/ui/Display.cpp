@@ -95,6 +95,9 @@ void setBacklight(uint8_t pct) {
 }
 
 bool beginDisplay() {
+#if defined(ROASTER_WOKWI)
+    return false;  // Wokwi has no ST7796S: the UI runs without a screen (keys only); see sim/lvgl for the screen
+#endif
     if (board::kPins.tftBl >= 0) ledcAttach(board::kPins.tftBl, 5000, 8);
     {
         board::BusLock lock(board::spiMutex());

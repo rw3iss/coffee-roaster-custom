@@ -1,0 +1,11 @@
+{
+  "name": "Roaster (ADS1118 + MCP9600 + heat model)",
+  "author": "coffee-roaster-custom",
+  "pins": ["VCC", "GND", "SCK", "MOSI", "MISO", "CS", "SDA", "SCL", "HEAT1", "HEAT2", "DRUM", "EJECT"],
+  "controls": [
+    { "id": "beans", "label": "Beans in drum (0 = empty, 1 = charged)", "type": "range", "min": 0, "max": 1, "step": 1 },
+    { "id": "room", "label": "Room temperature (C)", "type": "range", "min": 0, "max": 40, "step": 1 },
+    { "id": "fault", "label": "Probe fault (0 none, 1 bean 1, 2 env, 3 bean 2)", "type": "range", "min": 0, "max": 3, "step": 1 },
+    { "id": "speed", "label": "Heat model speed (x)", "type": "range", "min": 1, "max": 10, "step": 1 }
+  ]
+}

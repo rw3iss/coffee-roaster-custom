@@ -13,7 +13,9 @@ services::BleLink ble;
 void setup() {
     App& app = App::instance();
     app.addLink(&usb);
+#if !defined(ROASTER_WOKWI)  // Wokwi simulates no Bluetooth
     app.addLink(&ble);
+#endif
     app.begin();
     if (app.board().caps().speaker) app.setSoundSink(&app.board().speaker());  // else: the buzzer (Outputs::buzzer)
     ui::start();

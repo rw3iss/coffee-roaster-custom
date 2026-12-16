@@ -7,6 +7,7 @@ this project replaces it with its own hardware, firmware and apps.
 |---|---|---|
 | [`hardware/`](hardware/README.md) | KiCad 10 schematics, PCBs and fab files: **Rev A** (full board, PCBWay) and [**LITE**](hardware/roaster-lite/README.md) (12 V board + relay / SSR modules, JLCPCB) | Routed, DRC clean |
 | [`firmware/`](firmware/README.md) | ESP32-S3 firmware for both boards: roast state machine, profiles, PID, safety, LVGL touch screen, USB + Bluetooth | Builds; core logic unit-tested; not yet run on hardware |
+| [`sim/`](sim/README.md) | Simulators: the LVGL screen on your PC (SDL2) and the whole LITE board in Wokwi | Screen sim runs; Wokwi needs a token to run |
 | [`protocol/`](protocol/PROTOCOL.md) | The JSON protocol between the roaster and any app; profile schema | v1 |
 | [`sdk/ts/`](sdk/ts/README.md) | TypeScript SDK: types, client, USB / Bluetooth / simulator transports, profile math | Tested |
 | [`apps/web/`](apps/web/README.md) | The app (PWA; desktop shell later): live roast, profiles. [Design](apps/web/DESIGN.md) | Stub |
@@ -24,6 +25,7 @@ Quick commands:
 ```bash
 cd firmware && pio test -e native && pio run -e lite -t upload    # roast logic tests, flash a LITE board
 npm install && npm run dev                                         # the app (try "Demo")
+cd sim/lvgl && pio run -t exec                                     # the roaster screen on your PC
 ```
 
 ## History

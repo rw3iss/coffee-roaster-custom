@@ -53,7 +53,9 @@ void Board::begin() {
     pwmPin(kPins.light, kLightPwmHz);
     if (kPins.buzzerActive) outPin(kPins.buzzer);
     else pwmPin(kPins.buzzer, kBuzzerHz);
+#if !defined(ROASTER_WOKWI)  // Wokwi simulates no I2S on the ESP32-S3
     caps_.speaker = speaker_.begin(kPins.i2sBclk, kPins.i2sLrclk, kPins.i2sDout);
+#endif
     if (kPins.encSw >= 0) pinMode(kPins.encSw, INPUT_PULLUP);  // IO0: strap read at reset is over by now
 
     caps_.heat2 = kPins.heat2 >= 0;

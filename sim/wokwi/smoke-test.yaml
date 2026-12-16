@@ -1,0 +1,50 @@
+# Wokwi CI scenario: boot, USB serial protocol, START key -> preheat (heater on), STOP held 2 s -> e-stop (all off).
+# Run: wokwi-cli --scenario smoke-test.yaml --timeout 60000 .   (needs WOKWI_CLI_TOKEN, see README.md)
+name: LITE smoke test
+version: 1
+author: coffee-roaster-custom
+
+steps:
+  - delay: 3000ms
+  - write-serial: "{\"id\":1,\"cmd\":\"hello\"}\n"
+  - wait-serial: '"board":"lite"'
+
+  # Thermocouples answer (ADS1118 bean 1 + env, MCP9600 bean 2)
+  - write-serial: "{\"id\":2,\"cmd\":\"status\"}\n"
+  - wait-serial: '"phase":"idle"'
+
+  # START on the panel (TCA9555 P12) -> preheat, heater 1 on (cold drum: full demand)
+  - set-control:
+      part-id: btnStart
+      name: pressed
+      value: 1
+  - delay: 300ms
+  - set-control:
+      part-id: btnStart
+      name: pressed
+      value: 0
+  - delay: 2000ms
+  - write-serial: "{\"id\":3,\"cmd\":\"status\"}\n"
+  - wait-serial: '"phase":"preheat"'
+  - expect-pin:
+      part-id: esp
+      name: 4
+      value: 1
+
+  # STOP held 2.5 s -> emergency stop, every output off
+  - set-control:
+      part-id: btnStop
+      name: pressed
+      value: 1
+  - delay: 2500ms
+  - set-control:
+      part-id: btnStop
+      name: pressed
+      value: 0
+  - delay: 500ms
+  - write-serial: "{\"id\":4,\"cmd\":\"status\"}\n"
+  - wait-serial: '"phase":"estop"'
+  - expect-pin:
+      part-id: esp
+      name: 4
+      value: 0

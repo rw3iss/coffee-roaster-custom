@@ -53,11 +53,21 @@ pio test -e native
 
 Run them after every change to `lib/roaster_core`.
 
+## Simulators (no board needed)
+
+| What | Where | Command |
+|---|---|---|
+| The screen and the panel on your PC (this UI code, the real roast logic, a simulated roaster) | [`../sim/lvgl/`](../sim/lvgl/README.md) | `cd ../sim/lvgl && pio run -t exec` |
+| The whole LITE board in Wokwi (thermocouple chips, panel expander, outputs as LEDs, USB serial) | [`../sim/wokwi/`](../sim/wokwi/README.md) | `pio run -e wokwi`, then start Wokwi |
+
+The `wokwi` target is `lite` with `-DROASTER_WOKWI`: no Bluetooth, speaker or display (Wokwi has no BLE, I2S or
+ST7796), so the UI runs with the keys only.
+
 ## How it works
 
 ```
 firmware/
-  platformio.ini           build targets: lite, rev-a, native (tests)
+  platformio.ini           build targets: lite, lite-8mb, rev-a, wokwi (simulator), native (tests)
   partitions_*.csv         flash layout: 2 app slots (for updates) + LittleFS for profiles / logs
   lib/roaster_core/        the roast logic, no hardware (also built by the tests)
     roaster/Controller     phases: idle > preheat > ready > roasting > dropping > cooling > done (+ manual, fault)
@@ -197,7 +207,7 @@ port. ET = environment probe, BT = bean probe.
 | Knob clicks per step (encoders with half-cycle detents) | `panel::kEdgesPerDetent` in `src/board/Pins.h` |
 | Tone patterns | `src/board/Speaker.cpp` |
 | Touch taps land mirrored | `kTouchSwapXY` / `kTouchFlipX` / `kTouchFlipY` in `src/ui/Display.cpp` |
-| Colors / look of the screen | `src/ui/Theme.h` (the web app uses the same palette) |
+| Colors / look of the screen | `src/ui/Theme.h` (the web app uses the same palette); try it in `../sim/lvgl` first |
 | PID gains, limits, CT, second heater, second bean probe | Settings, from the app (`settings.put`), stored on the board |
 | Built-in profiles | `Profile::defaults()` / `builtins()` in `lib/roaster_core/src/roaster/Profile.cpp` |
 | Roast behavior (phases, drop, cooling) | `lib/roaster_core/src/roaster/Controller.cpp`, then `pio test -e native` |
