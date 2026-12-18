@@ -24,6 +24,7 @@ pnl::Button gHeld = pnl::ButtonCount;
 uint32_t gReleaseAt = 0;
 bool gClickUp = false;
 int gClickX = 0, gClickY = 0;
+bool gClickPlant = false;
 
 // A link that prints what the API answers (api:{...} steps).
 class PrintLink final : public services::Link {
@@ -86,7 +87,7 @@ void run(lv_timer_t*) {
         gHeld = pnl::ButtonCount;
     }
     if (gClickUp && int32_t(now - gReleaseAt) >= 0) {
-        sim::click(gClickX, gClickY, false);
+        sim::click(gClickX, gClickY, false, gClickPlant);
         gClickUp = false;
     }
     while (gNext < gSteps.size() && int32_t(now - gWaitUntil) >= 0 && gHeld == pnl::ButtonCount && !gClickUp) {
@@ -110,9 +111,11 @@ void run(lv_timer_t*) {
         } else if (a[0] == "turn" && a.size() == 3 && knobByName(a[1]) >= 0) {  // turn:air:+3
             sim::knobTurn(knobByName(a[1]), atoi(a[2].c_str()));
             gWaitUntil = now + 100;
-        } else if (a[0] == "click" && a.size() == 3) {  // click:x:y (screen pixels)
+        } else if ((a[0] == "click" || (a[0] == "plantclick" && sim::plantDisplay())) && a.size() == 3) {
+            // click:x:y on the screen, plantclick:x:y on the plant window (window pixels)
             gClickX = atoi(a[1].c_str()), gClickY = atoi(a[2].c_str());
-            sim::click(gClickX, gClickY, true);
+            gClickPlant = a[0] == "plantclick";
+            sim::click(gClickX, gClickY, true, gClickPlant);
             gClickUp = true;
             gReleaseAt = now + 120;
             gWaitUntil = gReleaseAt + 150;
@@ -187,15 +190,17 @@ bool saveShot(lv_display_t* d, const std::string& path) {
 }
 
 // Touch at screen point (x, y): a left click through SDL, so LVGL's mouse driver sees it.
-void click(int x, int y, bool down) {
-    SDL_Window* win = SDL_RenderGetWindow(static_cast<SDL_Renderer*>(lv_sdl_window_get_renderer(mainDisplay())));
+void click(int x, int y, bool down, bool plant) {
+    lv_display_t* d = plant ? plantDisplay() : mainDisplay();
+    const int zoom = plant ? 1 : options().zoom;
+    SDL_Window* win = SDL_RenderGetWindow(static_cast<SDL_Renderer*>(lv_sdl_window_get_renderer(d)));
     SDL_Event e = {};
     e.type = down ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
     e.button.windowID = SDL_GetWindowID(win);
     e.button.button = SDL_BUTTON_LEFT;
     e.button.state = down ? SDL_PRESSED : SDL_RELEASED;
-    e.button.x = x * options().zoom;
-    e.button.y = y * options().zoom;
+    e.button.x = x * zoom;
+    e.button.y = y * zoom;
     SDL_PushEvent(&e);
 }
 

@@ -164,6 +164,7 @@ bool beginDisplay() {
     if (sim::options().plantWindow) sim::plantWindowCreate();
     lv_display_set_default(gMain);
     lv_timer_create(updateTitle, 250, nullptr);
+    sim::watchdogStart();
     updateTitle(nullptr);
     if (!sim::options().script.empty()) sim::scriptStart(sim::options().script);
     return true;

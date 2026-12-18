@@ -11,4 +11,13 @@
 #define LV_SDL_FULLSCREEN 0
 #define LV_SDL_DIRECT_EXIT 1  // closing the window quits
 
+// A failed LVGL assert: print where and stop with a core dump (LVGL's default handler spins forever).
+#define LV_ASSERT_HANDLER_INCLUDE <stdio.h>
+#define LV_ASSERT_HANDLER                                                              \
+    {                                                                                  \
+        fprintf(stderr, "LVGL assert failed: %s:%d (%s)\n", __FILE__, __LINE__, __func__); \
+        fflush(stderr);                                                                \
+        __builtin_trap();                                                              \
+    }
+
 #endif

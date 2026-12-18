@@ -94,6 +94,7 @@ and UI, then tune PID and profiles on the real machine.
 | `press:KEY[:S]` | Press `start`, `mark`, `stop` or a knob push (`heat`, `air`, `drum`, `more`); held S seconds (default 0.15) |
 | `turn:KNOB:N` | Turn `heat` / `air` / `drum` / `more` by N detents (`+3`, `-2`) |
 | `click:X:Y` | Tap the screen at X, Y (pixels, 480 x 320) |
+| `plantclick:X:Y` | Click the plant window at X, Y (pixels, 800 x 430), e.g. `plantclick:590:252` = Bean 1 probe open |
 | `speed:N`, `pause`, `run` | Time speed, pause, run |
 | `fault:NAME` | Toggle `bean1`, `bean2`, `env` (probe open), `stuck`, `dead`, `noisy` |
 | `beans` | Same as **B** |
@@ -115,7 +116,7 @@ Example: preheat, charge, 9 minutes of roast, then the stop dialog (about 1 minu
 |---|---|
 | `src/fw_*.cpp` | Include the firmware's sources unchanged: `main.cpp` (setup / loop), `app/App.cpp`, `services/Api`, `SerialLink`, `Storage`, `board/Speaker`, `ui/Ui`, `MainScreen`, `Menu`, `Widgets` |
 | `shim/` | Headers found before the ESP32 ones: `Arduino.h` (time, `Serial`, `ESP`), `freertos/*` (`sim_rtos.h`), `LittleFS.h`, `ESP_I2S.h`, `esp_task_wdt.h`, `lv_conf.h` (the firmware's + SDL) |
-| `src/SimRtos.cpp` | Simulated time (x1..x20, pause); tasks = threads; mutexes, queues, delays |
+| `src/SimRtos.cpp` | Simulated time (x1..x20, pause); tasks = threads; mutexes, queues, delays. The UI task's frame delay is real time, so the windows stay live while paused |
 | `src/SimFs.cpp`, `SimSerial.cpp`, `SimAudio.cpp` | Flash = a folder; USB = a pseudo-terminal; I2S = SDL2 audio |
 | `src/VirtualBoard.cpp` | `board::Board` (the firmware's `Board.h`): sensors from the plant, outputs to it, panel from the keyboard |
 | `src/Plant.cpp` | The roaster model above |
@@ -123,6 +124,7 @@ Example: preheat, charge, 9 minutes of roast, then the stop dialog (about 1 minu
 | `src/PlantWindow.cpp` | The plant window (a second LVGL display) |
 | `src/WsLink.cpp` | WebSocket link (one more `services::Link`, sim only) |
 | `src/Script.cpp`, `Keys.cpp`, `main.cpp` | Scripts and screenshots, the keyboard panel, options and start-up |
+| `src/Watchdog.cpp` | If the UI thread stops for 3 s, prints every thread's backtrace (needs `gdb`). A failed LVGL assert prints its file and line and stops |
 
 Not simulated: the drivers below `Board` (`board/Board.cpp`, `Drivers.cpp`: SPI, I2C, GPIO timing),
 `ui/Display.cpp` (LovyanGFX), Bluetooth, ESP32 speed and memory. Wokwi (`../wokwi`) covers the drivers;

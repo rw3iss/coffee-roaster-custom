@@ -88,6 +88,7 @@ int main(int argc, char** argv) {
             return 1;
         }
     }
+    SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS, "1");  // Ctrl+C / kill end the program at once, even if the UI is stuck
     if (o.headless) {
         SDL_setenv("SDL_VIDEODRIVER", "offscreen", 1);  // no windows (screenshots, checks)
         o.mute = true;

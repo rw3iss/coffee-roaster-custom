@@ -48,8 +48,9 @@ void plantWindowCreate();   // after lv_init + the main window
 void plantWindowUpdate();   // every 250 ms
 void scriptStart(const std::string& steps);
 bool saveShot(lv_display_t* d, const std::string& path);
-void click(int x, int y, bool down);
+void click(int x, int y, bool down, bool plant = false);
 
 void printHelp();
+void watchdogStart();  // UI thread stalls 3 s: print thread backtraces (Watchdog.cpp)
 
 }  // namespace sim

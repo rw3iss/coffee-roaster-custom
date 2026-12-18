@@ -87,17 +87,28 @@ struct SimTask {
     std::string name;
 };
 
+// The UI task's frame delay runs on real time: the windows stay live at any speed and while paused (on
+// simulated time a paused clock would stop the UI task, and with it the SDL event loop).
+thread_local bool tRealTimeDelays = false;
+
 BaseType_t xTaskCreatePinnedToCore(TaskFunction_t fn, const char* name, uint32_t, void* arg, UBaseType_t,
                                    TaskHandle_t* handle, BaseType_t) {
     auto* t = new SimTask{name ? name : "task"};
     if (handle) *handle = t;
-    std::thread([fn, arg] { fn(arg); }).detach();
+    const bool ui = t->name == "ui";
+    std::thread([fn, arg, ui] {
+        tRealTimeDelays = ui;
+        fn(arg);
+    }).detach();
     return pdPASS;
 }
 BaseType_t xTaskCreate(TaskFunction_t fn, const char* name, uint32_t stack, void* arg, UBaseType_t prio, TaskHandle_t* handle) {
     return xTaskCreatePinnedToCore(fn, name, stack, arg, prio, handle, 0);
 }
-void vTaskDelay(TickType_t ticks) { sim::sleepMs(ticks); }
+void vTaskDelay(TickType_t ticks) {
+    if (tRealTimeDelays) std::this_thread::sleep_for(std::chrono::milliseconds(std::max<TickType_t>(ticks, 1)));
+    else sim::sleepMs(ticks);
+}
 void vTaskDelayUntil(TickType_t* previousWake, TickType_t increment) {
     *previousWake += increment;
     const int32_t left = int32_t(*previousWake - sim::nowMs());

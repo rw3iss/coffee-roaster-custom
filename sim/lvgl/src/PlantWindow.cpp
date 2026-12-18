@@ -126,7 +126,10 @@ void build() {
     // Controls (right column).
     const int cx = 576;
     gBeansBtn = button(scr, "Load beans (B)", cx, 8, 212, [](lv_event_t*) { sim::Plant::get().beansButton(); });
-    gPauseBtn = button(scr, "Pause", cx, 44, 103, [](lv_event_t*) { sim::setPaused(!sim::paused()); });
+    gPauseBtn = button(scr, "Pause", cx, 44, 103, [](lv_event_t*) {
+        sim::setPaused(!sim::paused());
+        sim::log(sim::paused() ? "paused" : "running");
+    });
     gSpeedBtn = button(scr, "x1", cx + 109, 44, 103, [](lv_event_t*) { sim::cycleSpeed(); });
 
     const struct {
