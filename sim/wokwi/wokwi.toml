@@ -1,8 +1,8 @@
 # Wokwi simulation of the LITE board (rev L3) with the E2 front panel.
-# Build first:  cd ../../firmware && pio run -e wokwi
+# Build first:  cd ../../firmware && pio run -e wokwi -t buildfs && pio run -e wokwi
 [wokwi]
 version = 1
-firmware = '../../firmware/.pio/build/wokwi/firmware.factory.bin'
+firmware = '../../firmware/.pio/build/wokwi/firmware.wokwi.bin'
 elf = '../../firmware/.pio/build/wokwi/firmware.elf'
 
 # Thermocouples (ADS1118 + MCP9600) and a heat model driven by the heater / drum / eject outputs

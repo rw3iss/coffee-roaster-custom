@@ -259,6 +259,7 @@ bool Board::readTouch(uint16_t& x, uint16_t& y) { return caps_.touch && touch_.r
 void Board::startCurrentSampler() {
     if (kPins.heaterCurrent < 0) return;
     analogReadResolution(12);
+    analogRead(kPins.heaterCurrent);  // configures the pin as an ADC channel (attenuation needs that first)
     analogSetPinAttenuation(kPins.heaterCurrent, ADC_11db);
     xTaskCreatePinnedToCore(currentTask, "ct", 3072, this, 1, nullptr, 0);
 }

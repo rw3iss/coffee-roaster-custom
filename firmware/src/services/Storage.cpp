@@ -49,7 +49,7 @@ std::vector<std::string> dirNames(const char* dir) {
 }  // namespace
 
 bool Storage::begin() {
-    if (!LittleFS.begin(true)) return false;
+    if (!LittleFS.begin(true, "/littlefs", 10, "littlefs")) return false;  // label = partitions_*.csv
     LittleFS.mkdir("/profiles");
     LittleFS.mkdir("/logs");
     LittleFS.mkdir("/sounds");

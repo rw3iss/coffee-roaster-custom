@@ -20,13 +20,15 @@ temperature**, **Probe fault** (1 bean 1, 2 env, 3 bean 2 open) and **Heat model
 
 Not simulated: the display (no ST7796S in Wokwi; the firmware's `wokwi` build skips it, so the UI runs in
 keys-only mode: START = preheat, STOP = stop / silence, hold STOP 2 s = e-stop), Bluetooth and the I2S speaker
-(Wokwi has neither on the S3; the build skips them), the fan PWM's effect on the heat model. Use `../lvgl` for
+(Wokwi has neither on the S3; the build skips them), the fan PWM's effect on the heat model. Wokwi's USB serial
+reports no connected host, so the `wokwi` build always treats the USB link as connected. Use `../lvgl` for
 the screen.
 
 ## Run in VS Code
 
 1. Install the **Wokwi Simulator** extension and get a free license (F1 > "Wokwi: Request a New License").
-2. Build: `cd firmware && pio run -e wokwi`.
+2. Build: `cd firmware && pio run -e wokwi -t buildfs && pio run -e wokwi` (the first command once; it makes the
+   file-system image that goes into `firmware.wokwi.bin`).
 3. Open `sim/wokwi/diagram.json` and press F1 > "Wokwi: Start Simulator" (or open this folder as the workspace).
 4. In the serial monitor, send JSON lines (`protocol/PROTOCOL.md`), for example `{"id":1,"cmd":"status"}`.
 
@@ -34,12 +36,12 @@ the screen.
 
 ```bash
 # Token: https://wokwi.com/dashboard/ci  ->  export WOKWI_CLI_TOKEN=...
-curl -L https://wokwi.com/ci/install.sh | sh
-cd firmware && pio run -e wokwi && cd ../sim/wokwi
+curl -L https://wokwi.com/ci/install.sh | sh     # or put the wokwi-cli binary from its GitHub releases on your PATH
+cd firmware && pio run -e wokwi -t buildfs && pio run -e wokwi && cd ../sim/wokwi
 wokwi-cli --scenario smoke-test.yaml --timeout 60000 .
 ```
 
-`smoke-test.yaml`: boot, `hello` (board `lite`), status `idle`, START key -> `preheat` with HEAT1 on, STOP held
+`smoke-test.yaml` (passes, about 1 minute): boot, `hello` (board `lite`), status `idle`, START key -> `preheat` with HEAT1 on, STOP held
 2.5 s -> `estop` with HEAT1 off.
 
 ## Custom chips

@@ -58,10 +58,10 @@ Run them after every change to `lib/roaster_core`.
 | What | Where | Command |
 |---|---|---|
 | The screen and the panel on your PC (this UI code, the real roast logic, a simulated roaster) | [`../sim/lvgl/`](../sim/lvgl/README.md) | `cd ../sim/lvgl && pio run -t exec` |
-| The whole LITE board in Wokwi (thermocouple chips, panel expander, outputs as LEDs, USB serial) | [`../sim/wokwi/`](../sim/wokwi/README.md) | `pio run -e wokwi`, then start Wokwi |
+| The whole LITE board in Wokwi (thermocouple chips, panel expander, outputs as LEDs, USB serial) | [`../sim/wokwi/`](../sim/wokwi/README.md) | `pio run -e wokwi -t buildfs && pio run -e wokwi`, then start Wokwi |
 
 The `wokwi` target is `lite` with `-DROASTER_WOKWI`: no Bluetooth, speaker or display (Wokwi has no BLE, I2S or
-ST7796), so the UI runs with the keys only.
+ST7796), so the UI runs with the keys only. The USB link counts as always connected there.
 
 ## How it works
 

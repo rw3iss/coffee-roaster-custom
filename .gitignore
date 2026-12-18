@@ -24,3 +24,6 @@ dist/
 sim/lvgl/.pio/
 sim/lvgl/.vscode/
 sim-settings.json
+
+# Local notes (secrets)
+docs/_info.md
