@@ -19,6 +19,7 @@ function App() {
         <div class="row">
           <button class="primary" disabled={!WebSerialTransport.supported()} onClick={() => connection.connect('usb')}>USB</button>
           <button disabled={!WebBluetoothTransport.supported()} onClick={() => connection.connect('ble')}>Bluetooth</button>
+          <button onClick={() => connection.connect('ws')} title="The firmware running in sim/lvgl on this PC">PC simulator</button>
           <button onClick={() => connection.connect('sim')}>Demo (simulator)</button>
         </div>
         {!WebSerialTransport.supported() && <p class="muted">USB and Bluetooth need Chrome or Edge (or the desktop app).</p>}

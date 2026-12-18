@@ -57,11 +57,13 @@ Run them after every change to `lib/roaster_core`.
 
 | What | Where | Command |
 |---|---|---|
-| The screen and the panel on your PC (this UI code, the real roast logic, a simulated roaster) | [`../sim/lvgl/`](../sim/lvgl/README.md) | `cd ../sim/lvgl && pio run -t exec` |
+| This firmware on your PC: a virtual LITE board, a simulated roaster, the screen, sound, USB (pseudo-terminal) and a WebSocket link | [`../sim/lvgl/`](../sim/lvgl/README.md) | `cd ../sim/lvgl && pio run -t exec` |
 | The whole LITE board in Wokwi (display, thermocouple chips, panel expander, outputs as LEDs, USB serial) | [`../sim/wokwi/`](../sim/wokwi/README.md) | `pio run -e wokwi -t buildfs && pio run -e wokwi`, then start Wokwi |
 
 The `wokwi` target is `lite` with `-DROASTER_WOKWI`: no Bluetooth or speaker (Wokwi has no BLE or I2S on the
 S3). The display works through a custom ST7796S chip (no touch). The USB link counts as always connected there.
+The PC simulator builds these sources with `-DROASTER_SIM` (no Bluetooth link); keep ESP32-only calls behind
+`board/` and `ui/Display.cpp`, or add them to `sim/lvgl/shim/`.
 
 ## How it works
 

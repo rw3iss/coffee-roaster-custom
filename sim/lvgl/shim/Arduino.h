@@ -1,16 +1,35 @@
-// Simulator stand-in for the few Arduino / FreeRTOS calls the firmware's UI files use.
+// Arduino on the PC: the calls the firmware's app, services and UI use. Time is simulated time (sim::clock).
 #pragma once
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include "sim_rtos.h"
 
-uint32_t millis();  // real time since start
+#define IRAM_ATTR
+#define HIGH 1
+#define LOW 0
 
-// The UI task (firmware/src/ui/Ui.cpp) runs on the main thread: "creating" it calls it, and each vTaskDelay
-// runs the simulated roaster and the other "tasks" (sim/lvgl/src/main.cpp).
-using TaskFunction_t = void (*)(void*);
-using TickType_t = uint32_t;
-#define pdMS_TO_TICKS(ms) (TickType_t(ms))
-void vTaskDelay(TickType_t ticks);
-int xTaskCreatePinnedToCore(TaskFunction_t fn, const char* name, uint32_t stack, void* arg, unsigned prio,
-                            void* handle, int core);
+uint32_t millis();  // simulated ms since boot
+uint32_t micros();
+void delay(uint32_t ms);
+inline void yield() {}
+
+// USB serial (HWCDC): a pseudo-terminal on the PC (sim/lvgl/src/SimSerial.cpp). Apps open its /dev/pts path.
+class SimSerial {
+public:
+    void begin(unsigned long baud);
+    int available();
+    int read();
+    size_t write(const uint8_t* data, size_t n);
+    size_t write(uint8_t c) { return write(&c, 1); }
+    explicit operator bool() const;  // an app has the port open
+};
+extern SimSerial Serial;
+
+class EspClass {
+public:
+    [[noreturn]] void restart();  // re-starts the simulator process (the data folder stays)
+};
+extern EspClass ESP;

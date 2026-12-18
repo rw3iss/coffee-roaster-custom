@@ -20,7 +20,7 @@ setpointAt(profile, 300);                                      // the same math 
 | `client.ts` | `RoasterClient`: requests with replies, status events, helpers (`resume`, `estop`, `listSounds`, `uploadSound`, `deleteSound`, `testSound`) |
 | `settings.ts` | `validateSettings` (same rules as the board), defaults, `mergeSettings`, `normalizeSettings` (older firmware), `tileValue` |
 | `sound.ts` | `encodeWav` (16-bit PCM mono), `checkWav` (the board's upload check), base64 |
-| `transports/` | `WebSerialTransport` (USB), `WebBluetoothTransport`, `SimTransport` (demo roaster), `Transport` interface for native shells |
+| `transports/` | `WebSerialTransport` (USB), `WebBluetoothTransport`, `WebSocketTransport` (the firmware in the PC simulator, `ws://127.0.0.1:8765`), `SimTransport` (demo roaster in the browser), `Transport` interface for native shells |
 
 Two bean probes: `Status.bean1` / `bean2` / `env` give each reading, `Settings.beanMode` (`'average' | 'bean1' |
 'bean2'`) picks what `bt` is, and `RoastLog` rows have `b1` / `b2` as columns 7 and 8 (see `columns`). The

@@ -5,6 +5,7 @@ import {
   SimTransport,
   WebBluetoothTransport,
   WebSerialTransport,
+  WebSocketTransport,
   normalizeSettings,
   type Hello,
   type Settings,
@@ -23,9 +24,15 @@ class Connection {
   error = '';
   private listeners = new Set<Listener>();
 
-  async connect(kind: 'usb' | 'ble' | 'sim') {
+  async connect(kind: 'usb' | 'ble' | 'ws' | 'sim') {
     const transport: Transport =
-      kind === 'usb' ? new WebSerialTransport() : kind === 'ble' ? new WebBluetoothTransport() : new SimTransport();
+      kind === 'usb'
+        ? new WebSerialTransport()
+        : kind === 'ble'
+          ? new WebBluetoothTransport()
+          : kind === 'ws'
+            ? new WebSocketTransport()
+            : new SimTransport();
     const client = new RoasterClient(transport);
     try {
       this.error = '';
