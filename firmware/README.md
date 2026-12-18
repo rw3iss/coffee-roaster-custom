@@ -53,11 +53,23 @@ pio test -e native
 
 Run them after every change to `lib/roaster_core`.
 
+## Simulators (no board needed)
+
+| What | Where | Command |
+|---|---|---|
+| This firmware on your PC: a virtual LITE board, a simulated roaster, the screen, sound, USB (pseudo-terminal) and a WebSocket link | [`../sim/lvgl/`](../sim/lvgl/README.md) | `cd ../sim/lvgl && pio run -t exec` |
+| The whole LITE board in Wokwi (display, thermocouple chips, panel expander, outputs as LEDs, USB serial) | [`../sim/wokwi/`](../sim/wokwi/README.md) | `pio run -e wokwi -t buildfs && pio run -e wokwi`, then start Wokwi |
+
+The `wokwi` target is `lite` with `-DROASTER_WOKWI`: no Bluetooth or speaker (Wokwi has no BLE or I2S on the
+S3). The display works through a custom ST7796S chip (no touch). The USB link counts as always connected there.
+The PC simulator builds these sources with `-DROASTER_SIM` (no Bluetooth link); keep ESP32-only calls behind
+`board/` and `ui/Display.cpp`, or add them to `sim/lvgl/shim/`.
+
 ## How it works
 
 ```
 firmware/
-  platformio.ini           build targets: lite, rev-a, native (tests)
+  platformio.ini           build targets: lite, lite-8mb, rev-a, wokwi (simulator), native (tests)
   partitions_*.csv         flash layout: 2 app slots (for updates) + LittleFS for profiles / logs
   lib/roaster_core/        the roast logic, no hardware (also built by the tests)
     roaster/Controller     phases: idle > preheat > ready > roasting > dropping > cooling > done (+ manual, fault)
@@ -197,7 +209,7 @@ port. ET = environment probe, BT = bean probe.
 | Knob clicks per step (encoders with half-cycle detents) | `panel::kEdgesPerDetent` in `src/board/Pins.h` |
 | Tone patterns | `src/board/Speaker.cpp` |
 | Touch taps land mirrored | `kTouchSwapXY` / `kTouchFlipX` / `kTouchFlipY` in `src/ui/Display.cpp` |
-| Colors / look of the screen | `src/ui/Theme.h` (the web app uses the same palette) |
+| Colors / look of the screen | `src/ui/Theme.h` (the web app uses the same palette); try it in `../sim/lvgl` first |
 | PID gains, limits, CT, second heater, second bean probe | Settings, from the app (`settings.put`), stored on the board |
 | Built-in profiles | `Profile::defaults()` / `builtins()` in `lib/roaster_core/src/roaster/Profile.cpp` |
 | Roast behavior (phases, drop, cooling) | `lib/roaster_core/src/roaster/Controller.cpp`, then `pio test -e native` |

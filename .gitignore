@@ -19,3 +19,12 @@ dist/
 
 # OS / editors
 .DS_Store
+
+# Simulators
+sim/lvgl/.pio/
+sim/lvgl/.vscode/
+
+# Local notes (secrets)
+docs/_info.md
+sim/lvgl/sim-data/
+sim/lvgl/screen-*.bmp

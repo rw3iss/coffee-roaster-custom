@@ -450,6 +450,7 @@ void buildRoastView(lv_obj_t* scr) {
         lv_obj_set_width(l, kLeftW);
         lv_label_set_long_mode(l, LV_LABEL_LONG_CLIP);
     }
+    lv_label_set_long_mode(g.note, LV_LABEL_LONG_SCROLL_CIRCULAR);  // long notices scroll in the narrow column
 
     g.chartBox = box(g.roastView, kChartX, 0, kChartW, kChartH, theme::panel());
     g.chart = makeChart(g.chartBox, kChartW, kChartH, kChartPoints);
@@ -469,7 +470,7 @@ void buildRoastView(lv_obj_t* scr) {
     g.nowLine = box(g.chartBox, 0, kChartPad, 1, kChartH - 2 * kChartPad, theme::muted(), 0);
     show(g.nowLine, false);
 
-    const char* segNames[3] = {"DRY", "MAILLARD", "DEV"};
+    const char* segNames[3] = {"DRY", "MAI", "DEV"};
     for (int i = 0; i < 3; ++i) {
         g.seg[i] = box(g.roastView, kChartX + i * (kChartW / 3), kStripY - kBodyY, kChartW / 3 - 2, kStripH, theme::chipOff(), 3);
         g.segLabel[i] = label(g.seg[i], segNames[i], &lv_font_montserrat_12, theme::text());
@@ -557,7 +558,7 @@ void buildOverlays(lv_obj_t* scr) {
     lv_obj_set_style_border_color(g.chooser, theme::more(), 0);
     lv_obj_t* head = label(g.chooser, "TILE 4", f.small, theme::more());
     lv_obj_set_pos(head, 10, 5);
-    lv_obj_t* hint = label(g.chooser, "turn \xC2\xB7 push", f.small, theme::muted());
+    lv_obj_t* hint = label(g.chooser, "turn \xE2\x80\xA2 push", f.small, theme::muted());
     lv_obj_align(hint, LV_ALIGN_TOP_RIGHT, -10, 5);
     const int rowH = (kBodyH - 28) / kMoreCount;
     for (int i = 0; i < kMoreCount; ++i) {
@@ -662,9 +663,9 @@ void updateTiles() {
         snprintf(b, sizeof b, "%d%%", heatPct);
         heatValue = b;
     }
-    const char* heatSub = heatByHand ? "manual" : s.setpoint > 0 ? "auto \xC2\xB7 PID" : "off";
+    const char* heatSub = heatByHand ? "manual" : s.setpoint > 0 ? "auto \xE2\x80\xA2 PID" : "off";
     if (d.heat == TileMode::Value && !heatByHand) {
-        snprintf(b, sizeof b, "%s \xC2\xB7 %d%%", heatSub, heatPct);
+        snprintf(b, sizeof b, "%s \xE2\x80\xA2 %d%%", heatSub, heatPct);
         setTile(0, "HEAT", theme::heat(), heatValue, b, heatPct, in.selected == 0);
     } else {
         setTile(0, "HEAT", theme::heat(), heatValue, heatSub, heatPct, in.selected == 0);
@@ -674,25 +675,25 @@ void updateTiles() {
     auto ovr = [&](Override o) { return (s.overrides & (1u << o)) != 0; };
     if (in.airConv)
         setTile(1, "CONV", theme::air(), pctOrRpm(s.out.convectionFan, d.conv, d.convMaxRpm),
-                ovr(OvConvection) ? "convection \xC2\xB7 manual" : d.conv == TileMode::Value ? "rpm \xC2\xB7 convection" : "convection",
+                ovr(OvConvection) ? "convection \xE2\x80\xA2 manual" : d.conv == TileMode::Value ? "rpm \xE2\x80\xA2 convection" : "convection",
                 s.out.convectionFan, in.selected == 1);
     else
         setTile(1, "AIR", theme::air(), pctOrRpm(s.out.exhaustFan, d.air, d.airMaxRpm),
-                ovr(OvFan) ? "exhaust \xC2\xB7 manual" : d.air == TileMode::Value ? "rpm \xC2\xB7 exhaust" : "exhaust fan", s.out.exhaustFan,
+                ovr(OvFan) ? "exhaust \xE2\x80\xA2 manual" : d.air == TileMode::Value ? "rpm \xE2\x80\xA2 exhaust" : "exhaust fan", s.out.exhaustFan,
                 in.selected == 1);
 
     if (in.drumStir) {
         snprintf(b, sizeof b, "%d%%", s.out.coolMotor);
-        setTile(2, "STIRRER", theme::drum(), b, ovr(OvCoolMotor) ? "stirrer \xC2\xB7 manual" : "cooling tray", s.out.coolMotor,
+        setTile(2, "STIRRER", theme::drum(), b, ovr(OvCoolMotor) ? "stirrer \xE2\x80\xA2 manual" : "cooling tray", s.out.coolMotor,
                 in.selected == 2);
     } else {
         const char* sub = app().board().caps().drumSpeed ? "drum motor" : s.out.drum ? "relay: on" : "relay: off";
-        if (d.drum == TileMode::Value) sub = "rpm \xC2\xB7 drum";
-        if (ovr(OvDrum)) sub = "drum \xC2\xB7 manual";
+        if (d.drum == TileMode::Value) sub = "rpm \xE2\x80\xA2 drum";
+        if (ovr(OvDrum)) sub = "drum \xE2\x80\xA2 manual";
         setTile(2, "DRUM", theme::drum(), pctOrRpm(s.out.drum, d.drum, d.drumMaxRpm), sub, s.out.drum, in.selected == 2);
     }
 
-    const char* moreSub = in.chooser == Chooser::Adjust ? "turn: adjust" : in.chooser == Chooser::Open ? "push: adjust" : "turn: choose \xE2\x96\xB8";
+    const char* moreSub = in.chooser == Chooser::Adjust ? "turn: adjust" : in.chooser == Chooser::Open ? "push: adjust" : "turn: choose " LV_SYMBOL_RIGHT;
     setTile(3, kMoreTile[int(in.more)], theme::more(), moreValue(in.more), moreSub, in.more == More::Offset ? -1 : morePct(in.more),
             in.selected == 3 || in.chooser == Chooser::Adjust);
 }
@@ -720,7 +721,7 @@ void updateTopBar() {
         if (!strcmp(l->name(), "usb")) usb = l->connected();
     }
     if (usb) status += "USB ";
-    if (usb && ble) status += "\xC2\xB7 ";
+    if (usb && ble) status += "\xE2\x80\xA2 ";
     if (ble) status += "BLE";
     setText(g.status, status);
 
@@ -738,7 +739,7 @@ void updateReadouts() {
     if (two) {
         const char* m1 = s.beanMode == BeanMode::Bean1 ? "*" : "";
         const char* m2 = s.beanMode == BeanMode::Bean2 ? "*" : "";
-        setText(g.beans, std::string("B1") + m1 + " " + temp(s.in.probe[kBean1], st, s.in.probeOk[kBean1]) + " \xC2\xB7 B2" + m2 + " " +
+        setText(g.beans, std::string("B1") + m1 + " " + temp(s.in.probe[kBean1], st, s.in.probeOk[kBean1]) + " \xE2\x80\xA2 B2" + m2 + " " +
                              temp(s.in.probe[kBean2], st, s.in.probeOk[kBean2]));
         lv_obj_set_style_text_color(g.beans, s.beanSplit ? theme::danger() : theme::muted(), 0);
     }
@@ -790,7 +791,7 @@ void updateIdle() {
     const Profile& p = in.profile;
     setText(g.idleTitle, p.name.empty() ? "No profile" : p.name);
     char b[96];
-    snprintf(b, sizeof b, "Charge %s \xC2\xB7 drop %s \xC2\xB7 %s \xC2\xB7 %d points", temp(p.preheat.temp, st, true, false).c_str(),
+    snprintf(b, sizeof b, "Charge %s \xE2\x80\xA2 drop %s \xE2\x80\xA2 %s \xE2\x80\xA2 %d points", temp(p.preheat.temp, st, true, false).c_str(),
              p.drop.temp > 0 ? temp(p.drop.temp, st, true, false).c_str() : "by time", clock(p.drop.maxSec).c_str(),
              int(p.temp.points.size()));
     setText(g.idleDetails, b);
@@ -920,7 +921,7 @@ void updateStrip(const Snapshot& s) {
             active[2] = true;
         }
     }
-    const char* names[3] = {"DRY", "MAILLARD", "DEV"};
+    const char* names[3] = {"DRY", "MAI", "DEV"};
     const lv_color_t colors[3] = {theme::dry(), theme::maillard(), theme::dev()};
     constexpr int kMin = 64, kGap = 2;
     const float total = dur[0] + dur[1] + dur[2];
@@ -936,7 +937,7 @@ void updateStrip(const Snapshot& s) {
         lv_obj_set_style_bg_color(g.seg[i], active[i] ? colors[i] : theme::chipOff(), 0);
         std::string t = names[i];
         t += " ";
-        if (!active[i]) t += "\xE2\x80\x94";
+        if (!active[i]) t += "-";
         else {
             t += clock(dur[i]);
             if (i == 2 && end > 0) t += " " + std::to_string(int(std::lround(100 * dur[2] / end))) + "%";

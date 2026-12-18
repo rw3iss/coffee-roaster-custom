@@ -1,0 +1,726 @@
+{
+  "version": 1,
+  "author": "coffee-roaster-custom",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "flashSize": "16",
+        "psramType": "octal",
+        "serialInterface": "USB_SERIAL_JTAG"
+      }
+    },
+    {
+      "type": "chip-st7796",
+      "id": "tft",
+      "top": -420,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "chip-roaster",
+      "id": "roaster",
+      "top": 40,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "chip-tca9555",
+      "id": "tca",
+      "top": 40,
+      "left": 320,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "knobHeat",
+      "top": 330,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "knobAir",
+      "top": 330,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "knobDrum",
+      "top": 330,
+      "left": 600,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "knobMore",
+      "top": 330,
+      "left": 750,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnStart",
+      "top": 200,
+      "left": 560,
+      "attrs": {
+        "color": "green",
+        "label": "START"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMark",
+      "top": 200,
+      "left": 680,
+      "attrs": {
+        "color": "blue",
+        "label": "MARK"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnStop",
+      "top": 200,
+      "left": 800,
+      "attrs": {
+        "color": "red",
+        "label": "STOP (hold 2 s = E-STOP)"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPanelHeat",
+      "top": 80,
+      "left": 560,
+      "attrs": {
+        "color": "orange",
+        "label": "HEAT"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPanelAlarm",
+      "top": 80,
+      "left": 620,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outHeat1",
+      "top": 360,
+      "left": -300,
+      "attrs": {
+        "color": "red",
+        "label": "HEAT1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outHeat2",
+      "top": 360,
+      "left": -255,
+      "attrs": {
+        "color": "red",
+        "label": "HEAT2"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outMaster",
+      "top": 360,
+      "left": -210,
+      "attrs": {
+        "color": "red",
+        "label": "MASTER"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outDrum",
+      "top": 360,
+      "left": -165,
+      "attrs": {
+        "color": "yellow",
+        "label": "DRUM"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outCool",
+      "top": 360,
+      "left": -120,
+      "attrs": {
+        "color": "yellow",
+        "label": "COOL"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outEject",
+      "top": 360,
+      "left": -75,
+      "attrs": {
+        "color": "yellow",
+        "label": "EJECT"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outExhaust",
+      "top": 450,
+      "left": -300,
+      "attrs": {
+        "color": "blue",
+        "label": "EXHAUST"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outCoolfan",
+      "top": 450,
+      "left": -255,
+      "attrs": {
+        "color": "blue",
+        "label": "COOLFAN"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outLight",
+      "top": 450,
+      "left": -210,
+      "attrs": {
+        "color": "white",
+        "label": "LIGHT"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outConv",
+      "top": 450,
+      "left": -165,
+      "attrs": {
+        "color": "blue",
+        "label": "CONV"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outDrumpwm",
+      "top": 450,
+      "left": -120,
+      "attrs": {
+        "color": "green",
+        "label": "DRUMPWM"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "outStir",
+      "top": 450,
+      "left": -75,
+      "attrs": {
+        "color": "green",
+        "label": "STIR"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "roaster:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "roaster:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "roaster:SCK",
+      "esp:12",
+      "violet",
+      []
+    ],
+    [
+      "roaster:MOSI",
+      "esp:11",
+      "violet",
+      []
+    ],
+    [
+      "roaster:MISO",
+      "esp:13",
+      "violet",
+      []
+    ],
+    [
+      "roaster:CS",
+      "esp:41",
+      "violet",
+      []
+    ],
+    [
+      "roaster:SDA",
+      "esp:1",
+      "blue",
+      []
+    ],
+    [
+      "roaster:SCL",
+      "esp:2",
+      "blue",
+      []
+    ],
+    [
+      "roaster:HEAT1",
+      "esp:4",
+      "orange",
+      []
+    ],
+    [
+      "roaster:HEAT2",
+      "esp:39",
+      "orange",
+      []
+    ],
+    [
+      "roaster:DRUM",
+      "esp:5",
+      "orange",
+      []
+    ],
+    [
+      "roaster:EJECT",
+      "esp:7",
+      "orange",
+      []
+    ],
+    [
+      "tca:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "tca:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "tca:SDA",
+      "esp:1",
+      "blue",
+      []
+    ],
+    [
+      "tca:SCL",
+      "esp:2",
+      "blue",
+      []
+    ],
+    [
+      "tca:INT",
+      "esp:47",
+      "gray",
+      []
+    ],
+    [
+      "tca:A0",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "tca:A1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "tca:A2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "knobHeat:CLK",
+      "esp:18",
+      "green",
+      []
+    ],
+    [
+      "knobHeat:DT",
+      "esp:38",
+      "green",
+      []
+    ],
+    [
+      "knobHeat:SW",
+      "esp:0",
+      "yellow",
+      []
+    ],
+    [
+      "knobHeat:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "knobHeat:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "knobAir:CLK",
+      "tca:P00",
+      "green",
+      []
+    ],
+    [
+      "knobAir:DT",
+      "tca:P01",
+      "green",
+      []
+    ],
+    [
+      "knobAir:SW",
+      "tca:P02",
+      "yellow",
+      []
+    ],
+    [
+      "knobAir:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "knobAir:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "knobDrum:CLK",
+      "tca:P03",
+      "green",
+      []
+    ],
+    [
+      "knobDrum:DT",
+      "tca:P04",
+      "green",
+      []
+    ],
+    [
+      "knobDrum:SW",
+      "tca:P05",
+      "yellow",
+      []
+    ],
+    [
+      "knobDrum:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "knobDrum:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "knobMore:CLK",
+      "tca:P06",
+      "green",
+      []
+    ],
+    [
+      "knobMore:DT",
+      "tca:P10",
+      "green",
+      []
+    ],
+    [
+      "knobMore:SW",
+      "tca:P11",
+      "yellow",
+      []
+    ],
+    [
+      "knobMore:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "knobMore:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnStart:1.l",
+      "tca:P12",
+      "yellow",
+      []
+    ],
+    [
+      "btnStart:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnMark:1.l",
+      "tca:P13",
+      "yellow",
+      []
+    ],
+    [
+      "btnMark:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btnStop:1.l",
+      "tca:P14",
+      "yellow",
+      []
+    ],
+    [
+      "btnStop:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ledPanelHeat:A",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "ledPanelHeat:C",
+      "tca:P15",
+      "yellow",
+      []
+    ],
+    [
+      "ledPanelAlarm:A",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "ledPanelAlarm:C",
+      "tca:P16",
+      "yellow",
+      []
+    ],
+    [
+      "outHeat1:A",
+      "esp:4",
+      "orange",
+      []
+    ],
+    [
+      "outHeat1:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outHeat2:A",
+      "esp:39",
+      "orange",
+      []
+    ],
+    [
+      "outHeat2:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outMaster:A",
+      "esp:40",
+      "orange",
+      []
+    ],
+    [
+      "outMaster:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outDrum:A",
+      "esp:5",
+      "orange",
+      []
+    ],
+    [
+      "outDrum:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outCool:A",
+      "esp:6",
+      "orange",
+      []
+    ],
+    [
+      "outCool:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outEject:A",
+      "esp:7",
+      "orange",
+      []
+    ],
+    [
+      "outEject:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outExhaust:A",
+      "esp:15",
+      "orange",
+      []
+    ],
+    [
+      "outExhaust:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outCoolfan:A",
+      "esp:16",
+      "orange",
+      []
+    ],
+    [
+      "outCoolfan:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outLight:A",
+      "esp:17",
+      "orange",
+      []
+    ],
+    [
+      "outLight:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outConv:A",
+      "esp:42",
+      "orange",
+      []
+    ],
+    [
+      "outConv:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outDrumpwm:A",
+      "esp:48",
+      "orange",
+      []
+    ],
+    [
+      "outDrumpwm:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "outStir:A",
+      "esp:46",
+      "orange",
+      []
+    ],
+    [
+      "outStir:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "tft:VCC",
+      "esp:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "tft:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "tft:CS",
+      "esp:10",
+      "green",
+      []
+    ],
+    [
+      "tft:DC",
+      "esp:9",
+      "green",
+      []
+    ],
+    [
+      "tft:RST",
+      "esp:14",
+      "green",
+      []
+    ],
+    [
+      "tft:MOSI",
+      "esp:11",
+      "green",
+      []
+    ],
+    [
+      "tft:SCK",
+      "esp:12",
+      "green",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

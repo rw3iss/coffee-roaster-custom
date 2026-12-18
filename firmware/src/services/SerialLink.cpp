@@ -9,10 +9,16 @@ using namespace roaster;
 
 void SerialLink::begin() { Serial.begin(115200); }
 
-bool SerialLink::connected() const { return bool(Serial); }
+bool SerialLink::connected() const {
+#if defined(ROASTER_WOKWI)
+    return true;  // Wokwi's USB serial does not report a connected host
+#else
+    return bool(Serial);
+#endif
+}
 
 void SerialLink::send(const std::string& line) {
-    if (!Serial) return;
+    if (!connected()) return;
     Serial.write(reinterpret_cast<const uint8_t*>(line.data()), line.size());
     Serial.write('\n');
 }

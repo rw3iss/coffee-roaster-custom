@@ -7,13 +7,17 @@
 
 namespace {
 services::SerialLink usb;
+#if !defined(ROASTER_WOKWI) && !defined(ROASTER_SIM)  // Wokwi and the PC simulator have no Bluetooth
 services::BleLink ble;
+#endif
 }  // namespace
 
 void setup() {
     App& app = App::instance();
     app.addLink(&usb);
+#if !defined(ROASTER_WOKWI) && !defined(ROASTER_SIM)
     app.addLink(&ble);
+#endif
     app.begin();
     if (app.board().caps().speaker) app.setSoundSink(&app.board().speaker());  // else: the buzzer (Outputs::buzzer)
     ui::start();

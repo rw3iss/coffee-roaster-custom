@@ -17,4 +17,6 @@ npm run build      # static PWA in apps/web/dist
 npm run check      # SDK type check + tests, app type check
 ```
 
-Click **Demo (simulator)** to try it without a roaster.
+Click **Demo (simulator)** to try it without a roaster (a simple model in the browser), or **PC simulator** to
+connect to the real firmware running in `sim/lvgl` on this PC (`cd sim/lvgl && pio run -t exec`; WebSocket on
+`ws://127.0.0.1:8765`).

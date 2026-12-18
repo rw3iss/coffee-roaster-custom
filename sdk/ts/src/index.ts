@@ -4,6 +4,7 @@ export * from './client';
 export * from './transports/transport';
 export * from './transports/webSerial';
 export * from './transports/webBluetooth';
+export * from './transports/webSocket';
 export * from './transports/simulator';
 export * from './settings';
 export * from './sound';

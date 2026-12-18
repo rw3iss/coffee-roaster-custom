@@ -21,6 +21,7 @@
 | Hardware | `hardware/` | KiCad: Rev A (full board) and LITE (12 V board + modules) |
 | Roast logic | `firmware/lib/roaster_core` | No hardware code; unit-tested on a PC (`pio test -e native`) |
 | Firmware | `firmware/src` | Board drivers, tasks, storage, links, screen |
+| Simulators | `sim/` | `sim/lvgl`: `firmware/src` + `roaster_core` unchanged on a PC (SDL2): shims for Arduino / FreeRTOS / LittleFS / I2S, a virtual `Board` on a roaster model, a WebSocket link. `sim/wokwi`: the `wokwi` firmware build on a simulated LITE board (custom ADS1118 / MCP9600 / TCA9555 chips) |
 | Protocol | `protocol/` | The contract between the firmware and every app |
 | SDK | `sdk/ts` | Types, client, transports, the same profile math as the firmware |
 | App | `apps/web` | PWA stub; the design in `apps/web/DESIGN.md` |
