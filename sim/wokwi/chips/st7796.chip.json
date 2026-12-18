@@ -1,0 +1,7 @@
+{
+  "name": "ST7796S 3.5in TFT (480 x 320, landscape)",
+  "author": "coffee-roaster-custom",
+  "pins": ["VCC", "GND", "CS", "RST", "DC", "MOSI", "SCK"],
+  "display": { "width": 480, "height": 320 },
+  "controls": []
+}

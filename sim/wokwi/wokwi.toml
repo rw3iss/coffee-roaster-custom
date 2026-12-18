@@ -14,3 +14,8 @@ binary = 'chips/roaster.chip.wasm'
 [[chip]]
 name = 'tca9555'
 binary = 'chips/tca9555.chip.wasm'
+
+# ST7796S display (480 x 320): shows the firmware's LVGL UI
+[[chip]]
+name = 'st7796'
+binary = 'chips/st7796.chip.wasm'

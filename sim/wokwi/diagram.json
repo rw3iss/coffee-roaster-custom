@@ -15,6 +15,13 @@
       }
     },
     {
+      "type": "chip-st7796",
+      "id": "tft",
+      "top": -420,
+      "left": 0,
+      "attrs": {}
+    },
+    {
       "type": "chip-roaster",
       "id": "roaster",
       "top": 40,
@@ -670,6 +677,48 @@
       "outStir:C",
       "esp:GND.1",
       "black",
+      []
+    ],
+    [
+      "tft:VCC",
+      "esp:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "tft:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "tft:CS",
+      "esp:10",
+      "green",
+      []
+    ],
+    [
+      "tft:DC",
+      "esp:9",
+      "green",
+      []
+    ],
+    [
+      "tft:RST",
+      "esp:14",
+      "green",
+      []
+    ],
+    [
+      "tft:MOSI",
+      "esp:11",
+      "green",
+      []
+    ],
+    [
+      "tft:SCK",
+      "esp:12",
+      "green",
       []
     ]
   ],
